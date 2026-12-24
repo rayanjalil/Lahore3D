@@ -31,7 +31,7 @@ There is no fictional map here. The streets, the canal, the parks and the landma
 
 ## Play it
 
-**In the browser:** open **[lahore3d.vercel.app](https://lahore3d.vercel.app)** on a computer with a keyboard and mouse, in a recent version of Chrome. The first visit downloads about 55 MB, so give the loading screen a moment. If it runs slowly, pick a lower preset under Settings.
+**In the browser:** open **[lahore3d.vercel.app](https://lahore3d.vercel.app)** on a computer with a keyboard and mouse. Chrome is the most tested browser; it also runs in Firefox and in Safari's engine. The first visit downloads about 55 MB, so give the loading screen a moment. An M5 MacBook Pro holds 60 frames a second at full screen on High. On a slower computer, pick a lower preset under Settings.
 
 **On your own computer:** you need [Node.js](https://nodejs.org) 22 or newer and a recent version of Chrome.
 
@@ -66,8 +66,9 @@ To host your own copy, run `npm run build:web`. It makes a `dist` folder with th
 | <img src="docs/media/minar.jpg" alt="Minar-e-Pakistan"><br>**Minar-e-Pakistan** · climb the steps, take the lift, look over the city | <img src="docs/media/badshahi.jpg" alt="Badshahi Mosque at sunset"><br>**Badshahi Mosque** · across its great courtyard |
 | <img src="docs/media/assembly.jpg" alt="Punjab Assembly"><br>**Punjab Assembly** · one of the Mall Road buildings | <img src="docs/media/canal.jpg" alt="Lahore Canal"><br>**The Canal** · straight through the middle of the city |
 | <img src="docs/media/street.jpg" alt="A bazaar street"><br>**The bazaars** · every shop front has its own goods | <img src="docs/media/map.jpg" alt="The city map"><br>**The city map** · 29,934 places you can search |
+| <img src="docs/media/gallery.jpg" alt="The view from the gallery of Minar-e-Pakistan"><br>**From the Minar's gallery** · the park lake, the old city and Badshahi Mosque | <img src="docs/media/mall.jpg" alt="Inside Emporium Mall"><br>**Emporium Mall** · walk up floor by floor |
 
-Also modelled: Lahore Fort, Hazuri Bagh, Data Darbar, Wazir Khan Mosque, Delhi Gate, Lahore Railway Station, the Museum, the GPO, Tollinton Market, the Town Hall, WAPDA House, Governor House, the cathedrals, Fort Road Food Street, Liberty, Pace, Packages Mall, Emporium Mall, Arfa Tower, and the raised Orange Line with its stations.
+Also modelled: Lahore Fort, Hazuri Bagh, Data Darbar, Wazir Khan Mosque, Delhi Gate, Lahore Railway Station, the Museum, the GPO, Tollinton Market, the Town Hall, WAPDA House, Governor House, the cathedrals, Fort Road Food Street, Liberty, Pace, Packages Mall, Arfa Tower, and the raised Orange Line with its stations.
 
 ## Controls
 
