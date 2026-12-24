@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lahore workshop</title>
+<style>
+@font-face{font-family:Anek;src:url(/fonts/AnekLatin.woff2) format("woff2");font-weight:100 800;font-stretch:75% 125%}
+@font-face{font-family:Nastaliq;src:url(/fonts/NotoNastaliqUrdu.woff2) format("woff2");font-weight:400 700}
+:root{--ink:#0d1613;--panel:#12201b;--line:#22352d;--ivory:#efe7d6;--sage:#93a89d;--genda:#f3a91c;--brick:#c2553a;--ok:#6fc08a}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--ink);color:var(--ivory);font:400 15px/1.45 Anek,system-ui,sans-serif;overflow:hidden}
+.shell{height:100%;display:grid;grid-template-columns:var(--split,62%) 9px 1fr}
+.stage{position:relative;min-width:0;background:#000}
+.stage iframe{width:100%;height:100%;border:0;display:block}
+.stage .open{position:absolute;right:14px;top:14px;color:var(--ivory);background:rgba(13,22,19,.78);padding:7px 13px 5px;border-radius:3px;text-decoration:none;font-weight:600;font-size:13px}
+.stage .open:hover{background:var(--genda);color:var(--ink)}
+.gutter{background:var(--line);cursor:col-resize;position:relative}
+.gutter::after{content:"";position:absolute;inset:calc(50% - 22px) 3px;border-radius:2px;background:var(--sage);opacity:.55}
+.gutter:hover::after,.gutter.on::after{background:var(--genda);opacity:1}
+aside{min-width:0;display:flex;flex-direction:column;background:var(--panel)}
+header{padding:20px 24px 18px;border-bottom:1px solid var(--line);display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+h1{font-weight:750;font-stretch:118%;font-size:22px;line-height:1.05;letter-spacing:-.01em}
+h1 span{display:block;font-weight:400;font-stretch:100%;font-size:14px;color:var(--sage);letter-spacing:0;margin-top:6px}
+.ur{font-family:Nastaliq,serif;font-size:26px;line-height:1.6;color:var(--genda);direction:rtl;white-space:nowrap}
+.now{padding:16px 24px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--genda);animation:p 1.6s infinite}
+@keyframes p{50%{opacity:.25}}
+.now b{font-weight:600;font-size:17px}
+.scroll{overflow:auto;flex:1;scrollbar-color:var(--line) transparent}
+.systems{padding:16px 24px 18px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:5px 20px}
+.systems div{display:flex;gap:9px;align-items:baseline;font-size:14px;color:var(--sage)}
+.systems div::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;border:1.5px solid currentColor;transform:translateY(-1px)}
+.systems .doing{color:var(--genda)}.systems .doing::before{background:var(--genda)}
+.systems .done{color:var(--ivory)}.systems .done::before{background:var(--ok);border-color:var(--ok)}
+.feed{padding:6px 24px 40px}
+.item{padding:16px 0;border-bottom:1px solid var(--line)}
+.item time{font-size:12.5px;color:var(--sage);font-variant-numeric:tabular-nums}
+.item h2{font-weight:600;font-size:16px;line-height:1.3;margin:2px 0 3px}
+.item p{color:#c9cfc3;max-width:62ch}
+.item img{width:100%;display:block;border-radius:3px;margin-top:11px;cursor:zoom-in;background:#000}
+dialog{border:0;padding:0;background:none;max-width:96vw;max-height:96vh;margin:auto}dialog img{max-width:96vw;max-height:94vh;display:block}
+dialog::backdrop{background:rgba(5,10,8,.9)}
+@media(max-width:820px){.shell{grid-template-columns:1fr;grid-template-rows:52vh 1fr}.gutter{display:none}}
+</style>
+</head>
+<body>
+<div class="shell" id="shell">
+  <section class="stage"><iframe id="game" src="/index.html" title="Live game" allow="fullscreen; autoplay; gamepad"></iframe><a class="open" href="/index.html" target="_blank">Play full screen</a></section>
+  <div class="gutter" id="gutter" role="separator" aria-label="Resize panes"></div>
+  <aside>
+    <header><h1>Lahore, the open world<span id="count">Live build</span></h1><div class="ur" lang="ur">لاہور</div></header>
+    <div class="now"><i class="dot"></i><b id="now">Starting up</b></div>
+    <div class="scroll"><div class="systems" id="systems"></div><div class="feed" id="feed"></div></div>
+  </aside>
+</div>
+<dialog id="zoom"><img alt=""></dialog>
+<script type="module">
+const $=id=>document.getElementById(id);let last='';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function pull(){try{const t=await(await fetch('/studio/feed.json?'+Date.now())).text();if(t!==last){last=t;draw(JSON.parse(t))}}catch{}setTimeout(pull,2500)}
+function draw(d){$('now').textContent=d.now;const done=d.systems.filter(s=>s.state==='done').length;$('count').textContent=`${done} of ${d.systems.length} systems working`;
+$('systems').innerHTML=d.systems.map(s=>`<div class="${esc(s.state)}">${esc(s.name)}</div>`).join('');
+$('feed').innerHTML=[...d.items].reverse().map(i=>`<article class="item"><time>${esc(i.at)}</time><h2>${esc(i.title)}</h2>${i.text?`<p>${esc(i.text)}</p>`:''}${i.img?`<img src="/studio/${esc(i.img)}" alt="${esc(i.title)}" loading="lazy">`:''}</article>`).join('')}
+$('feed').onclick=e=>{if(e.target.tagName==='IMG'){$('zoom').firstElementChild.src=e.target.src;$('zoom').showModal()}};$('zoom').onclick=()=>$('zoom').close();
+const g=$('gutter');g.onpointerdown=e=>{g.setPointerCapture(e.pointerId);g.classList.add('on');$('game').style.pointerEvents='none'};
+g.onpointermove=e=>{if(g.classList.contains('on'))$('shell').style.setProperty('--split',Math.min(85,Math.max(25,e.clientX/innerWidth*100))+'%')};
+g.onpointerup=()=>{g.classList.remove('on');$('game').style.pointerEvents=''};pull();
+</script>
+</body>
+</html>
