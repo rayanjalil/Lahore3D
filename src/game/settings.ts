@@ -7,7 +7,7 @@ export interface Prefs { preset: string; scale: number; auto: boolean; crowd: nu
 export const BASE: Prefs = { preset: 'high', scale: 1, auto: true, crowd: 1, traffic: 1, fov: 58, sens: 1, invert: false, keys: { ...DEFAULT_KEYS }, master: .8, city: .8, effects: .8, voices: .8, music: .7, day: 48, sky: 'auto', mini: true, seen: false };
 const KEY = 'lahore.settings', STEPS = [1, .9, .8, .7, .6, .5];
 export class Settings {
-  p: Prefs; private g: Game | null = null; private made = ''; private slow = 0; private quick = 0; private level = 0; private bar = 1 / 60; private hold = 3; private worst = 0; onChange: (p: Prefs) => void = () => { };
+  p: Prefs; private g: Game | null = null; private made = ''; private slow = 0; private quick = 0; private level = 0; private bar = 1 / 60; private hold = 3; private worst = 0; private was = 0; private duds = 0; onChange: (p: Prefs) => void = () => { };
   constructor() { let o: any = {}; try { o = JSON.parse(localStorage.getItem(KEY) ?? '{}'); } catch { /* a damaged entry falls back to the defaults */ } this.p = { ...BASE, ...o, keys: { ...DEFAULT_KEYS, ...(o.keys ?? {}) } }; if (!QUALITY[this.p.preset]) this.p.preset = 'high'; }
   save() { try { localStorage.setItem(KEY, JSON.stringify(this.p)); } catch { /* private windows may refuse storage */ } }
   set<K extends keyof Prefs>(k: K, v: Prefs[K]) { this.p[k] = v; this.apply(); this.save(); }
@@ -19,7 +19,9 @@ export class Settings {
   /** lower the drawing resolution in steps when frames run late, and raise it again once there is room */
   pace(dt: number) {
     const g = this.g; if (!g || !this.p.auto || g.loading || document.hidden || dt > .4) return; this.bar = damp(this.bar, dt, 1.2, dt); this.hold -= dt; const late = this.bar > 1 / 53, easy = this.bar < 1 / 58; this.slow = late ? this.slow + dt : 0; this.quick = easy ? this.quick + dt : 0; if (this.hold > 0) return;
-    if (this.slow > 1.4 && this.level < STEPS.length - 1) { this.level++; this.worst = this.level; this.to(); } else if (this.quick > (this.level === this.worst ? 24 : 9) && this.level > 0) { this.level--; this.to(); }
+    // a coarser picture that did not make frames any quicker is not worth having: the processor is the limit, so go back and leave it for a while
+    if (this.was) { const gain = this.was / this.bar; this.was = 0; this.duds = gain < 1.04 ? this.duds + 1 : 0; if (late && this.duds >= 2) { this.level = Math.max(0, this.level - this.duds); this.duds = 0; this.to(); this.hold = 45; return; } }
+    if (this.slow > 1.4 && this.level < STEPS.length - 1) { this.was = this.bar; this.level++; this.worst = this.level; this.to(); } else if (this.quick > (this.level === this.worst ? 24 : 9) && this.level > 0) { this.level--; this.to(); }
   }
   private to() { const g = this.g!; g.E.dyn = STEPS[this.level]; g.E.applyScale(); this.hold = 2.5; this.slow = this.quick = 0; }
 }
