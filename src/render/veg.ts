@@ -4,6 +4,7 @@ import { inc, patch, U } from './globals';
 import { ASSET, bitmap } from './textures';
 import { loadPack, hash, clamp } from '../core/util';
 import type { Chunk, World } from '../world/world';
+import { get } from '../core/net';
 
 export interface Species { name: string; h: number; hv: number; row: number; rad: number; tint: [number, number, number] }
 /** tree kinds in the map data -> scanned model, real height range (m) */
@@ -17,8 +18,10 @@ interface Kind { cards: THREE.InstancedBufferGeometry; trunk: [THREE.InstancedBu
 export class Vegetation {
   group = new THREE.Group(); private kinds: Kind[] = []; private iMat!: THREE.Material; private imps = new Map<number, THREE.Mesh>(); private rad: number[] = []; private last = new THREE.Vector3(1e9, 0, 0); R0 = 62; R1 = 210; far = 2600; private quad!: THREE.BufferGeometry; private dirty = true; trunks: Float32Array = new Float32Array(0); ready = false; grass: Grass | null = null; private anchor = new THREE.Vector3();
   constructor(private W: World) { W.bus.on('chunk+', (c: Chunk) => { this.add(c); this.dirty = true; }); W.bus.on('chunk-', (c: Chunk) => this.drop(c.key)); }
+  /** everything `load` will ask for, so that it can be on its way early */
+  static files() { return ['veg/impostors.json', 'veg/impostors.webp', ...ORDER.flatMap(n => [`veg/${n}.bin`, `veg/${n}.webp`, ...(n === 'palm' ? [] : [`veg/${n}_bark.jpg`])])].map(ASSET); }
   async load() {
-    const info = await (await fetch(ASSET('veg/impostors.json'))).json(); this.rad = info.map((i: any) => i.rad); const tex = async (u: string, srgb = true) => { const b = await createImageBitmap(await (await fetch(ASSET(u))).blob(), { premultiplyAlpha: 'none', imageOrientation: 'flipY' }), t = new THREE.Texture(b as any); t.flipY = false; t.premultiplyAlpha = false; t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = 4; t.needsUpdate = true; return t; };
+    const info = await (await get(ASSET('veg/impostors.json'))).json(); this.rad = info.map((i: any) => i.rad); const tex = async (u: string, srgb = true) => { const b = await createImageBitmap(await (await get(ASSET(u))).blob(), { premultiplyAlpha: 'none', imageOrientation: 'flipY' }), t = new THREE.Texture(b as any); t.flipY = false; t.premultiplyAlpha = false; t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = 4; t.needsUpdate = true; return t; };
     const it = await tex('veg/impostors.webp');
     for (const n of ORDER) {
       const [p, a, b] = await Promise.all([loadPack(ASSET(`veg/${n}.bin`)), tex(`veg/${n}.webp`), n === 'palm' ? null : tex(`veg/${n}_bark.jpg`)]); if (b) b.wrapS = b.wrapT = THREE.RepeatWrapping;
