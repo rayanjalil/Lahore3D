@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#888;font:11px monospace;color:#fff}canvas{display:block}div{position:absolute;text-shadow:0 1px 2px #000;white-space:pre}</style><canvas id="c"></canvas>
+<script type="module">
+import * as T from 'three'; import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'; import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js'; import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
+const q=new URLSearchParams(location.search), ids=q.get('m').split(','), cols=+q.get('cols')||4, S=+q.get('s')||400, H=Math.round(S*.72), az=+(q.get('az')||.7), base=q.get('base')||'http://localhost:5199/glb/';
+const rows=Math.ceil(ids.length/cols), r=new T.WebGLRenderer({canvas:document.getElementById('c'),antialias:true,preserveDrawingBuffer:true}); r.setSize(cols*S,rows*H); r.toneMapping=T.ACESFilmicToneMapping; r.setScissorTest(true);
+const env=new T.PMREMGenerator(r).fromScene(new RoomEnvironment(),.04).texture, L=new GLTFLoader(); window.info={};
+for(let i=0;i<ids.length;i++){const id=ids[i],x=(i%cols)*S,y=Math.floor(i/cols)*H,d=document.createElement('div');d.style.left=x+4+'px';d.style.top=y+3+'px';document.body.append(d);
+ try{const g=await L.loadAsync(id.includes('/')?'http://localhost:5199/'+id:base+id+'.glb'),s=new T.Scene();s.background=new T.Color(0x8b9299);s.environment=env;const k=new T.DirectionalLight(0xffffff,2.5);k.position.set(3,6,4);s.add(k,g.scene);
+ const b=new T.Box3().setFromObject(g.scene),c=b.getCenter(new T.Vector3()),z=b.getSize(new T.Vector3()),R=z.length()/2;let tri=0,mesh=[],mats=new Set;g.scene.traverse(o=>{if(o.isMesh){const n=(o.geometry.index?o.geometry.index.count:o.geometry.attributes.position.count)/3;tri+=n;[].concat(o.material).forEach(m=>mats.add(m.name));mesh.push(o.name+':'+(n|0)+':'+[].concat(o.material).map(m=>m.name).join('+'))}});
+ const cam=new T.PerspectiveCamera(30,S/H,R*.01,R*20);const el=+(q.get('el')||.35),D=R*3.9*(+q.get('zoom')||1);cam.position.set(c.x+Math.sin(az)*Math.cos(el)*D,c.y+Math.sin(el)*D,c.z+Math.cos(az)*Math.cos(el)*D);cam.lookAt(c);r.setViewport(x,(rows-1)*H-y,S,H);r.setScissor(x,(rows-1)*H-y,S,H);r.render(s,cam);
+ d.textContent=`${id} tri ${tri|0} mesh ${mesh.length} mat ${mats.size}\n${z.x.toFixed(2)} x ${z.y.toFixed(2)} x ${z.z.toFixed(2)}`;info[id]={tri:tri|0,size:z.toArray().map(v=>+v.toFixed(3)),min:b.min.toArray().map(v=>+v.toFixed(3)),mesh,anim:g.animations.length}}catch(e){d.textContent=id+' ERR '+e.message.slice(0,60)}}
+window.__ready=true;
+</script>
