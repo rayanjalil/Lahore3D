@@ -1,0 +1,5 @@
+<!doctype html><meta charset=utf-8><base href="/"><body style="margin:0;background:#12201b;color:#efe7d6;font:11px system-ui"><div id=g style="display:grid;grid-template-columns:repeat(16,1fr);gap:8px;padding:12px"></div>
+<script type=module>
+import {ALL} from '/src/economy/items.ts'; import {WEARS,hex} from '/src/economy/wardrobe.ts'; import {art,UI_ICON} from '/src/ui/icons.ts';
+const add=(s,t)=>{const d=document.createElement('div');d.style.cssText='background:#1a2d26;border-radius:8px;padding:6px;text-align:center';d.innerHTML=`<div style="width:58px;height:58px;margin:auto">${s}</div>${t}`;g.append(d)};
+for(const i of ALL)add(art(i.art,i.col),i.id); for(const w of Object.values(WEARS))add(art(w.art,hex(w.top?.[2]??w.extra?.[1]??0x8a5b34)),w.id); for(const k in UI_ICON)add(UI_ICON[k],k); window.__ready=true;</script>
