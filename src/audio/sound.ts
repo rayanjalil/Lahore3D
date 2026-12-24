@@ -11,12 +11,15 @@ import { Cls } from '../world/geo';
 import { Music } from './music';
 import type { Floor } from './synth';
 import { get } from '../core/net';
+import { TOUCH } from '../core/device';
 const DIR = import.meta.env.BASE_URL + 'assets/audio/';
 interface Clip { b: AudioBuffer; a: number; z: number }
 const LOUD: Record<string, number> = { bike: .62, rickshaw: .8, small: .4, car: .36, diesel: .62, truck: 1.05, bus: .95, none: .5 };
 /** hours at which the call to prayer starts in late December */
 const PRAYERS = [5.6, 12.35, 15.6, 17.12, 18.75];
 const BADSHAHI = [-3310, -6998], STATION = [-843, -5773];
+/** the long street recordings in one channel at half the rate: a quarter of the memory, and a phone's speaker plays no more than that */
+async function lighter(b: ArrayBuffer) { const s = await new OfflineAudioContext(1, 1, 24000).decodeAudioData(b), n = s.numberOfChannels, o = new AudioBuffer({ length: s.length, numberOfChannels: 1, sampleRate: s.sampleRate }), d = o.getChannelData(0); for (let k = 0; k < n; k++) { const q = s.getChannelData(k); for (let i = 0; i < d.length; i++) d[i] += q[i] / n; } return o; }
 export class Sound {
   c: AudioContext; clips = new Map<string, Clip>(); music: Music; private master: GainNode; private out: Record<'city' | 'near' | 'fx' | 'voice' | 'music', GainNode>; private muf: BiquadFilterNode; private duck: GainNode; private wet: Record<string, { s: GainNode; n: ConvolverNode }> = {}; private beds = new Map<string, Bed>(); private cars: Motor[] = []; private own: Motor; private p: Prefs; private loops: Record<string, [number, number]> = {}; private asked = new Set<string>();
   private moan = false; private last2!: AudioNode; private t = 0; private scanT = 0; private pick = 0; private x = 0; private y = 0; private z = 0; private ov = [0, 0, 0]; private up = false; private room = 0; private hall = 0; private roofed = 0; private feet = new Map<Npc, number>(); private walkers: Npc[] = []; private hr = -1; private azans: Azan[] = []; private pa: { x: number; z: number } | null = null; private bell: Npc | null = null; private bellT = 4; private trainT = 40; private thunderT = 30; private last = performance.now(); private drive: Drive | null = null; private gear = 0; private rev = 0; private hoot: { s: AudioBufferSourceNode; g: GainNode } | null = null; private seen = 0;
@@ -32,7 +35,7 @@ export class Sound {
   volumes(p: Prefs) { this.p = p; const t = this.c.currentTime, s = (n: GainNode, v: number) => n.gain.setTargetAtTime(v * v * 1.5, t, .05); s(this.out.city, p.city); s(this.out.near, p.city); s(this.out.fx, p.effects); s(this.out.voice, p.voices); s(this.out.music, p.music); if (this.up) s(this.master, p.master); }
   // ---------------------------------------------------------------- playing things
   /** fetch a recording the first time something needs it */
-  want(n: string) { if (this.asked.has(n) || !/^(traffic|bazaar|lane|birds|pa|bell|tuk|horn\d|bulb\d|call\d)$/.test(n)) return; this.asked.add(n); get(`${DIR}${n}.m4a`).then(r => r.arrayBuffer()).then(b => this.c.decodeAudioData(b)).then(b => { const l = this.loops[n]; this.clips.set(n, { b, a: l?.[0] ?? 0, z: l?.[1] ?? 0 }); }).catch(() => { /* this browser cannot read the file: the generated sounds carry on alone */ }); }
+  want(n: string) { if (this.asked.has(n) || !/^(traffic|bazaar|lane|birds|pa|bell|tuk|horn\d|bulb\d|call\d)$/.test(n)) return; this.asked.add(n); get(`${DIR}${n}.m4a`).then(r => r.arrayBuffer()).then(b => (TOUCH && /^(traffic|bazaar|lane|birds|pa)$/.test(n) ? lighter(b) : this.c.decodeAudioData(b))).then(b => { const l = this.loops[n]; this.clips.set(n, { b, a: l?.[0] ?? 0, z: l?.[1] ?? 0 }); }).catch(() => { /* this browser cannot read the file: the generated sounds carry on alone */ }); }
   pan(x: number, y: number, z: number, ref = 3, roll = 1) { return new PannerNode(this.c, { panningModel: 'equalpower', distanceModel: 'inverse', refDistance: ref, rolloffFactor: roll, maxDistance: 5000, positionX: x, positionY: y, positionZ: z }); }
   play(id: string, vol = 1, o: { rate?: number; at?: [number, number, number]; ref?: number; out?: 'city' | 'near' | 'fx' | 'voice'; when?: number; lp?: number; dur?: number; loop?: boolean } = {}) {
     const q = this.clips.get(id), c = this.c; if (!q || c.state !== 'running' || (o.at && !Number.isFinite(o.at[0] + o.at[1] + o.at[2]))) return null; const s = c.createBufferSource(), g = c.createGain(), t = c.currentTime + (o.when ?? 0); s.buffer = q.b; s.playbackRate.value = o.rate ?? 1; g.gain.value = vol; let n: AudioNode = s; if (o.lp) { const f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = o.lp; n = n.connect(f); } n = n.connect(g); if (o.at) n = n.connect(this.pan(o.at[0], o.at[1], o.at[2], o.ref ?? 3)); n.connect(this.out[o.out ?? 'fx']);
