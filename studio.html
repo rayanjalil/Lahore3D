@@ -10,7 +10,7 @@
 :root{--ink:#0d1613;--panel:#12201b;--line:#22352d;--ivory:#efe7d6;--sage:#93a89d;--genda:#f3a91c;--brick:#c2553a;--ok:#6fc08a}
 *{box-sizing:border-box;margin:0}
 html,body{height:100%;background:var(--ink);color:var(--ivory);font:400 15px/1.45 Anek,system-ui,sans-serif;overflow:hidden}
-.shell{height:100%;display:grid;grid-template-columns:var(--split,62%) 9px 1fr}
+.shell{height:100%;display:grid;grid-template-columns:var(--split,62%) 9px 1fr;grid-template-rows:minmax(0,1fr)}
 .stage{position:relative;min-width:0;background:#000}
 .stage iframe{width:100%;height:100%;border:0;display:block}
 .stage .open{position:absolute;right:14px;top:14px;color:var(--ivory);background:rgba(13,22,19,.78);padding:7px 13px 5px;border-radius:3px;text-decoration:none;font-weight:600;font-size:13px}
@@ -18,7 +18,7 @@ html,body{height:100%;background:var(--ink);color:var(--ivory);font:400 15px/1.4
 .gutter{background:var(--line);cursor:col-resize;position:relative}
 .gutter::after{content:"";position:absolute;inset:calc(50% - 22px) 3px;border-radius:2px;background:var(--sage);opacity:.55}
 .gutter:hover::after,.gutter.on::after{background:var(--genda);opacity:1}
-aside{min-width:0;display:flex;flex-direction:column;background:var(--panel)}
+aside{min-width:0;min-height:0;display:flex;flex-direction:column;background:var(--panel)}
 header{padding:20px 24px 18px;border-bottom:1px solid var(--line);display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
 h1{font-weight:750;font-stretch:118%;font-size:22px;line-height:1.05;letter-spacing:-.01em}
 h1 span{display:block;font-weight:400;font-stretch:100%;font-size:14px;color:var(--sage);letter-spacing:0;margin-top:6px}
@@ -27,7 +27,7 @@ h1 span{display:block;font-weight:400;font-stretch:100%;font-size:14px;color:var
 .dot{width:9px;height:9px;border-radius:50%;background:var(--genda);animation:p 1.6s infinite}
 @keyframes p{50%{opacity:.25}}
 .now b{font-weight:600;font-size:17px}
-.scroll{overflow:auto;flex:1;scrollbar-color:var(--line) transparent}
+.scroll{overflow:auto;flex:1;min-height:0;scrollbar-color:var(--line) transparent}
 .systems{padding:16px 24px 18px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:5px 20px}
 .systems div{display:flex;gap:9px;align-items:baseline;font-size:14px;color:var(--sage)}
 .systems div::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;border:1.5px solid currentColor;transform:translateY(-1px)}
