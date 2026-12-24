@@ -42,6 +42,16 @@ The renderer is three.js on WebGL 2. Its standard material is extended through `
 
 [`post.ts`](../src/render/post.ts) adds ambient occlusion, bloom, exposure and film grading.
 
+## Even frames
+
+A game that streams a city stutters if one frame has too much to do. Three things keep it even:
+
+- **Shaders are compiled behind the loading screen.** `warm()` in [`game.ts`](../src/game/game.ts) draws one of everything once, after the sky and lamps are set, because each shader depends on them. The compiled programs are then held for good.
+- **New blocks arrive in small steps.** Meshes come ready-made from the workers, and the map paints building outlines in sixteen pieces per square kilometre.
+- **The drawing resolution adapts.** `pace()` in [`settings.ts`](../src/game/settings.ts) lowers it in steps when frames run late, and raises it again when there is room. If two steps bring nothing, the processor is the limit, so it goes back to the sharper picture.
+
+`tools/profile.mjs` shows which functions fill the slowest frames.
+
 ## People
 
 Bodies come from MakeHuman and share a 31-bone skeleton. The crowd reads its poses from one baked texture. The player and up to 95 nearby people have a live pose in the same texture, which allows blending, looking around and reaching for a steering wheel ([`puppet.ts`](../src/actors/puppet.ts)).
@@ -68,6 +78,14 @@ Bodies come from MakeHuman and share a 31-bone skeleton. The crowd reads its pos
 
 Six slots and an autosave live in the browser's local storage ([`save.ts`](../src/game/save.ts)). Nothing is sent anywhere.
 
+## Online
+
+`npm run build:web` builds the site, then [`squeeze.mjs`](../tools/squeeze.mjs) packs every `.bin` file in the result with Brotli, from 89 MB down to 51 MB. The files keep their names, so the server has to send them with `Content-Encoding: br`; [`vercel.json`](../vercel.json) does that. The browser unpacks them, and the game code does not notice.
+
+Surface textures are WebP, with a half-size set for every preset below Ultra.
+
+Animation tables are folded so that no picture is taller than 4096 pixels. Some browsers and older graphics chips refuse anything over 8192.
+
 ## Testing
 
 The tools drive the real game in Chrome:
@@ -78,4 +96,5 @@ The tools drive the real game in Chrome:
 | `tools/tour.mjs` | Photographs a list of places and times of day |
 | `tools/listen.mjs` | Records and measures the sound |
 | `tools/clip.mjs` | Films a few seconds of play |
+| `tools/profile.mjs` | Explains slow frames |
 | `tools/simtraffic.mjs` | Counts vehicles that overlap at busy junctions |
