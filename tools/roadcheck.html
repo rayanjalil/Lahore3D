@@ -1,0 +1,6 @@
+<!doctype html><base href="/"><script type="module">
+import { ChunkStore } from '/src/world/chunk.ts'; import { Graph, F, NX, NZ, CHUNK, X0, Z0 } from '/src/world/geo.ts';
+const g = await Graph.load(), S = new ChunkStore(); const jobs = []; for (let z = 0; z < NZ; z++) for (let x = 0; x < NX; x++) jobs.push(S.get(x, z)); await Promise.all(jobs);
+const n = new Array(13).fill(0), bad = new Array(13).fill(0), ex = [], hit = new Map(), o = {}; for (let e = 0; e < g.n; e++) { const c = g.cls[e]; if (c > 8 || g.flags[e] & (F.BRIDGE | F.TUNNEL | F.PASSAGE)) continue; const hw = g.hw(e); for (let s = 4; s < g.len[e] - 2; s += 6) { g.at(e, s, o); if (Math.abs(o.h) > .5) continue; n[c]++; const q = S.at(o.x, o.z), b = q ? q.bldg(o.x - q.ox, o.z - q.oz) : -1; if (b >= 0) { bad[c]++; const k = q.cx + ',' + q.cz + ',' + b; hit.set(k, (hit.get(k) ?? 0) + 1); if (c <= 3 && ex.length < 14) ex.push([c, Math.round(o.x), Math.round(o.z), Math.round(q.area[b]), q.bs[b], q.bh[b] / 2, q.names[b] ?? '']); } } }
+console.log('# class samples bad%: ' + n.map((v, i) => v ? `${i}:${(100 * bad[i] / v).toFixed(2)}%` : '').join(' ')); console.log('# buildings on roads ' + hit.size); console.log('# ' + JSON.stringify(ex)); window.__ready = 1;
+</script>
