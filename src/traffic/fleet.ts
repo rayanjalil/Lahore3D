@@ -19,6 +19,8 @@ export class Fleet {
     const packs = await Promise.all(KINDS.map(k => loadPack(ASSET(`veh/${k}.bin`)))); const im = await Promise.all(packs.map(p => createImageBitmap(new Blob([p.img]), { premultiplyAlpha: 'none', colorSpaceConversion: 'none', resizeWidth: res, resizeHeight: res, resizeQuality: 'high' }))); im.push(truckArt(res).transferToImageBitmap()); this.tex = arrayFromBitmaps(im, res);
     KINDS.forEach((k, i) => { const p = packs[i], m = p.meta; this.packs[k] = p; this.models[k] = { id: k, w: m.size[0], h: m.size[1], l: m.size[2], wheels: m.wheels, tris: m.tris }; });
   }
+  /** make every kind of material exist (see Game.warm) */
+  warm() { const k = KINDS[0]; for (let l = 0; this.packs[k]['i' + l]; l++) this.bucket(k, l); }
   private bucket(k: string, lod: number): VB {
     const id = k + lod; let b = this.buckets.get(id); if (b) return b; const p = this.packs[k], g = new THREE.InstancedBufferGeometry(), sh = this.buckets.get(k + 'g')?.g, layer = KINDS.indexOf(k);
     if (sh) for (const n of ['position', 'normal', 'uv', 'aC', 'aM']) g.setAttribute(n, sh.getAttribute(n)); else { g.setAttribute('position', new THREE.BufferAttribute(p.p, 3)); g.setAttribute('normal', new THREE.BufferAttribute(p.n, 3, true)); g.setAttribute('uv', new THREE.BufferAttribute(p.u, 2, true)); g.setAttribute('aC', new THREE.BufferAttribute(p.c, 4, true)); g.setAttribute('aM', new THREE.BufferAttribute(p.m, 4)); this.buckets.set(k + 'g', { g } as any); }

@@ -15,6 +15,8 @@ export class Props {
     const p = (this.pk = await loadPack(ASSET('props.bin'))), im = await Promise.all((p.meta.imgs as string[]).map((_, i) => createImageBitmap(new Blob([p['img' + i]]), { premultiplyAlpha: 'none', colorSpaceConversion: 'none', resizeWidth: res, resizeHeight: res, resizeQuality: 'high' }))); this.tex = arrayFromBitmaps(im, res);
     for (const m of p.meta.models) { const q = p[m.id + '.m'] as Uint8Array; let cut = false; for (let i = 0; i < q.length; i += 4) if (q[i] === 1 || q[i] === 9) { cut = true; break; } this.models[m.id] = { ...m, cut }; }
   }
+  /** make every kind of material exist (see Game.warm) */
+  warm() { for (const cut of [true, false]) { const m = Object.keys(this.models).find(k => this.models[k].cut === cut); if (m) for (let l = 0; this.pk[`${m}.i${l}`]; l++) this.bucket(m, l); } }
   private bucket(id: string, lod: number): PB {
     const key = id + lod; let b = this.buckets.get(key); if (b) return b; const p = this.pk, m = this.models[id], g = new THREE.InstancedBufferGeometry(), sh = this.buckets.get(id + 'g')?.g;
     if (sh) for (const n of ['position', 'normal', 'uv', 'aC', 'aM']) g.setAttribute(n, sh.getAttribute(n)); else { g.setAttribute('position', new THREE.BufferAttribute(p[id + '.p'], 4, true)); g.setAttribute('normal', new THREE.BufferAttribute(p[id + '.n'], 4, true)); g.setAttribute('uv', new THREE.BufferAttribute(p[id + '.u'], 2, true)); g.setAttribute('aC', new THREE.BufferAttribute(p[id + '.c'], 4, true)); g.setAttribute('aM', new THREE.BufferAttribute(p[id + '.m'], 4, true)); this.buckets.set(id + 'g', { g } as any); }

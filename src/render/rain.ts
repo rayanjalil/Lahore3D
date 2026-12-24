@@ -11,7 +11,7 @@ float roof(vec2 p){ vec2 u=(p-uTopC)/${(BOX + 6).toFixed(1)}+.5; if(any(lessThan
 #endif
  return uTopY-.1-d*(uTopF-.1); }`;
 export class Rain {
-  private top: THREE.WebGLRenderTarget; private cam: THREE.OrthographicCamera; private drops: THREE.Mesh; private rings: THREE.Mesh; private t = 0; private u: any; private lx = 1e9; private lz = 0; on = false;
+  private top: THREE.WebGLRenderTarget; private cam: THREE.OrthographicCamera; drops: THREE.Mesh; rings: THREE.Mesh; private t = 0; private u: any; private lx = 1e9; private lz = 0; on = false;
   constructor(private E: Engine) {
     const dt = new THREE.DepthTexture(160, 160, THREE.FloatType); dt.minFilter = dt.magFilter = THREE.NearestFilter; this.top = new THREE.WebGLRenderTarget(160, 160, { depthTexture: dt, depthBuffer: true }); const h = (BOX + 6) / 2; this.cam = new THREE.OrthographicCamera(-h, h, h, -h, .1, 70); this.cam.up.set(0, 0, -1);
     this.u = { uTime: U.uTime, uWind: U.uWind, uAmt: { value: 0 }, uTop: { value: dt }, uTopC: { value: new THREE.Vector2() }, uTopY: { value: 0 }, uTopF: { value: 70 }, uExpose: U.uExpose, uAmb: { value: new THREE.Color() }, uNight: U.uNight, uLamp: U.uLamp, uLampC: U.uLampC };

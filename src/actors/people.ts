@@ -92,6 +92,8 @@ export class People {
   }
   private depthMaterial(lod: number) { const m = new THREE.MeshDepthMaterial({ side: THREE.DoubleSide }); m.defines = { INFL: lod < 1 ? 4 : lod < 3 ? 2 : 1 } as any; m.onBeforeCompile = (s: any) => { Object.assign(s.uniforms, { tBones: { value: this.bones }, tDyn: { value: this.dyn } }); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + VERT).replace(inc('begin_vertex'), `${POSE} ${PLACE}`); }; m.customProgramCacheKey = () => 'peopleD' + lod; return m; }
   // ---------------------------------------------------------------- instances
+  /** make every kind of material exist (see Game.warm) */
+  warm(L: Look) { for (let l = 0; l < 4; l++) this.bucket(L, l); }
   bucket(L: Look, lod: number): Bucket { const k = L.id + lod; let b = this.buckets.get(k); if (!b) { b = new Bucket(this.geometry(L, lod), this.mats[lod], this.depth[lod], lod); this.buckets.set(k, b); this.group.add(b.mesh); } return b; }
   drop(L: Look) { for (let l = 0; l < 4; l++) { const b = this.buckets.get(L.id + l); if (b) { this.group.remove(b.mesh); b.mesh.geometry.dispose(); this.buckets.delete(L.id + l); this.live = this.live.filter(q => q !== b); } } }
   begin(x: number, z: number) { this.anchor.set(Math.round(x), 0, Math.round(z)); for (const b of this.live) b.n = 0; }
