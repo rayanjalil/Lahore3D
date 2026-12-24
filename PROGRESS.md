@@ -1,6 +1,6 @@
 # Lahore — The Open World: progress
 
-Last updated: 24 December 2026, 23:27
+Last updated: 24 December 2026, 23:32
 
 **Where it stands:** you can play it, on this computer or online at [lahore3d.vercel.app](https://lahore3d.vercel.app). Walk through Lahore, talk to people, browse and haggle in shops, buy and wear clothes, eat, hire a motorbike, run your own roadside stall, and find your way with a searchable city map and turn-by-turn directions. It starts from a proper main menu, a new game opens with a flight over the city, and games can be saved and loaded. The streets have sound: traffic, horns, market voices, footsteps, rain and the call to prayer. On this MacBook Pro it runs at a steady 60 frames per second with the High setting.
 
@@ -125,10 +125,10 @@ Frame rate on this MacBook Pro (M5) at full screen, 3024 × 1890, measured on 24
 
 | Preset | Anarkali Bazaar, 5 pm | Mall Road crossing | Minar-e-Pakistan |
 |---|---|---|---|
-| Ultra | 42 | 58 | 46 |
-| High (standard) | 65 | 85 | 70 |
-| Medium | 91 | not measured | not measured |
-| Low | 143 | not measured | not measured |
+| Ultra | 41 | 50 | 39 |
+| High (standard) | 68 | 84 | 60 |
+| Medium | 96 | 115 | 89 |
+| Low | 181 | 222 | 181 |
 
 With the limit on, High ran at a steady 60 with no frame longer than 19 ms, including in rain at the Railway Station.
 
