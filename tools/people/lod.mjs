@@ -1,0 +1,27 @@
+// People parts -> four levels of detail -> one compact pack.   node lod.mjs <raw/people> <public/assets/people>
+import { readFileSync, writeFileSync, readdirSync } from 'node:fs'; import { join } from 'node:path'; import { inflateRawSync } from 'node:zlib'; import { MeshoptSimplifier as MS, MeshoptEncoder as ME } from 'meshoptimizer';
+await MS.ready; await ME.ready; const [, , src, out, ...only] = process.argv;
+function npz(f) { // minimal .npz reader (stored or deflated)
+  const b = readFileSync(f), o = {}; let e = b.length - 22; while (b.readUInt32LE(e) !== 0x06054b50) e--; let p = b.readUInt32LE(e + 16), n = b.readUInt16LE(e + 10); if (p === 0xffffffff || n === 0xffff) throw new Error('zip64');
+  for (; n--;) { const m = b.readUInt16LE(p + 10), cs = b.readUInt32LE(p + 20), nl = b.readUInt16LE(p + 28), xl = b.readUInt16LE(p + 30), cl = b.readUInt16LE(p + 32), lo = b.readUInt32LE(p + 42), name = b.toString('utf8', p + 46, p + 46 + nl); p += 46 + nl + xl + cl; const h = lo + 30 + b.readUInt16LE(lo + 26) + b.readUInt16LE(lo + 28); let d = b.subarray(h, h + cs); if (m) d = inflateRawSync(d);
+    const hl = d.readUInt16LE(8), hd = d.toString('latin1', 10, 10 + hl), ty = /'descr': '([^']+)'/.exec(hd)[1], sh = /'shape': \(([^)]*)\)/.exec(hd)[1].split(',').map(s => s.trim()).filter(Boolean).map(Number), raw = d.subarray(10 + hl), ab = raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.length), T = { '<f4': Float32Array, '<i4': Int32Array, '<f8': Float64Array }[ty]; o[name.replace('.npy', '')] = { a: new T(ab), sh }; }
+  return o;
+}
+const RATIO = [1, .28, .075, .022], arrays = {}, meta = { bodies: {} }, report = [];
+for (const f of readdirSync(src).filter(f => f.endsWith('.npz') && (!only.length || only.includes(f.slice(0, -4))))) {
+  const body = f.slice(0, -4), Z = npz(join(src, f)), parts = [...new Set(Object.keys(Z).filter(k => k.includes('/')).map(k => k.split('/')[0]))], M = (meta.bodies[body] = { J: [...Z.J.a].map(v => +v.toFixed(4)), foot: +Z.foot.a[0].toFixed(4), parts: {} });
+  for (const k of parts) {
+    const g = n => Z[`${k}/${n}`].a, P = g('P'), N = g('N'), UV = g('UV'), W = g('W'), B = g('B'), L = g('L'), S = g('S'), T = new Uint32Array(g('T')), nv = P.length / 3; const isH = k.startsWith('hair_');
+    // weld for the simplifier: attributes keep faces and prints from smearing
+    const at = new Float32Array(nv * 6); for (let i = 0; i < nv; i++) { at.set([N[i * 3], N[i * 3 + 1], N[i * 3 + 2], UV[i * 2], UV[i * 2 + 1], 0], i * 6); }
+    const [rm] = ME.reorderMesh(T, true, true), O = new Uint32Array(rm.length); // vertex cache + fetch order
+    let nu = 0; for (const v of rm) if (v !== 0xffffffff) nu = Math.max(nu, v + 1); const per = (A, c, Ty) => { const o = new Ty(nu * c); for (let i = 0; i < nv; i++) if (rm[i] !== 0xffffffff) for (let j = 0; j < c; j++) o[rm[i] * c + j] = A[i * c + j]; return o; };
+    const p = per(P, 3, Float32Array), n = per(N, 3, Float32Array), uv = per(UV, 2, Float32Array), w = per(W, 4, Float32Array), bi = per(B, 4, Uint8Array), l = per(L, 1, Uint8Array), s = per(S, 1, Uint8Array), a = per(at, 6, Float32Array), lods = [T];
+    for (let q = 1; q < 4; q++) { const tgt = Math.max(12, Math.floor((T.length * RATIO[q]) / 3) * 3); let [ix] = MS.simplifyWithAttributes(T, p, 3, a, 6, [.35, .35, .35, .5, .5, 0], null, tgt, q === 1 ? .04 : .2, ['Prune']); if (ix.length > tgt * 1.6) [ix] = MS.simplifySloppy(T, p, 3, null, tgt, isH && q < 3 ? .12 : .3); lods.push(ix.length ? ix : lods[q - 1]); }
+    const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (let i = 0; i < nu; i++) for (let j = 0; j < 3; j++) { lo[j] = Math.min(lo[j], p[i * 3 + j]); hi[j] = Math.max(hi[j], p[i * 3 + j]); } const sc = Math.max(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]) / 65535, qp = new Uint16Array(nu * 3), qn = new Int8Array(nu * 3), qw = new Uint8Array(nu * 4), ls = new Uint8Array(nu * 2);
+    for (let i = 0; i < nu; i++) { for (let j = 0; j < 3; j++) { qp[i * 3 + j] = Math.round((p[i * 3 + j] - lo[j]) / sc); qn[i * 3 + j] = Math.round(n[i * 3 + j] * 127); } let sum = 0; for (let j = 0; j < 4; j++) sum += qw[i * 4 + j] = Math.round(w[i * 4 + j] * 255); qw[i * 4] += 255 - sum; ls[i * 2] = l[i]; ls[i * 2 + 1] = s[i]; }
+    const key = `${body}.${k}`; Object.assign(arrays, { [key + '.p']: qp, [key + '.n']: qn, [key + '.u']: new Float32Array(uv), [key + '.w']: qw, [key + '.b']: bi, [key + '.l']: ls }); lods.forEach((x, q) => (arrays[`${key}.${q}`] = nu < 65536 ? new Uint16Array(x) : new Uint32Array(x))); M.parts[k] = { lo: lo.map(v => +v.toFixed(5)), sc, tris: lods.map(x => x.length / 3) }; report.push(`${key} ${lods.map(x => x.length / 3).join('/')}`);
+  }
+}
+const D = new Map([[Uint8Array, 'u1'], [Int8Array, 'i1'], [Uint16Array, 'u2'], [Uint32Array, 'u4'], [Float32Array, 'f4']]), sec = {}, blobs = []; let off = 0; for (const [k, a] of Object.entries(arrays)) { const b = Buffer.from(a.buffer, a.byteOffset, a.byteLength), pad = (8 - (b.length % 8)) % 8; sec[k] = [D.get(a.constructor), off, a.length]; blobs.push(b, Buffer.alloc(pad)); off += b.length + pad; }
+let h = Buffer.from(JSON.stringify({ ...meta, _: sec })); h = Buffer.concat([h, Buffer.alloc((8 - ((4 + h.length) % 8)) % 8, 32)]); const l4 = Buffer.alloc(4); l4.writeUInt32LE(h.length); writeFileSync(join(out, 'people.bin'), Buffer.concat([l4, h, ...blobs])); console.log(report.join('\n')); console.log('people.bin', ((off + h.length) / 1048576).toFixed(2), 'MB', report.length, 'parts');
