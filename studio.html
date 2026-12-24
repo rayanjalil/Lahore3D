@@ -46,7 +46,7 @@ dialog::backdrop{background:rgba(5,10,8,.9)}
 </head>
 <body>
 <div class="shell" id="shell">
-  <section class="stage"><iframe id="game" src="/index.html" title="Live game" allow="fullscreen; autoplay; gamepad"></iframe><a class="open" href="/index.html" target="_blank">Play full screen</a></section>
+  <section class="stage"><iframe id="game" src="index.html" title="Live game" allow="fullscreen; autoplay; gamepad"></iframe><a class="open" href="index.html" target="_blank">Play full screen</a></section>
   <div class="gutter" id="gutter" role="separator" aria-label="Resize panes"></div>
   <aside>
     <header><h1>Lahore, the open world<span id="count">Live build</span></h1><div class="ur" lang="ur">لاہور</div></header>
@@ -58,10 +58,10 @@ dialog::backdrop{background:rgba(5,10,8,.9)}
 <script type="module">
 const $=id=>document.getElementById(id);let last='';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-async function pull(){try{const t=await(await fetch('/studio/feed.json?'+Date.now())).text();if(t!==last){last=t;draw(JSON.parse(t))}}catch{}setTimeout(pull,2500)}
+async function pull(){try{const t=await(await fetch('studio/feed.json?'+Date.now())).text();if(t!==last){last=t;draw(JSON.parse(t))}}catch{}setTimeout(pull,2500)}
 function draw(d){$('now').textContent=d.now;const done=d.systems.filter(s=>s.state==='done').length;$('count').textContent=`${done} of ${d.systems.length} systems working`;
 $('systems').innerHTML=d.systems.map(s=>`<div class="${esc(s.state)}">${esc(s.name)}</div>`).join('');
-$('feed').innerHTML=[...d.items].reverse().map(i=>`<article class="item"><time>${esc(i.at)}</time><h2>${esc(i.title)}</h2>${i.text?`<p>${esc(i.text)}</p>`:''}${i.img?`<img src="/studio/${esc(i.img)}" alt="${esc(i.title)}" loading="lazy">`:''}</article>`).join('')}
+$('feed').innerHTML=[...d.items].reverse().map(i=>`<article class="item"><time>${esc(i.at)}</time><h2>${esc(i.title)}</h2>${i.text?`<p>${esc(i.text)}</p>`:''}${i.img?`<img src="studio/${esc(i.img)}" alt="${esc(i.title)}" loading="lazy">`:''}</article>`).join('')}
 $('feed').onclick=e=>{if(e.target.tagName==='IMG'){$('zoom').firstElementChild.src=e.target.src;$('zoom').showModal()}};$('zoom').onclick=()=>$('zoom').close();
 const g=$('gutter');g.onpointerdown=e=>{g.setPointerCapture(e.pointerId);g.classList.add('on');$('game').style.pointerEvents='none'};
 g.onpointermove=e=>{if(g.classList.contains('on'))$('shell').style.setProperty('--split',Math.min(85,Math.max(25,e.clientX/innerWidth*100))+'%')};
