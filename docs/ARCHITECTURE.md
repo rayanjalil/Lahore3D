@@ -74,6 +74,8 @@ Bodies come from MakeHuman and share a 31-bone skeleton. The crowd reads its pos
 
 [`traffic.ts`](../src/traffic/traffic.ts) drives up to 280 vehicles along the road graph. Each follows the one in front with the intelligent driver model, keeps left, obeys the signals in [`signals.ts`](../src/traffic/signals.ts), gives way, and stops for people crossing.
 
+Each vehicle has four detail levels. The nearest is the real model. Simplifying that model further would tear its paintwork, so the distant levels are something else: a closed shell wrapped around the model, painted with pictures of it taken from the left, right, top, front and back. [`shell.html`](../tools/vehicles/shell.html) makes them, and the picture's alpha channel tells the shader what takes the paint colour and what is a lamp. A car costs about 1,200, 450 and 170 triangles that way.
+
 ## Money and trade
 
 [`src/economy`](../src/economy) holds goods, prices, shops and stalls. A passer-by at your stall has a budget, a taste and a mood. They look, ask, haggle, buy or leave. Rent and wages go out at midnight, and a helper keeps selling while you are elsewhere.
@@ -112,5 +114,6 @@ The tools drive the real game in Chrome:
 | `tools/clip.mjs` | Films a few seconds of play |
 | `tools/profile.mjs` | Explains slow frames |
 | `tools/simtraffic.mjs` | Counts vehicles that overlap at busy junctions |
+| `tools/vehicles/lab.html` | Shows every vehicle side by side at a chosen detail level |
 | `tools/clicks.mjs` | Starts a new game with the mouse captured and clicks through a shop, the map, the bag and the pause page |
 | `tools/capture.mjs` | Checks that the mouse is let go and taken back at the right moments |
