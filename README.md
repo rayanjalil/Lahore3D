@@ -31,7 +31,11 @@ There is no fictional map here. The streets, the canal, the parks and the landma
 
 ## Play it
 
-**In the browser:** open **[lahore3d.vercel.app](https://lahore3d.vercel.app)** on a computer with a keyboard and mouse. Chrome is the most tested browser; it also runs in Firefox and in Safari's engine. The first visit downloads about 55 MB, so give the loading screen a moment. An M5 MacBook Pro holds 60 frames a second at full screen on High. On a slower computer, pick a lower preset under Settings.
+**In the browser:** open **[lahore3d.vercel.app](https://lahore3d.vercel.app)** on a computer or a phone. Chrome is the most tested browser; it also runs in Firefox and in Safari's engine. The first visit downloads about 55 MB, so give the loading screen a moment.
+
+The game picks a graphics level that suits your device, and steps down by itself if it runs slowly. You can choose your own under Settings. An M5 MacBook Pro holds 60 frames a second at full screen on High.
+
+**On a phone:** open the same link and hold the phone sideways. Phone play has been tested on a virtual Android phone, not yet on an iPhone. An older phone with little memory may struggle.
 
 **On your own computer:** you need [Node.js](https://nodejs.org) 22 or newer and a recent version of Chrome.
 
@@ -87,6 +91,8 @@ Also modelled: Lahore Fort, Hazuri Bagh, Data Darbar, Wazir Khan Mosque, Delhi G
 | `Esc` | Pause |
 
 Every key can be changed in Settings.
+
+On a phone, the left thumb walks (pull the stick far out to run) and the right thumb looks around. Tap the marigold card to talk, buy or get in. Buttons cover the map, bag, stall, camera, jump and crouch, and while driving: gas, brake, horn and lights. Pinch to zoom the map.
 
 ## How it works
 

@@ -1,6 +1,6 @@
 # Lahore — The Open World: progress
 
-Last updated: 24 December 2026, 22:33
+Last updated: 24 December 2026, 23:16
 
 **Where it stands:** you can play it, on this computer or online at [lahore3d.vercel.app](https://lahore3d.vercel.app). Walk through Lahore, talk to people, browse and haggle in shops, buy and wear clothes, eat, hire a motorbike, run your own roadside stall, and find your way with a searchable city map and turn-by-turn directions. It starts from a proper main menu, a new game opens with a flight over the city, and games can be saved and loaded. The streets have sound: traffic, horns, market voices, footsteps, rain and the call to prayer. On this MacBook Pro it runs at a steady 60 frames per second with the High setting.
 
@@ -39,6 +39,8 @@ Contents: [What's done](#whats-done) · [What's left](#whats-left) · [Key desig
 | Workshop page | Working | Shows the running game on the left and a live build log on the right. |
 | Online version | Working | Live at [lahore3d.vercel.app](https://lahore3d.vercel.app), with the data packed to about 95 MB. A first visit downloads about 55 MB. Downloads that hang or break off are made again: the game still started with 33 requests sabotaged on purpose. |
 | GitHub | Working | [rayanjalil/Lahore3D](https://github.com/rayanjalil/Lahore3D), one commit per improvement. |
+| Phones | Working on a virtual Android phone | Touch controls, pages arranged for small screens, and a light graphics level that the game picks by itself. Tested on a virtual Pixel 8: a new game, walking, shopping, the map, hiring and driving a car. **Not tested on an iPhone**, because this Mac has no way to imitate one. Older phones with little memory may still struggle. |
+| Slower laptops | Working | The game guesses a level from the graphics chip and steps down by itself when it runs slowly. Tested by slowing this Mac's processor 8 times: it went from 10 to about 52 frames a second in half a minute. |
 | Other browsers | Working | Chrome, Firefox and Safari's engine all start the game, show the crowd and run smoothly. Only Chrome has been played through at length. |
 
 
@@ -116,7 +118,7 @@ You can also add `&w=` with `sunny`, `cloudy`, `rain`, `fog` or `dusty`, and `&q
 | Bug | Status |
 |---|---|
 | A few vehicles brush through each other at busy junctions (about 1 to 4 pairs out of 280 at any moment). | Open, minor. |
-| In a very low window (under about 500 pixels) the main menu's last entries overlap the credits link. | Open, minor. |
+| Cars and vans about 20 to 50 m away look crumpled, because their simplified shapes smear the paintwork. It shows most on the lighter graphics levels. | Open, being worked on. |
 
 Fixed and checked on screen on 24 December: dark band across the ground, blue smear on the horizon, pale leaves, missing road surface at junctions, half-empty Walled City, newly built data files loading as a web page, bare orange soil in the markets, shop shelves showing plain coloured blocks, people, vehicles and tree crowns vanishing in busy places, giant kiosks, ordinary buildings standing inside landmark grounds, empty mall halls, missing shopkeepers, unlit roads too dark to ride at night, invisible direction arrows, banded palm trunks, small black specks, a greenish haze, puddles that looked like snow, falling forever through the park lake, a creased canal, a pitch-dark park, drivers whose legs poked through the car, dotted glass, black windscreens in first person, a pedestrian fault that could stop the sound, paving that changed between starts, mall floors nobody could reach, streets without people in Firefox, short freezes when new streets loaded, overlapping speech bubbles, passers-by blocking the camera at shop counters, a menu view filmed from under the mosque floor, a 16-second black screen before the opening flight, passers-by walking through the camera, a loading screen that could wait for ever on a bad connection, shop lists that did not react to the mouse when opened from a conversation, a camera that stopped following the mouse after Esc or after the full opening flight, and a diagonal pattern on the park lake.
 

@@ -34,6 +34,8 @@ The game never needs the raw downloads.
 
 [`world.ts`](../src/world/world.ts) keeps three rings around the player: full street detail, simplified blocks, and a far city that fades into the haze. Buildings, trees, people and vehicles each have their own detail levels. Only what the camera can see is drawn, and repeated things are drawn as instances.
 
+Triangles cost more than pixels here, so a city block is prepared in a way that lets most of it be skipped. [`split.ts`](../src/world/split.ts) sorts each block's triangles into cells of 64 or 128 m, and inside a cell by the thickness of the part they belong to. The camera and every shadow layer then draw only the cells they can see, and leave out railings, ledges and wires that would be thinner than about half a pixel at that distance. Trees are sorted by distance in the same spirit, and far buildings are boxes with only the three sides that face the camera.
+
 Simulation also gets cheaper with distance. People beyond about 45 m stop steering around each other, and beyond the crowd radius they do not exist until you come closer.
 
 ## Drawing
@@ -51,6 +53,16 @@ A game that streams a city stutters if one frame has too much to do. Three thing
 - **The drawing resolution adapts.** `pace()` in [`settings.ts`](../src/game/settings.ts) lowers it in steps when frames run late, and raises it again when there is room. If two steps bring nothing, the processor is the limit, so it goes back to the sharper picture.
 
 `tools/profile.mjs` shows which functions fill the slowest frames.
+
+## Phones and slower laptops
+
+[`device.ts`](../src/core/device.ts) looks at the graphics chip and the kind of pointer, and suggests one of five levels: Phone, Low, Medium, High or Ultra. They are listed in `QUALITY` in [`engine.ts`](../src/render/engine.ts). If the game still runs too slowly, `ease()` in [`settings.ts`](../src/game/settings.ts) moves to the next lighter level and says so on screen. It never overrules a level the player has picked.
+
+On the two lightest levels, textures are half size and houses are built from fewer pieces. On phones, the long street recordings are also kept in one channel at half the rate.
+
+[`touch.ts`](../src/ui/touch.ts) turns thumbs into the same input the keyboard gives, so the rest of the game does not know the difference. [`small.css`](../src/ui/small.css) rearranges the pages for small screens, upright or sideways.
+
+A phone may take the graphics away when another app needs the memory. The game then saves, reloads the page and carries on from the same spot (`lost()` in [`shell.ts`](../src/game/shell.ts)).
 
 ## People
 
@@ -100,3 +112,5 @@ The tools drive the real game in Chrome:
 | `tools/clip.mjs` | Films a few seconds of play |
 | `tools/profile.mjs` | Explains slow frames |
 | `tools/simtraffic.mjs` | Counts vehicles that overlap at busy junctions |
+| `tools/clicks.mjs` | Starts a new game with the mouse captured and clicks through a shop, the map, the bag and the pause page |
+| `tools/capture.mjs` | Checks that the mouse is let go and taken back at the right moments |
