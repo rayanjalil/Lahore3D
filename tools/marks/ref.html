@@ -1,0 +1,8 @@
+<!doctype html><meta charset=utf8><body style="margin:0;background:#9ab"><script type=module>
+import * as T from 'three'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+const q=new URLSearchParams(location.search),W=innerWidth,H=innerHeight,r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(W,H);document.body.append(r.domElement);r.setClearColor(0x9fb4c4);r.setScissorTest(true);
+const s=new T.Scene();s.add(new T.HemisphereLight(0xffffff,0x887766,2));const d=new T.DirectionalLight(0xfff0dd,3);d.position.set(3,5,4);s.add(d);
+const g=(await new GLTFLoader().loadAsync('http://localhost:5199/glb/'+q.get('id')+'.glb')).scene;s.add(g);const b=new T.Box3().setFromObject(g),c=b.getCenter(new T.Vector3()),z=b.getSize(new T.Vector3());document.title=[z.x,z.y,z.z].map(v=>v.toFixed(2)).join('x');
+const V=(q.get('v')||'0,0,1;.7,.35,1;0,1,.01').split(';').map(v=>v.split(',').map(Number)),R=Math.max(z.x,z.y,z.z);V.forEach((v,i)=>{const w=W/V.length,k=v[3]||1,cy=v[4]??0;const a=w/H,h=R*.55*k,cam=new T.OrthographicCamera(-h*a,h*a,h,-h,.01,R*20);const D=new T.Vector3(v[0],v[1],v[2]).normalize().multiplyScalar(R*4);const t=c.clone();t.y+=cy*z.y;cam.position.copy(t).add(D);cam.lookAt(t);r.setViewport(i*w,0,w,H);r.setScissor(i*w,0,w,H);r.render(s,cam)});
+let n=0;g.traverse(o=>{if(o.geometry)n+=(o.geometry.index?.count??o.geometry.attributes.position.count)/3});console.log('size',document.title,'tris',n);window.__ready=1;
+</script>
