@@ -1,4 +1,5 @@
 // Shared math, hashing, RNG, events and the binary "pack" loader used by every data file.
+import { bytes } from './net';
 export const TAU = Math.PI * 2;
 export const clamp = (x: number, a: number, b: number) => (x < a ? a : x > b ? b : x);
 export const sat = (x: number) => (x < 0 ? 0 : x > 1 ? 1 : x);
@@ -34,8 +35,7 @@ export function parsePack(buf: ArrayBuffer): Pack {
   return out;
 }
 export async function loadPack(url: string): Promise<Pack> {
-  const r = await fetch(url); if (!r.ok) throw new Error(`${url}: ${r.status}`);
-  return parsePack(await r.arrayBuffer());
+  return parsePack(await bytes(url));
 }
 
 type Fn = (...a: any[]) => void;

@@ -4,6 +4,7 @@ import { inPoly } from './mesher';
 import { loadPack, type Pack } from '../core/util';
 import { CLEAR, MARKS } from './marks/list';
 import { Rails } from './rails';
+import { get } from '../core/net';
 
 export const enum A { Lawn = 1, Flower, Farm, Wood, Cemetery, Bare, Plaza, Parking, Water, Pitch, Rail, Runway, Cut, Park = 16, Drain }
 interface Ground { r: number[]; b: [number, number, number, number]; tree: boolean }
@@ -11,7 +12,7 @@ let ground: Promise<{ g: Ground[]; rails: Rails }> | null = null;
 /** land that belongs to landmarks and railways: ordinary buildings and trees on it are dropped as a chunk is read */
 export function keepClear() {
   const add = (o: Ground[], r: number[], tree: boolean) => { const b: Ground['b'] = [1e9, 1e9, -1e9, -1e9]; for (let i = 0; i < r.length; i += 2) { b[0] = Math.min(b[0], r[i]); b[2] = Math.max(b[2], r[i]); b[1] = Math.min(b[1], r[i + 1]); b[3] = Math.max(b[3], r[i + 1]); } o.push({ r, b, tree }); };
-  return (ground ??= Promise.all([fetch(DATA + 'landmarks.json').then(r => r.json()), Rails.load()]).then(([d, rails]) => { const g: Ground[] = []; for (const [id, v] of Object.entries<any>(d.plans)) if (MARKS[id]) add(g, typeof v.ring[0] === 'number' ? v.ring : v.ring.flat(), true); for (const [x, z, hw, hd, yaw, tree] of CLEAR) { const c = Math.cos(yaw), s = Math.sin(yaw), r: number[] = []; for (const [a, b] of [[-hw, -hd], [hw, -hd], [hw, hd], [-hw, hd]]) r.push(x + a * c + b * s, z - a * s + b * c); add(g, r, tree); } return { g, rails }; }));
+  return (ground ??= Promise.all([get(DATA + 'landmarks.json').then(r => r.json()), Rails.load()]).then(([d, rails]) => { const g: Ground[] = []; for (const [id, v] of Object.entries<any>(d.plans)) if (MARKS[id]) add(g, typeof v.ring[0] === 'number' ? v.ring : v.ring.flat(), true); for (const [x, z, hw, hd, yaw, tree] of CLEAR) { const c = Math.cos(yaw), s = Math.sin(yaw), r: number[] = []; for (const [a, b] of [[-hw, -hd], [hw, -hd], [hw, hd], [-hw, hd]]) r.push(x + a * c + b * s, z - a * s + b * c); add(g, r, tree); } return { g, rails }; }));
 }
 function strip(p: Pack, K: { g: Ground[]; rails: Rails }) {
   const ox = p.meta.ox, oz = p.meta.oz, G = K.g.filter(q => q.b[0] < ox + 560 && q.b[2] > ox - 560 && q.b[1] < oz + 560 && q.b[3] > oz - 560); let rail = false; K.rails.each(ox - 520, oz - 520, ox + 520, oz + 520, () => { rail = true; }); if (!G.length && !rail) return;
@@ -55,7 +56,7 @@ export class ChunkStore {
   private m = new Map<number, Promise<ChunkData | null>>(); ready = new Map<number, ChunkData | null>();
   get(cx: number, cz: number): Promise<ChunkData | null> {
     if (cx < 0 || cz < 0 || cx >= NX || cz >= NZ) return Promise.resolve(null); const k = cz * NX + cx; let p = this.m.get(k);
-    if (!p) { p = Promise.all([loadPack(`${DATA}chunks/${cx}_${cz}.bin`), keepClear()]).then(([q, K]) => { strip(q, K); return new ChunkData(q); }).catch(() => null); this.m.set(k, p); p.then(c => this.ready.set(k, c)); } return p;
+    if (!p) { p = Promise.all([loadPack(`${DATA}chunks/${cx}_${cz}.bin`), keepClear()]).then(([q, K]) => { strip(q, K); return new ChunkData(q); }).catch(() => null); this.m.set(k, p); p.then(c => { this.ready.set(k, c); if (!c) this.m.delete(k); /* ask again next time */ }); } return p;
   }
   at(x: number, z: number) { return this.ready.get(Math.floor((z - Z0) / CHUNK) * NX + Math.floor((x - X0) / CHUNK)) ?? null; }
   /** any generic building at a world position (loaded chunks only) */

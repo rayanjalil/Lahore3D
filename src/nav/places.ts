@@ -1,6 +1,7 @@
 // The directory of Lahore: famous places, stations, neighbourhoods, named roads and thirty thousand mapped businesses, with search.
 import { DATA, type Graph } from '../world/geo';
 import type { Place } from '../game/state';
+import { get } from '../core/net';
 export interface Famous extends Place { id: string; blurb: string; r: number }
 const F = (id: string, name: string, ur: string, x: number, z: number, r: number, kind: string, blurb: string): Famous => ({ id, name, ur, x, z, r, kind, blurb });
 export const FAMOUS: Famous[] = [
@@ -19,7 +20,7 @@ export class Directory {
   groups: string[] = []; list: [string, number, number, number, number][] = []; hoods: [string, number, number, string][] = []; stations: { x: number; z: number; en: string; ur: string; k: string; under: number }[] = []; private keys: string[] = []; private roads: { name: string; ur: string; n: string; e: number }[] = []; ready = false; private grid = new Map<number, number[]>();
   constructor(private g: Graph) { }
   async load() {
-    const [p, s] = await Promise.all([fetch(DATA + 'places.json').then(r => r.json()), fetch(DATA + 'stations.json').then(r => r.json()).catch(() => [])]); this.groups = p.groups; this.list = p.places; this.hoods = p.hoods.filter((q: any) => q[0] !== 'Lahore'); this.stations = (s.stations ?? s).map((q: any) => Array.isArray(q) ? { x: q[0], z: q[1], en: q[2], ur: q[3], k: q[4], under: q[5] } : q); this.keys = this.list.map(q => norm(q[0])); this.list.forEach((q, i) => { const k = Math.floor(q[1] / 512) * 4096 + Math.floor(q[2] / 512); (this.grid.get(k) ?? this.grid.set(k, []).get(k)!).push(i); });
+    const [p, s] = await Promise.all([get(DATA + 'places.json').then(r => r.json()), get(DATA + 'stations.json').then(r => r.json()).catch(() => [])]); this.groups = p.groups; this.list = p.places; this.hoods = p.hoods.filter((q: any) => q[0] !== 'Lahore'); this.stations = (s.stations ?? s).map((q: any) => Array.isArray(q) ? { x: q[0], z: q[1], en: q[2], ur: q[3], k: q[4], under: q[5] } : q); this.keys = this.list.map(q => norm(q[0])); this.list.forEach((q, i) => { const k = Math.floor(q[1] / 512) * 4096 + Math.floor(q[2] / 512); (this.grid.get(k) ?? this.grid.set(k, []).get(k)!).push(i); });
     const g = this.g, best = new Map<number, number>(); for (let e = 0; e < g.n; e++) { const nm = g.name[e]; if (!nm) continue; const o = best.get(nm); if (o === undefined || g.cls[e] < g.cls[o] || (g.cls[e] === g.cls[o] && g.len[e] > g.len[o])) best.set(nm, e); } for (const [nm, e] of best) { const q = g.names[nm] as any, en = Array.isArray(q) ? q[0] : q; if (en) this.roads.push({ name: en, ur: Array.isArray(q) ? q[1] ?? '' : '', n: norm(en), e }); } this.ready = true;
   }
   /** nearest places of one group */

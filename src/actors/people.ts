@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { loadPack, clamp, type Pack } from '../core/util';
 import { ASSET, arrayFromBitmaps } from '../render/textures';
 import { inc, patch } from '../render/globals';
+import { get } from '../core/net';
 
 export const NB = 31, TW = NB * 3, DYN = 96; // bones, texels per row, rows reserved for characters posed on the CPU
 export const B = { pelvis: 0, spine1: 1, spine2: 2, spine3: 3, neck: 4, head: 5, jaw: 6, clavL: 7, armL: 8, foreL: 9, handL: 10, clavR: 15, armR: 16, foreR: 17, handR: 18, thighL: 23, calfL: 24, footL: 25, toeL: 26, thighR: 27, calfR: 28, footR: 29, toeR: 30 } as const;
@@ -38,7 +39,7 @@ export class People {
   bodies = {} as Record<BodyId, Body>; clips: Record<string, ClipInfo> = {}; tex!: THREE.DataArrayTexture; group = new THREE.Group();
   private pack!: Pack; private an!: Pack; private bones!: THREE.DataTexture; private dyn!: THREE.DataTexture; dynData = new Float32Array(TW * 4 * DYN); private rows = new Map<string, number>(); private mats: THREE.Material[] = []; private depth: THREE.Material[] = []; private buckets = new Map<string, Bucket>(); private live: Bucket[] = []; private anchor = new THREE.Vector3(); fps = 30;
   async load(res = 1024) {
-    const [p, a, imgs] = await Promise.all([loadPack(ASSET('people/people.bin')), loadPack(ASSET('people/anim.bin')), Promise.all(LAYERS.map(async l => createImageBitmap(await (await fetch(ASSET(`people/${l}.webp`))).blob(), { premultiplyAlpha: 'none', colorSpaceConversion: 'none', resizeWidth: res, resizeHeight: res, resizeQuality: 'high' })))]); this.pack = p; this.an = a; this.fps = a.meta.fps;
+    const [p, a, imgs] = await Promise.all([loadPack(ASSET('people/people.bin')), loadPack(ASSET('people/anim.bin')), Promise.all(LAYERS.map(async l => createImageBitmap(await (await get(ASSET(`people/${l}.webp`))).blob(), { premultiplyAlpha: 'none', colorSpaceConversion: 'none', resizeWidth: res, resizeHeight: res, resizeQuality: 'high' })))]); this.pack = p; this.an = a; this.fps = a.meta.fps;
     // decode through WebGL so colour under transparent hair survives
     this.tex = arrayFromBitmaps(imgs, res); for (const [k, v] of Object.entries(a.meta.clips as Record<string, number[]>)) this.clips[k] = { o: v[0], n: v[1], loop: !!v[2], speed: v[3], dur: (v[1] - 1) / this.fps };
     for (const [k, v] of Object.entries(p.meta.bodies as Record<string, any>)) { const J = new Float32Array(v.J), foot = v.foot; for (let i = 0; i < NB; i++) J[i * 3 + 1] -= foot; this.bodies[k as BodyId] = { J, hip: J[1], foot, height: 0, parts: v.parts }; let top = 0; for (const q of Object.keys(v.parts)) if (q.startsWith('head')) { const m = v.parts[q], P = p[`${k}.${q}.p`] as Uint16Array; for (let i = 1; i < P.length; i += 3) top = Math.max(top, P[i] * m.sc + m.lo[1]); } this.bodies[k as BodyId].height = top - foot; }

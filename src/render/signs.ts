@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { Rng } from '../core/util';
 import { ASSET, arrayFromBitmaps } from './textures';
+import { get } from '../core/net';
 const PRE: [string, string][] = [['النور', 'Al-Noor'], ['مدینہ', 'Madina'], ['راوی', 'Ravi'], ['پنجاب', 'Punjab'], ['شاہین', 'Shaheen'], ['گلستان', 'Gulistan'], ['چاند', 'Chand'], ['ستارہ', 'Sitara'], ['مہران', 'Mehran'], ['نیو لاہور', 'New Lahore'], ['رحمت', 'Rehmat'], ['صادق', 'Sadiq'], ['انمول', 'Anmol'], ['خوشبو', 'Khushboo'], ['دلکش', 'Dilkash'], ['ملن', 'Milan'], ['نایاب', 'Nayab'], ['پاک', 'Pak'], ['سلطان', 'Sultan'], ['شالیمار', 'Shalimar'], ['مغل', 'Mughal'], ['چوہدری', 'Chaudhry'], ['بٹ', 'Butt'], ['ملک', 'Malik'], ['شیخ', 'Sheikh'], ['فرینڈز', 'Friends'], ['سپر', 'Super'], ['سٹی', 'City'], ['گولڈن', 'Golden'], ['لکی', 'Lucky']];
 const TYP: [string, string][][] = [
   [['گارمنٹس', 'Garments'], ['فیشن', 'Fashion'], ['بوتیک', 'Boutique'], ['کلیکشن', 'Collection']], [['کریانہ سٹور', 'Karyana Store'], ['سپر سٹور', 'Super Store'], ['مارٹ', 'Mart'], ['ٹریڈرز', 'Traders']], [['الیکٹرونکس', 'Electronics'], ['الیکٹرک سٹور', 'Electric Store'], ['سولر سنٹر', 'Solar Centre']], [['موبائل زون', 'Mobile Zone'], ['موبائل سنٹر', 'Mobile Centre'], ['کمیونیکیشن', 'Communications']],
@@ -47,7 +48,7 @@ function shade2(c: string, k: number) { const d = document.createElement('canvas
 function tex(cv: HTMLCanvasElement) { const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; return t; }
 /** used only when the baked shelf photographs are missing */
 /** shelf displays rendered by tools/shops/bake.html; alpha holds depth */
-export async function shopArt(w = 1024): Promise<THREE.DataArrayTexture> { const im = await Promise.all(Array.from({ length: 16 }, async (_, i) => { const r = await fetch(ASSET(`shop/${i}.webp`)); return createImageBitmap(await r.blob(), { premultiplyAlpha: 'none', colorSpaceConversion: 'none', resizeWidth: w, resizeHeight: w / 2, resizeQuality: 'high' }); })); return arrayFromBitmaps(im, w, w / 2); }
+export async function shopArt(w = 1024): Promise<THREE.DataArrayTexture> { const im = await Promise.all(Array.from({ length: 16 }, async (_, i) => { const r = await get(ASSET(`shop/${i}.webp`)); return createImageBitmap(await r.blob(), { premultiplyAlpha: 'none', colorSpaceConversion: 'none', resizeWidth: w, resizeHeight: w / 2, resizeQuality: 'high' }); })); return arrayFromBitmaps(im, w, w / 2); }
 
 /** painted ornament for the historic buildings; rows run top to bottom */
-export async function ornTexture() { const r = await fetch(ASSET('tex/orn.webp')), t = new THREE.Texture(await createImageBitmap(await r.blob(), { premultiplyAlpha: 'none' }) as any); t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = 8; t.premultiplyAlpha = false; t.needsUpdate = true; return t; }
+export async function ornTexture() { const r = await get(ASSET('tex/orn.webp')), t = new THREE.Texture(await createImageBitmap(await r.blob(), { premultiplyAlpha: 'none' }) as any); t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = 8; t.premultiplyAlpha = false; t.needsUpdate = true; return t; }

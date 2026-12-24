@@ -2,8 +2,9 @@
 import * as THREE from 'three';
 import { Rng } from '../core/util';
 import { TEX_LAYERS } from '../world/mesher';
+import { get } from '../core/net';
 export const ASSET = (p: string) => new URL('./assets/' + p, document.baseURI).href;
-export async function bitmap(url: string, w?: number, h?: number) { const r = await fetch(url); if (!r.ok) throw new Error(url + ' ' + r.status); return createImageBitmap(await r.blob(), w ? { resizeWidth: w, resizeHeight: h ?? w, resizeQuality: 'high' } : undefined); }
+export async function bitmap(url: string, w?: number, h?: number) { const r = await get(url); return createImageBitmap(await r.blob(), w ? { resizeWidth: w, resizeHeight: h ?? w, resizeQuality: 'high' } : undefined); }
 export async function arrayTex(urls: string[], w: number, h: number, srgb: boolean, aniso = 8): Promise<THREE.DataArrayTexture> {
   const data = new Uint8Array(w * h * 4 * urls.length), cv = new OffscreenCanvas(w, h), x = cv.getContext('2d', { willReadFrequently: true })!; const bm = await Promise.all(urls.map(u => bitmap(u, w, h).catch(() => null)));
   bm.forEach((b, i) => { if (!b) { data.fill(200, i * w * h * 4, (i + 1) * w * h * 4); return; } x.clearRect(0, 0, w, h); x.drawImage(b, 0, 0, w, h); b.close(); data.set(x.getImageData(0, 0, w, h).data, i * w * h * 4); });

@@ -2,6 +2,7 @@
 import { DATA } from './geo';
 import { L, type Mesher } from './mesher';
 import type { F32 } from '../core/util';
+import { get } from '../core/net';
 
 /** Orange Line rail level above the street, metres */
 export const DECK = 10.6;
@@ -22,7 +23,7 @@ export class Rails {
     }
   }
   private static p: Promise<Rails> | null = null;
-  static load() { const j = (f: string) => fetch(DATA + f).then(r => r.json()); return (Rails.p ??= Promise.all([j('rail.json'), j('stations.json')]).then(([a, b]) => new Rails(a, b))); }
+  static load() { const j = (f: string) => get(DATA + f).then(r => r.json()); return (Rails.p ??= Promise.all([j('rail.json'), j('stations.json')]).then(([a, b]) => new Rails(a, b))); }
   /** visit track pieces whose middle lies within a box */
   each(x0: number, z0: number, x1: number, z1: number, f: (t: Track, i: number, ti: number) => void) { for (let x = Math.floor(x0 / C) * C; x < x1 + C; x += C) for (let z = Math.floor(z0 / C) * C; z < z1 + C; z += C) { const l = this.g.get(key(x + .5, z + .5)); if (l) for (let q = 0; q < l.length; q += 2) { const t = this.tracks[l[q]], i = l[q + 1], mx = (t.x[i] + t.x[i + 1]) / 2, mz = (t.z[i] + t.z[i + 1]) / 2; if (mx >= x0 && mx < x1 && mz >= z0 && mz < z1) f(t, i, l[q]); } } }
   /** closest track point: distance, tangent and height; k filters by kind */
