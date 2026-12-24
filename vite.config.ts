@@ -1,4 +1,5 @@
-import { createReadStream, statSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { createReadStream, readdirSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, normalize } from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
 
@@ -15,8 +16,16 @@ const liveData = (): Plugin => ({
   },
 });
 
-export default defineConfig({
+/** A fingerprint for every data folder. The game adds it to the addresses, so a browser drops the files it kept as soon as one of them changes. */
+const prints = () => {
+  const out: Record<string, string> = {}, feed = (h: ReturnType<typeof createHash>, f: string) => { if (statSync(f).isDirectory()) for (const n of readdirSync(f).sort()) feed(h.update(n), join(f, n)); else h.update(readFileSync(f)); };
+  for (const d of ['assets', 'data']) for (const n of readdirSync(join('public', d))) { const f = join('public', d, n), h = createHash('sha1'); feed(h, f); out[`${d}/${n}${statSync(f).isDirectory() ? '/' : ''}`] = h.digest('hex').slice(0, 8); }
+  return out;
+};
+
+export default defineConfig(({ command }) => ({
   base: './',
+  define: { __PRINTS__: JSON.stringify(command === 'build' ? prints() : {}) },
   plugins: [liveData()],
   server: { port: 5173, strictPort: true, host: 'localhost', hmr: { overlay: true }, watch: { ignored: ['**/public/**', '**/tools/geodata/**', '**/tools/people/**', '**/*.html', '**/*.md'] } },
   preview: { port: 4173, host: 'localhost' },
@@ -25,4 +34,4 @@ export default defineConfig({
     target: 'es2022', chunkSizeWarningLimit: 3000, assetsInlineLimit: 2048,
     rollupOptions: { input: { main: 'index.html', studio: 'studio.html' } },
   },
-});
+}));
