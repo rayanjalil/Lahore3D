@@ -46,5 +46,6 @@ export class Player {
     const c = this.climb!; c.t += dt; const u = clamp(c.t / c.T, 0, 1), fx = Math.sin(this.yaw), fz = Math.cos(this.yaw), ey = smooth(0, .8, u), ez = smooth(.25, 1, u); this.y = this.vis = c.y0 + (c.y1 - c.dy - c.y0) * ey; this.x = c.x0 + (c.x1 - fx * c.dz - c.x0) * ez; this.z = c.z0 + (c.z1 - fz * c.dz - c.z0) * ez;
     if (u >= 1) { this.x = c.x1; this.y = this.vis = c.y1; this.z = c.z1; this.climb = null; this.mode = 'foot'; this.grounded = true; this.pup.rebase(c.dy / this.pup.body.hip, c.dz / this.pup.body.hip); this.pup.move(.28); this.settle(.4); }
   }
-  draw() { this.pup.write(this.row); this.P.put(this.hidden ? this.own : this.look, 0, this.x, this.vis, this.z, this.yaw, this.row, this.row, 0, 1, this.dye); }
+  /** 0 for the finest model, 1 on phones */ lod = 0;
+  draw() { this.pup.write(this.row); this.P.put(this.hidden ? this.own : this.look, this.lod, this.x, this.vis, this.z, this.yaw, this.row, this.row, 0, 1, this.dye); }
 }
