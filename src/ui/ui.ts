@@ -1,5 +1,6 @@
 // The interface shell: on-screen display, speech bubbles, notices, and one panel at a time over the running world.
 import './ui.css';
+import './small.css';
 import type { Npc } from '../actors/crowd';
 import type { Game } from '../game/game';
 import { keyName, type Action } from '../game/input';
@@ -7,23 +8,24 @@ import type { State } from '../game/state';
 import { clamp, damp } from '../core/util';
 import { clockText, fill, h, icon, rs, ur, type Child } from './dom';
 import { UI_ICON } from './icons';
+import { TOUCH } from '../core/device';
 export interface Panel { id: string; el: HTMLElement; pause?: boolean; hud?: boolean; keep?: boolean; onKey?(a: Action, e: KeyboardEvent): boolean | void; onRaw?(e: KeyboardEvent): boolean | void; onClose?(): void; tick?(dt: number): void; toggle?: Action }
 const SKY: Record<string, [string, string]> = { sunny: ['sun', 'Clear'], cloudy: ['cloud', 'Cloudy'], rain: ['rain', 'Rain'], fog: ['fog', 'Fog'], dusty: ['dust', 'Dust'] };
 interface Bubble { el: HTMLElement; t: number; w: number; h: number; /** pixels raised to clear a nearer one */ up: number }
 export class UI {
-  root = h('div'); stack: Panel[] = []; hudEl: HTMLElement; mini = document.createElement('canvas'); private purse: HTMLElement; private money: HTMLElement; private clock: HTMLElement; private prompt: HTMLElement; private where: HTMLElement; private areaEl: HTMLElement; private toasts: HTMLElement; private guide: HTMLElement; private vigor: HTMLElement; private speed: HTMLElement; private cross: HTMLElement; private grab: HTMLElement; private grabT = 0; private lastPrompt = ''; private lastClock = ''; private lastGuide = ''; private lastSpeed = ''; private bubbles = new Map<Npc, Bubble>(); private whereT = 0; quiet = false; shown = 0; /** number keys while walking, used by the haggle card */ quick: ((i: number) => boolean) | null = null; onPanel?: (open: boolean) => void;
+  root = h('div'); stack: Panel[] = []; hudEl: HTMLElement; mini = document.createElement('canvas'); private purse: HTMLElement; private money: HTMLElement; private clock: HTMLElement; private prompt: HTMLElement; private where: HTMLElement; private areaEl: HTMLElement; private toasts: HTMLElement; private guide: HTMLElement; private vigor: HTMLElement; private speed: HTMLElement; private cross: HTMLElement; private grab: HTMLElement; private grabT = 0; private act: Action = 'interact'; private lastPrompt = ''; private lastClock = ''; private lastGuide = ''; private lastSpeed = ''; private bubbles = new Map<Npc, Bubble>(); private whereT = 0; quiet = false; shown = 0; /** number keys while walking, used by the haggle card */ quick: ((i: number) => boolean) | null = null; onPanel?: (open: boolean) => void;
   constructor(public G: Game, public S: State) {
     this.root.id = 'ui'; document.body.append(this.root); this.mini.width = this.mini.height = 392;
     this.hudEl = h('div.hud.off', null,
       this.purse = h('div.purse.shade', null, this.money = h('b'), this.clock = h('span')), this.prompt = h('div.prompt'), this.where = h('div.where.shade'), h('div.mini', null, this.mini, this.areaEl = h('div.area.shade')), this.guide = h('div.guide.hide'), this.vigor = h('div.vigor.shade', { style: 'opacity:0' }, 'Energy', h('i')), this.speed = h('div.speed.shade.hide'), this.toasts = h('div.toasts'), this.cross = h('div.cross.hide'), this.grab = h('div.grab', null, icon(UI_ICON.mouse), 'Click the picture to look around'));
-    this.root.append(this.hudEl); this.coins(); S.bus.on('money', (n: number) => { this.coins(); if (n) { this.purse.querySelector('.delta')?.remove(); const d = h('div.delta.' + (n > 0 ? 'up' : 'dn'), null, (n > 0 ? '+ ' : '− ') + rs(Math.abs(n))); this.purse.append(d); setTimeout(() => d.remove(), 1950); } });
+    this.root.append(this.hudEl); this.prompt.onclick = () => G.input.tap(this.act); this.coins(); S.bus.on('money', (n: number) => { this.coins(); if (n) { this.purse.querySelector('.delta')?.remove(); const d = h('div.delta.' + (n > 0 ? 'up' : 'dn'), null, (n > 0 ? '+ ' : '− ') + rs(Math.abs(n))); this.purse.append(d); setTimeout(() => d.remove(), 1950); } });
     G.input.onPress = (a, e) => this.press(a, e); window.addEventListener('keydown', e => { const p = this.top, m = /^(?:Digit|Numpad)([1-9])$/.exec(e.code); if (!p && m && this.quick && this.G.mode === 'play' && !(e.target instanceof HTMLInputElement) && this.quick(+m[1])) { e.preventDefault(); e.stopImmediatePropagation(); return; } if (p?.onRaw && !(e.target instanceof HTMLInputElement) && p.onRaw(e)) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
     window.addEventListener('keydown', e => { if (e.target instanceof HTMLInputElement && e.code === 'Escape') { (e.target as HTMLElement).blur(); e.stopPropagation(); if (this.top && !this.top.keep) this.close(); } }, true);
   }
   private coins() { this.money.textContent = rs(this.S.money); }
   get top(): Panel | undefined { return this.stack[this.stack.length - 1]; }
   get open() { return this.stack.length > 0; }
-  key(a: Action) { return h('span.key', null, keyName(this.G.input.keys[a])); }
+  key(a: Action) { return TOUCH ? h('span.key', null, icon(UI_ICON.hand)) : h('span.key', null, keyName(this.G.input.keys[a])); }
   // ---------------------------------------------------------------- panels
   show(p: Panel) { const t = this.top; if (t?.id === p.id) this.close(true); this.stack.push(p); this.root.append(p.el); this.G.input.enabled = false; this.G.input.down.clear(); this.G.input.unlock(); this.onPanel?.(true); this.sync(); setTimeout(() => (p.el.querySelector('[autofocus]') as HTMLElement | null)?.focus(), 30); return p; }
   close(silent = false) { const p = this.stack.pop(); if (!p) return; p.el.remove(); p.onClose?.(); if (!this.stack.length && !silent) { if (this.G.mode === 'play' || (p.pause && this.G.ready)) { this.G.input.enabled = true; this.G.input.lock(); } this.onPanel?.(false); } this.sync(); }
@@ -45,7 +47,7 @@ export class UI {
   arrive(name: string, urdu = '') { fill(this.where, h('b', null, name), urdu && ur(urdu)); this.where.classList.add('on'); this.whereT = 5.2; }
   area(name: string, road: string) { fill(this.areaEl, name, road && h('small', null, road)); }
   say(n: Npc, text: string, urdu = '', time = 3.4) { const o = this.bubbles.get(n); o?.el.remove(); if (this.bubbles.size > 7) return; const el = h('div.bubble', null, urdu && ur(urdu), text); this.hudEl.append(el); this.bubbles.set(n, { el, t: time, w: el.offsetWidth, h: el.offsetHeight, up: -1 }); }
-  ask(label: string, sub = '', urdu = '', k: Action = 'interact') { const id = label + sub; if (id === this.lastPrompt) return; this.lastPrompt = id; if (label) fill(this.prompt, this.key(k), h('span', null, label), sub && h('small', null, sub), urdu && ur(urdu)); this.prompt.classList.toggle('on', !!label); }
+  ask(label: string, sub = '', urdu = '', k: Action = 'interact') { const id = label + sub; if (id === this.lastPrompt) return; this.lastPrompt = id; this.act = k; if (label) fill(this.prompt, this.key(k), h('span', null, label), sub && h('small', null, sub), urdu && ur(urdu)); this.prompt.classList.toggle('on', !!label); }
   direct(turn: string, text: string, far: string) { const id = turn + text + far; if (id === this.lastGuide) return; this.lastGuide = id; this.guide.classList.toggle('hide', !text); if (text) fill(this.guide, icon(UI_ICON[turn] ?? UI_ICON.straight, 'turn'), h('div', null, h('b', null, far), h('span', null, text))); }
   // ---------------------------------------------------------------- every frame
   update(dt: number) {

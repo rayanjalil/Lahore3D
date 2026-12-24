@@ -8,13 +8,15 @@ import { photos, Saves, type Slot } from './save';
 import { State } from './state';
 import type { Settings } from './settings';
 import { garment } from '../economy/wardrobe';
+import { TOUCH } from '../core/device';
+import { Touch } from '../ui/touch';
 /** where the character is made: morning sun on the face, the Minar behind */
 const MIRROR = [-3318, -7411, .72];
 const wait = (ms: number) => new Promise(r => setTimeout(r, ms));
 export class Shell {
   menus: Menus; saves: Saves; private back: Backdrop; private film: Film | null = null; private bars: HTMLElement; private words: HTMLElement; private hint: HTMLElement; private busy = false;
   constructor(public G: Game, public P: Play, public set: Settings) {
-    this.saves = new Saves(G, P); this.menus = new Menus(P, set, this.saves); this.back = new Backdrop(G); const root = P.ui.root; root.append((this.bars = h('div.bars', null, h('i'), h('i'))), (this.words = h('div.words')), (this.hint = h('div.skip', null, h('span.key', null, 'Space'), 'Skip')));
+    this.saves = new Saves(G, P); this.menus = new Menus(P, set, this.saves); this.back = new Backdrop(G); const root = P.ui.root; root.append((this.bars = h('div.bars', null, h('i'), h('i'))), (this.words = h('div.words')), (this.hint = TOUCH ? h('div.skip', null, 'Tap to skip') : h('div.skip', null, h('span.key', null, 'Space'), 'Skip'))); if (TOUCH) new Touch(P); set.onEase = n => P.ui.toast(`Graphics set to ${n} to keep the game smooth. You can change this in Settings.`, { time: 6000 });
     this.menus.flow = { begin: () => this.begin(), resume: () => { const s = this.saves.latest(); if (s) this.load(s); }, load: s => this.load(s), make: () => this.make(), home: () => this.home(), quit: () => this.home(), exit: () => this.exit() }; P.openPause = () => this.menus.pause(); P.openProfile = () => this.menus.profile(); P.onPhoto = b => { photos.add({ blob: b, place: P.whereName(), when: Date.now(), day: G.day, hour: G.hour }).catch(() => P.ui.toast('The browser would not store the photo.', { bad: true })); };
     G.input.onLock = on => { if (!on && P.live && G.mode === 'play' && !P.ui.open && !P.lock && !G.loading && document.hasFocus()) this.menus.pause(); }; window.addEventListener('blur', () => { if (P.live && G.mode === 'play' && !P.ui.open && !P.lock && !G.loading) this.menus.pause(); }); window.addEventListener('beforeunload', () => this.saves.now()); document.addEventListener('visibilitychange', () => { if (document.hidden) this.saves.now(); });
     const skip = (e: Event) => { if (G.mode === 'intro' && this.film && (e.type === 'pointerdown' || ['Space', 'Enter', 'Escape', 'KeyE'].includes((e as KeyboardEvent).code))) { e.preventDefault(); this.film.skip(); } }; window.addEventListener('keydown', skip); G.E.r.domElement.addEventListener('pointerdown', skip); set.onChange = p => { P.ui.mini.parentElement!.classList.toggle('hide', !p.mini); }; set.onChange(set.p); G.systems.push({ update: dt => { this.saves.update(dt); this.climate(dt); this.set.pace(Math.max(dt, G.dt)); } });
