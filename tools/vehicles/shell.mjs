@@ -1,0 +1,7 @@
+// Wraps the vehicles in shells for drawing at a distance (see shell.html). Needs `npm run dev` in another window:
+//   node tools/vehicles/shell.mjs <folder for the results> [id …]
+import puppeteer from 'puppeteer-core'; import { mkdirSync, readdirSync, writeFileSync } from 'node:fs';
+const [out, ...ids] = process.argv.slice(2), all = readdirSync('public/assets/veh').map(f => f.replace('.bin', '')), todo = ids.length ? ids : all; mkdirSync(out + '/pictures', { recursive: true });
+const b = await puppeteer.launch({ executablePath: process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true, args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist', '--no-first-run'] });
+await Promise.all(Array.from({ length: Math.min(4, todo.length) }, async () => { const p = await b.newPage(); p.on('console', m => m.text().startsWith('# ') && console.log(m.text().slice(2))); p.on('pageerror', e => console.log('ERROR', String(e).slice(0, 400))); await p.goto('http://localhost:5173/tools/vehicles/shell.html', { waitUntil: 'domcontentloaded' }); await p.waitForFunction('window.__ready', { timeout: 60000 }); for (let id; (id = todo.shift()); ) try { const [bin, png] = await p.evaluate(id => wrap(id), id); writeFileSync(`${out}/${id}.bin`, Buffer.from(bin, 'base64')); writeFileSync(`${out}/pictures/${id}.png`, Buffer.from(png, 'base64')); } catch (e) { console.log(id, 'failed:', String(e).slice(0, 500)); } }));
+await b.close(); process.exit(0);
