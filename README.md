@@ -4,6 +4,9 @@
 
 **The real city of Lahore, open to walk, drive and trade in, running in a web browser.**
 
+### [Play it now: lahore3d.vercel.app](https://lahore3d.vercel.app)
+
+[![Play in the browser](https://img.shields.io/badge/play%20in%20the%20browser-lahore3d.vercel.app-f3a91c?logo=vercel&logoColor=white)](https://lahore3d.vercel.app)
 ![three.js](https://img.shields.io/badge/three.js-0.188-000000?logo=threedotjs&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-7-3178c6?logo=typescript&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-8-646cff?logo=vite&logoColor=white)
@@ -28,7 +31,9 @@ There is no fictional map here. The streets, the canal, the parks and the landma
 
 ## Play it
 
-You need [Node.js](https://nodejs.org) 22 or newer and a recent version of Chrome.
+**In the browser:** open **[lahore3d.vercel.app](https://lahore3d.vercel.app)** on a computer with a keyboard and mouse, in a recent version of Chrome. The first visit downloads about 55 MB, so give the loading screen a moment. If it runs slowly, pick a lower preset under Settings.
+
+**On your own computer:** you need [Node.js](https://nodejs.org) 22 or newer and a recent version of Chrome.
 
 ```bash
 git clone https://github.com/rayanjalil/Lahore3D.git
@@ -37,9 +42,11 @@ npm install
 npm run dev
 ```
 
-Open **http://localhost:5173**, choose **New game**, make your character, and the camera flies you in.
+Open **http://localhost:5173**. Either way, choose **New game**, make your character, and the camera flies you in.
 
-There is also a workshop page at http://localhost:5173/studio.html that shows the running game next to the story of how each part was built.
+There is also a [workshop page](https://lahore3d.vercel.app/studio.html) that shows the running game next to the story of how each part was built.
+
+To host your own copy, run `npm run build:web`. It makes a `dist` folder with the game data already compressed; [`vercel.json`](vercel.json) holds the headers a server needs to send with it.
 
 ## What you can do
 
