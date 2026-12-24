@@ -18,7 +18,7 @@ export interface Body { J: Float32Array; hip: number; foot: number; height: numb
 const VERT = /* glsl */`
 attribute vec4 aBi; attribute vec4 aBw; attribute vec2 aLS; attribute vec4 iA; attribute vec4 iB; attribute uvec4 iC;
 uniform highp sampler2D tBones; uniform highp sampler2D tDyn; varying vec3 vUL; varying vec3 vT1; varying vec3 vT2; varying float vS;
-vec4 bt(int x,int r){ return r<${DYN}?texelFetch(tDyn,ivec2(x,r),0):texelFetch(tBones,ivec2(x,r-${DYN}),0); }
+vec4 bt(int x,int r){ return r<${DYN}?texelFetch(tDyn,ivec2(x,r),0):texelFetch(tBones,ivec2(x+${TW}*((r-${DYN})>>12),(r-${DYN})&4095),0); }
 vec3 rgb8(uint c){ vec3 v=vec3(float((c>>16)&255u),float((c>>8)&255u),float(c&255u))/255.0; return v*v*(v*.305306+.682171)+v*.012523; }
 void skinM(out vec4 a,out vec4 b,out vec4 c){ a=b=c=vec4(0.0); int r0=int(iB.x+.5),r1=int(iB.y+.5); float f=iB.z;
  for(int k=0;k<INFL;k++){ float w=aBw[k]; if(w<=0.0) continue; int x=int(aBi[k]+.5)*3; vec4 p=bt(x,r0),q=bt(x+1,r0),s=bt(x+2,r0);
@@ -48,7 +48,9 @@ export class People {
   private bake() {
     let n = 0; const ids = Object.keys(this.bodies) as BodyId[]; for (const c of CROWD) if (this.clips[c]) n += ids.length * (Math.ceil(this.clips[c].n / 2) + 1); const d = new Float32Array(n * TW * 4), q = new Float32Array(NB * 4), pos = new Float32Array(3); let r = 0;
     for (const b of ids) for (const c of CROWD) { const k = this.clips[c]; if (!k) { console.warn('people: missing clip', c); continue; } this.rows.set(b + c, r + DYN); const m = Math.ceil(k.n / 2) + 1; for (let i = 0; i < m; i++) { this.sample(k, Math.min(i * 2, k.n - 1) / this.fps, q, pos); this.matrices(this.bodies[b], q, pos, d, r++ * TW * 4); } }
-    const t = (this.bones = new THREE.DataTexture(d, TW, r, THREE.RGBAFormat, THREE.FloatType)); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; const y = (this.dyn = new THREE.DataTexture(this.dynData, TW, DYN, THREE.RGBAFormat, THREE.FloatType)); y.minFilter = y.magFilter = THREE.NearestFilter; y.needsUpdate = true;
+    // folded into columns of 4096 rows: some browsers and older graphics chips take no picture taller than 8192
+    const cols = Math.ceil(r / 4096), W = TW * cols, H = Math.min(r, 4096), F = cols > 1 ? new Float32Array(W * H * 4) : d; if (cols > 1) for (let j = 0; j < r; j++) F.set(d.subarray(j * TW * 4, (j + 1) * TW * 4), ((j & 4095) * W + (j >> 12) * TW) * 4);
+    const t = (this.bones = new THREE.DataTexture(F, W, H, THREE.RGBAFormat, THREE.FloatType)); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; const y = (this.dyn = new THREE.DataTexture(this.dynData, TW, DYN, THREE.RGBAFormat, THREE.FloatType)); y.minFilter = y.magFilter = THREE.NearestFilter; y.needsUpdate = true;
   }
   /** local rotations and pelvis position (in hip heights) of a clip at time t */
   sample(c: ClipInfo, t: number, q: Float32Array, p: Float32Array) {
