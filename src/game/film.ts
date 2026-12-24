@@ -19,7 +19,7 @@ export function aim(cam: THREE.PerspectiveCamera, p: number[], a: number[], f: n
 interface View { hour: number; sky: string; p: number[][]; a: number[]; f: number; turn: number; stage: number[]; T: number }
 const VIEWS: View[] = [
   { hour: 16.35, sky: 'sunny', p: [[-3506, 33, -7352], [-3462, 41, -7296]], a: [-3373, 33, -7485], f: 48, turn: .2, stage: [-3390, 0, -7440], T: 20 },
-  { hour: 19.3, sky: 'sunny', p: [[-3243, 12, -7019], [-3251, 10.5, -6990]], a: [-3345, 19, -6998], f: 54, turn: .17, stage: [-3290, 0, -7000], T: 18 },
+  { hour: 19.3, sky: 'sunny', p: [[-3243, 17, -7019], [-3251, 15, -6990]], a: [-3345, 22, -6998], f: 54, turn: .17, stage: [-3290, 0, -7000], T: 18 },
   { hour: 7.75, sky: 'fog', p: [[-3352, 2.2, -7389], [-3366, 2.6, -7393]], a: [-3373, 30, -7485], f: 56, turn: .22, stage: [-3368, 0, -7430], T: 18 },
   { hour: 16.75, sky: 'sunny', p: [[-2885, 74, -6860], [-2935, 66, -6905]], a: [-3310, 14, -7010], f: 40, turn: .1, stage: [-3150, 0, -7010], T: 20 },
 ];
