@@ -1,5 +1,6 @@
 // Growable mesh writer for all static masonry (buildings, kerbs, landmarks). One vertex format -> one material -> few draw calls.
 import { F32, U32, U8 } from '../core/util';
+import { classOf } from './split';
 
 /** texture-array layers, must match render/materials.ts */
 export const enum L { Plaster, OldPlaster, BrokenPlaster, RawBrick, MughalBrick, RedBrick, Concrete, Stone, Shutter, Corrugated, Tile, Peeled, Granite, Marble, Wood, WoodFine, Fabric, Sandstone, FloorConc, BrickFloor, TuffRed, TuffGrey, PaverSq, Chequer, Asphalt, Grass, Soil, Metal = 40, Paint, Glow, Glass, Inlay, Grill, Solar, Sign = 60, Ad, Shop = 64 }
@@ -14,7 +15,7 @@ export const WIN: number[][] = [
   [.8, .5, 1.2, .6, .6, .25, 2.2, .4, 0, .12], [1, .52, 1.0, .3, 2.1, .3, .6, .6, 1, .3], [1, .66, 1.6, .8, 2.6, .5, .25, .5, 1, .22],
   [1, .95, 6, 0, 4, 0, .12, .5, 0, .1], [1, .6, 1.5, .5, 2.05, .1, .12, .5, 0, .5], [.3, .3, .55, .1, .42, .1, 1.95, .4, 0, .12]];
 export type RGB = readonly [number, number, number];
-export interface MeshData { pos: Float32Array; nor: Int8Array; uv: Float32Array; m: Uint8Array; n: Uint8Array; c: Uint8Array; idx: Uint32Array }
+export interface MeshData { pos: Float32Array; nor: Int8Array; uv: Float32Array; m: Uint8Array; n: Uint8Array; c: Uint8Array; idx: Uint32Array; /** per triangle: thickness class + 1, or 0 to work it out */ tag: Uint8Array; /** see split.ts */ parts?: Float32Array }
 
 export class Mesher {
   pos = new F32(1 << 15); uv = new F32(1 << 14); nor = new U8(1 << 14); m = new U8(1 << 14); nn = new U8(1 << 14); c = new U8(1 << 14); idx = new U32(1 << 15);
@@ -35,7 +36,8 @@ export class Mesher {
     const c = this.c; c.need(4); c.a[c.n++] = this.r; c.a[c.n++] = this.g; c.a[c.n++] = this.b; c.a[c.n++] = this.a;
     return i;
   }
-  tri(a: number, b: number, c: number) { const t = this.idx; t.need(3); t.a[t.n++] = a; t.a[t.n++] = b; t.a[t.n++] = c; }
+  /** how thick the thing being built looks from the street, in metres; 0 when its shape tells */ thick = 0; private tag = new U8(1 << 14);
+  tri(a: number, b: number, c: number) { const t = this.idx; t.need(3); t.a[t.n++] = a; t.a[t.n++] = b; t.a[t.n++] = c; const g = this.tag; g.need(1); g.a[g.n++] = this.thick ? classOf(this.thick) + 1 : 0; }
   quadI(a: number, b: number, c: number, d: number) { this.tri(a, b, c); this.tri(a, c, d); }
   /** planar quad p0..p3 counter-clockwise from the front; uv in metres by default */
   quad(p: readonly number[], u0 = 0, v0 = 0, u1?: number, v1?: number) {
@@ -85,7 +87,7 @@ export class Mesher {
     const dx = bx - ax, dy = by - ay, dz = bz - az, l = Math.hypot(dx, dy, dz) || 1e-6, ux = dx / l, uy = dy / l, uz = dz / l; let px = uz, py = 0, pz = -ux; const pl = Math.hypot(px, pz); if (pl < .01) { px = 1; pz = 0; } else { px /= pl; pz /= pl; }
     const qx = uy * pz - uz * py, qy = uz * px - ux * pz, qz = ux * py - uy * px, b = this.verts;
     for (let i = 0; i <= seg; i++) { const a = (i / seg) * Math.PI * 2, c = Math.cos(a), s = Math.sin(a), nx = px * c + qx * s, ny = py * c + qy * s, nz = pz * c + qz * s; this.v(ax + nx * r, ay + ny * r, az + nz * r, nx, ny, nz, i / seg, 0); this.v(bx + nx * r, by + ny * r, bz + nz * r, nx, ny, nz, i / seg, l); }
-    for (let i = 0; i < seg; i++) { const k = b + i * 2; this.quadI(k, k + 1, k + 3, k + 2); }
+    const was = this.thick; this.thick = r * 2; for (let i = 0; i < seg; i++) { const k = b + i * 2; this.quadI(k, k + 1, k + 3, k + 2); } this.thick = was;
   }
   /** horizontal polygon; pts [x,z,...] in footprint order (positive xz area) */
   poly(pts: ArrayLike<number>, y: number | ((x: number, z: number) => number), up = true) {
@@ -95,7 +97,7 @@ export class Mesher {
   }
   /** extruded prism with flat top */
   prism(pts: ArrayLike<number>, y0: number, y1: number, cap = true) { const n = pts.length / 2; let u = 0; for (let i = 0; i < n; i++) { const j = (i + 1) % n, l = Math.hypot(pts[2 * j] - pts[2 * i], pts[2 * j + 1] - pts[2 * i + 1]); this.wall(pts[2 * i], pts[2 * i + 1], pts[2 * j], pts[2 * j + 1], y0, y1, u, u + l); u += l; } if (cap) this.poly(pts, y1); }
-  done(): MeshData { return { pos: this.pos.done(), nor: new Int8Array(this.nor.done().buffer), uv: this.uv.done(), m: this.m.done(), n: this.nn.done(), c: this.c.done(), idx: this.idx.done() }; }
+  done(): MeshData { return { pos: this.pos.done(), nor: new Int8Array(this.nor.done().buffer), uv: this.uv.done(), m: this.m.done(), n: this.nn.done(), c: this.c.done(), idx: this.idx.done(), tag: this.tag.done() }; }
 }
 
 export function area2(p: ArrayLike<number>) { let s = 0; const n = p.length / 2; for (let i = 0, j = n - 1; i < n; j = i++) s += p[2 * j] * p[2 * i + 1] - p[2 * i] * p[2 * j + 1]; return s; }
