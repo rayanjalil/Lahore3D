@@ -23,14 +23,14 @@ export class RoadIndex {
 }
 export const seedOf = (x: number, z: number) => Math.floor(hash(Math.round(x * 2), Math.round(z * 2)) * 1e6);
 
-export function buildTile(g: Graph, rg: RoadGeo, store: ChunkStore, tx: number, tz: number, lod: number, rails?: Rails) {
+export function buildTile(g: Graph, rg: RoadGeo, store: ChunkStore, tx: number, tz: number, lod: number, rails?: Rails, lite = false) {
   const x0 = X0 + tx * TILE, z0 = Z0 + tz * TILE, cx = x0 + TILE / 2, cz = z0 + TILE / 2, H = TILE / 2, M = new Mesher(), col = new F32(1 << 14), R = new RoadMesh(), T = (x: number, z: number) => g.terrain(x + cx, z + cz), chunk = store.at(cx, cz);
   const inst: number[][] = Array.from({ length: I.N }, () => []), shops: ShopInfo[] = [], glow: number[] = [], doors: number[] = [], wires: number[] = [], parked: number[] = [], near = g.near(cx, cz, H + 40), idx = new RoadIndex(g, near, cx, cz, H + 45), blocked = (x: number, z: number) => store.blocked(x + cx, z + cz), zone = zoneAt(cx, cz);
   const ro: RoadOut = { road: R, col, lamps: [], poles: [], signals: [], pillars: [], furniture: [] };
   buildRoads(rg, near, -H, -H, H, H, cx, cz, M, ro, blocked); buildPillars(M, ro.pillars, (x, z) => { const h = idx.hit(x, z, 1); return !!h && h.d < -.5 && (g.flags[h.e] & F.BRIDGE) === 0; }, col); rails?.build(M, col, lod, cx, cz, H, T, (x, z) => { const h = idx.hit(x, z, 1.5, true); return h && !(g.flags[h.e] & (F.BRIDGE | F.TUNNEL)) ? h.d : 99; });
   const names: [number, string, number, number][] = [];
   if (chunk) {
-    const B: BCtx = { M, col, lod, id: -1, road: (x, z, r) => idx.hit(x, z, r), blocked: (x, z, skip) => { const c = store.at(x + cx, z + cz); return !!c && c.bldg(x + cx - c.ox, z + cz - c.oz, c === chunk ? skip : -1) >= 0; }, weights: [], upscale: 0, bazaar: false, inst, shops, glow, doors, T };
+    const B: BCtx = { M, col, lod, lite, id: -1, road: (x, z, r) => idx.hit(x, z, r), blocked: (x, z, skip) => { const c = store.at(x + cx, z + cz); return !!c && c.bldg(x + cx - c.ox, z + cz - c.oz, c === chunk ? skip : -1) >= 0; }, weights: [], upscale: 0, bazaar: false, inst, shops, glow, doors, T };
     const dx = chunk.ox - cx, dz = chunk.oz - cz;
     for (let i = 0; i < chunk.n; i++) {
       const bx = chunk.c[2 * i] + dx, bz = chunk.c[2 * i + 1] + dz; if (bx < -H || bz < -H || bx >= H || bz >= H) continue; const r = clean(chunk.ring(i)); for (let k = 0; k < r.length; k += 2) { r[k] += dx; r[k + 1] += dz; } if (r.length < 6) continue;
@@ -68,7 +68,7 @@ export function buildTile(g: Graph, rg: RoadGeo, store: ChunkStore, tx: number, 
     void c; void dx; void dz;
   }
   const m = M.done(), r = R.done(), used = col.done();
-  return { tx, tz, lod, cx, cz, mesh: m, road: r, col: lod === 0 ? gridTris(used, -H - 40, -H - 40, H + 40, H + 40) : null, inst: inst.map(a => new Float32Array(a)), shops, glow: new Float32Array(glow), doors: new Float32Array(doors), wires: new Float32Array(wires), lamps: new Float32Array(ro.lamps), signals: new Float32Array(ro.signals), parked: new Float32Array(parked), names };
+  return { tx, tz, lod, lite: lite && lod === 0, cx, cz, mesh: m, road: r, col: lod === 0 ? gridTris(used, -H - 40, -H - 40, H + 40, H + 40) : null, inst: inst.map(a => new Float32Array(a)), shops, glow: new Float32Array(glow), doors: new Float32Array(doors), wires: new Float32Array(wires), lamps: new Float32Array(ro.lamps), signals: new Float32Array(ro.signals), parked: new Float32Array(parked), names };
 }
 export type TileMsg = ReturnType<typeof buildTile>;
 
