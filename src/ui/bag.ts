@@ -5,6 +5,7 @@ import type { Game } from '../game/game';
 import type { State } from '../game/state';
 import { fill, h, rs, ur } from './dom';
 import type { UI } from './ui';
+import { TOUCH } from '../core/device';
 const SLOTS: [SlotId, string][] = [['outfit', 'Outfits'], ['over', 'Over the top'], ['head', 'Head'], ['feet', 'Shoes']];
 export class BagUI {
   frame: (on: boolean) => void = () => { }; eat: (ids: string[]) => void = () => { }; private tab = 'Bag'; private sel = '';
@@ -13,7 +14,7 @@ export class BagUI {
     const S = this.S, P = this.ui.side('bag', 'Your things', { ur: 'سامان', sub: '', toggle: 'inventory', onClose: () => this.frame(false) }); this.tab = tab;
     const draw = () => { this.ui.tabbar(P.tabs, ['Bag', 'Clothes'], this.tab, t => { this.tab = t; draw(); }); P.sub.textContent = this.tab === 'Bag' ? `${S.pieces} ${S.pieces === 1 ? 'thing' : 'things'}, ${rs(S.money)} in your pocket` : 'Click to put on or take off'; this.tab === 'Bag' ? bag() : clothes(); };
     const bag = () => {
-      const ids = Object.keys(S.bag); if (!S.bag[this.sel]) this.sel = ids[0] ?? ''; if (!ids.length) { fill(P.body, h('p.lead', null, 'Your bag is empty. Walk up to any shop or cart and press ', this.ui.key('interact'), '.')); P.foot.classList.add('hide'); return; }
+      const ids = Object.keys(S.bag); if (!S.bag[this.sel]) this.sel = ids[0] ?? ''; if (!ids.length) { fill(P.body, h('p.lead', null, 'Your bag is empty. Walk up to any shop or cart and ', ...(TOUCH ? ['tap the button that appears.'] : ['press ', this.ui.key('interact'), '.']))); P.foot.classList.add('hide'); return; }
       fill(P.body, h('div.grid', null, ids.map(id => { const g = good(id); return h('button.cell' + (id === this.sel ? '.on' : ''), { onclick: () => { this.sel = id; draw(); } }, h('div.pic', { html: g.pic }), g.name, S.bag[id] > 1 && h('span.n', null, S.bag[id])); }))); const g = good(this.sel), w = WEARS[this.sel]; P.foot.classList.remove('hide');
       fill(P.foot, h('div.sum', null, h('b', { style: 'font-size:18px' }, g.name, ' ', ur(g.ur)), `${g.note} Worth about ${rs(g.price)}.`), g.edible && h('button.btn.go', { onclick: () => { if (S.take(g.id)) { this.ui.close(); this.eat([g.id]); } } }, g.energy && ['chai', 'water', 'lassi'].includes(g.id) ? 'Drink' : 'Eat'), w && h('button.btn.go', { onclick: () => { if (S.take(g.id)) { const i = S.own({ g: w.id, top: w.top?.[0] ?? 0xf1efe8, bottom: w.bottom?.[0] ?? 0x2b2d33, extra: w.extra?.[0] ?? 0xf1efe8 }); S.wear(i); this.tab = 'Clothes'; draw(); } } }, 'Open and wear'));
     };
