@@ -86,6 +86,8 @@ Surface textures are WebP, with a half-size set for every preset below Ultra.
 
 Animation tables are folded so that no picture is taller than 4096 pixels. Some browsers and older graphics chips refuse anything over 8192.
 
+Every download goes through [src/core/net.ts](../src/core/net.ts). A request that fails or is cut off is made again, up to six times. If nothing at all has arrived for 12 seconds, the open requests are started over. Files that are needed a little later, such as the trees, start downloading together with the first batch, and a map square that could not be fetched is asked for again the next time you come near it.
+
 ## Testing
 
 The tools drive the real game in Chrome:
