@@ -1,6 +1,6 @@
 # Lahore — The Open World: progress
 
-Last updated: 24 December 2026, 23:32
+Last updated: 24 December 2026, 23:36
 
 **Where it stands:** you can play it, on this computer or online at [lahore3d.vercel.app](https://lahore3d.vercel.app). Walk through Lahore, talk to people, browse and haggle in shops, buy and wear clothes, eat, hire a motorbike, run your own roadside stall, and find your way with a searchable city map and turn-by-turn directions. It starts from a proper main menu, a new game opens with a flight over the city, and games can be saved and loaded. The streets have sound: traffic, horns, market voices, footsteps, rain and the call to prayer. On this MacBook Pro it runs at a steady 60 frames per second with the High setting.
 
@@ -37,7 +37,7 @@ Contents: [What's done](#whats-done) · [What's left](#whats-left) · [Key desig
 | Sound | Working | Public-domain street recordings from Lahore, Karachi, Delhi and Puducherry for traffic, markets, vendors, horns and the call to prayer. Engines, footsteps, rain, wind and thunder are made by the game, and so is the music. I can measure the sound but not hear it, so please judge the balance. |
 | Parks | Working | Lamps, benches with people on them, and a lake you can wade into. |
 | Workshop page | Working | Shows the running game on the left and a live build log on the right. |
-| Online version | Working | Live at [lahore3d.vercel.app](https://lahore3d.vercel.app), with the data packed to about 95 MB. A first visit downloads about 55 MB. Downloads that hang or break off are made again: the game still started with 33 requests sabotaged on purpose. |
+| Online version | Working | Live at [lahore3d.vercel.app](https://lahore3d.vercel.app), with the data packed to about 97 MB. A first visit downloads about 55 MB. Downloads that hang or break off are made again: the game still started with 33 requests sabotaged on purpose. |
 | GitHub | Working | [rayanjalil/Lahore3D](https://github.com/rayanjalil/Lahore3D), one commit per improvement. |
 | Phones | Working on a virtual Android phone | Touch controls, pages arranged for small screens, and a light graphics level that the game picks by itself. Tested on a virtual Pixel 8: a new game, walking, shopping, the map, hiring and driving a car. **Not tested on an iPhone**, because this Mac has no way to imitate one. Older phones with little memory may still struggle. |
 | Slower laptops | Working | The game guesses a level from the graphics chip and steps down by itself when it runs slowly. Tested by slowing this Mac's processor 8 times: it went from 10 to about 52 frames a second in half a minute. |
@@ -80,7 +80,7 @@ Then open:
 - The game: http://localhost:5173
 - Side-by-side workshop page: http://localhost:5173/studio.html
 
-To publish a new version online, use Vercel's command-line tool from the project folder. The upload limit on the free plan is 100 MB, and the build is about 95 MB:
+To publish a new version online, use Vercel's command-line tool from the project folder. The upload limit on the free plan is 100 MB, and the build is about 97 MB:
 
 ```bash
 npx vercel build --prod
