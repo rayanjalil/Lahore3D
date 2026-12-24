@@ -15,6 +15,6 @@ async function boot() {
   const P = (W.play = new Play(G)); await P.dir.load(); const S = (W.shell = new Shell(G, P, set)); try { const snd = (W.snd = new Sound(P, set.p)), f = set.onChange; set.onChange = p => { f(p); snd.volumes(p); }; } catch (e) { console.warn('no sound', e); }
   if (q.has('play')) { // straight into the street: ?play&at=x,z,yaw
     const a = (q.get('at') ?? '-3208,-6882,60').split(',').map(Number); G.mode = 'play'; await G.teleport(a[0], a[1], ((a[2] ?? 0) * Math.PI) / 180); G.input.enabled = true; G.ready = true; P.live = !q.has('nosave'); P.ui.refresh(); lift();
-  } else { await S.home(true); lift(); }
+  } else { const last = sessionStorage.getItem('lahore.back') && S.saves.latest(); sessionStorage.removeItem('lahore.back'); if (last) await S.load(last); else await S.home(true); lift(); }
 }
 boot().catch(e => { console.error(e?.stack ?? e); clearInterval(show); note.textContent = ''; cover.classList.remove('gone'); line.textContent = /fetch|network|abort/i.test(String(e)) ? 'The download was cut off. Check your internet connection and reload the page.' : /WebGL|context/i.test(String(e)) ? 'This browser could not start 3D graphics. Try Chrome or Safari with hardware acceleration switched on.' : 'Something went wrong while loading. Reload the page to try again.'; });
