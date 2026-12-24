@@ -48,7 +48,7 @@ export class Film {
   start() { const G = this.G; G.mode = 'intro'; G.hero = true; G.hour = START.hour; G.setWeather('sunny', true); G.stage = null; G.E.post.fade = 1; G.rig.shot = null; G.player.place(START.x, this.g + .3, START.z, START.yaw); G.player.settle(3); this.t = 0; this.pose(0); G.T.reset(); G.C.reset(); G.E.cascadeDirty = true; G.script = dt => this.run(dt); }
   private pose(t: number) { const k = this.path.at(t), g = this.g; aim(this.G.E.cam, [k.p[0], k.p[1] + g, k.p[2]], [k.a[0], k.a[1] + g, k.a[2]], k.f); }
   /** wait for the first view before raising the curtain */
-  async ready() { const G = this.G, t0 = performance.now(); this.t = 0; this.wait = true; await new Promise<void>(r => { const w = () => { if (G.W.settled(150) || performance.now() - t0 > 16000) r(); else setTimeout(w, 60); }; setTimeout(w, 80); }); this.wait = false; }
+  async ready() { const G = this.G, t0 = performance.now(); this.t = 0; this.wait = true; await new Promise<void>(r => { let calm = 0; const w = () => { calm = G.W.quiet ? calm + 1 : 0; if (calm > 4 || performance.now() - t0 > 16000) r(); else setTimeout(w, 60); }; setTimeout(w, 400); }); this.wait = false; }
   private wait = false;
   skip() { if (this.t < 36.5) { this.finish(true); } }
   private finish(sk: boolean) { const G = this.G; G.script = undefined; G.hero = false; G.stage = null; G.E.post.fade = 0; G.E.sky.clear = 1; G.mv[0] = G.mv[1] = 0; this.done(sk); }

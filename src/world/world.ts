@@ -40,6 +40,8 @@ export class World {
   /** true when everything needed close to the focus point has arrived */
   settled(r = 200) { const f = this.focus; for (let j = Math.floor((f.z - r - Z0) / TILE); j <= Math.floor((f.z + r - Z0) / TILE); j++) for (let i = Math.floor((f.x - r - X0) / TILE); i <= Math.floor((f.x + r - X0) / TILE); i++) { if (i < 0 || j < 0 || i >= TW || j >= TH) continue; const t = this.tiles.get(j * TW + i); if (!t) return false; if (t.lod !== 0 && this.dist(f.x, f.z, X0 + i * TILE, Z0 + j * TILE, TILE) < Math.min(r, this.view.near * .8)) return false; } return !!this.chunkAt(f.x, f.z); }
   idle() { return this.pending.size === 0; }
+  /** true when nothing at all is missing for the present viewpoint, however high up it is */
+  get quiet() { return this.stats.jobs === 0 && this.pending.size === 0 && this.queue.length === 0; }
 
   update(x: number, y: number, z: number, vx = 0, vz = 0) {
     this.focus.set(x, y, z); const px = x + vx * 1.5, pz = z + vz * 1.5, V = this.view, jobs: Job[] = [], high = clamp((y - this.g.terrain(x, z)) / 400, 0, 1), mid = V.mid * (1 + high * .5);
