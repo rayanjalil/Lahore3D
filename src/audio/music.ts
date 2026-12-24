@@ -1,0 +1,22 @@
+// Quiet strings: a tanpura under the menus and the opening flight, and a short phrase when you reach somewhere new.
+import { clamp, Rng } from '../core/util';
+import { buffer, pluck, ragaAt } from './synth';
+type Mood = 'menu' | 'film' | 'maker' | 'play' | 'pause';
+const SA = 138.59, hz = (st: number, oct = 0) => SA * 2 ** (st / 12 + oct);
+export class Music {
+  private drone: GainNode; private lead: GainNode; private echo: GainNode; private cache = new Map<string, AudioBuffer>(); private level = 0; private dt0 = 0; private next = 0; private r = new Rng(Date.now() & 65535); private deg = 4; private i = 0;
+  private dly!: DelayNode; constructor(private c: AudioContext, private out: AudioNode) { const g = (v: number) => { const n = c.createGain(); n.gain.value = v; return n; }; this.drone = g(0); this.lead = g(0); this.echo = g(.32); this.drone.connect(out); this.lead.connect(out); const d = (this.dly = c.createDelay(1)), fb = g(.36), f = c.createBiquadFilter(); d.delayTime.value = .43; f.type = 'lowpass'; f.frequency.value = 2100; this.lead.connect(d).connect(f).connect(this.echo).connect(out); f.connect(fb).connect(d); }
+  private note(f: number, secs: number, o: { bright: number; buzz: number; pick?: number }, k: string) { const id = k + f.toFixed(1); let b = this.cache.get(id); if (!b) { b = buffer(this.c, pluck(this.c.sampleRate, f, secs, { ...o, seed: this.cache.size + 1 })); this.cache.set(id, b); } return b; }
+  private hit(b: AudioBuffer, to: GainNode, t: number, v: number, glide = 0, pan = 0) { const s = this.c.createBufferSource(), g = this.c.createGain(), p = this.c.createStereoPanner(); s.buffer = b; g.gain.value = v; p.pan.value = pan; if (glide) { const k = 2 ** (glide / 12); s.playbackRate.setValueAtTime(k, t); s.playbackRate.setValueAtTime(k, t + .05); s.playbackRate.linearRampToValueAtTime(1, t + .19); } s.connect(g).connect(p).connect(to); s.start(t); s.onended = () => { g.disconnect(); p.disconnect(); }; }
+  update(dt: number, m: Mood, hour: number) {
+    const t = this.c.currentTime, want = m === 'menu' ? 1.25 : m === 'film' ? 1.5 : m === 'maker' ? 1 : 0; if (Math.abs(want - this.level) > .001) { this.level = want; this.drone.gain.setTargetAtTime(want, t, want ? 1.6 : 1.1); if (want) this.lead.gain.setTargetAtTime(want, t, .6); else this.lead.gain.setTargetAtTime(0, t, .9); } if (!want) { this.dt0 = this.next = 0; return; } void dt;
+    if (!this.dt0) { this.dt0 = t + .3; this.next = t + 3.2; } while (this.dt0 < t + .5) { const o = { bright: .38, buzz: .55, pick: .09 }, T = this.dt0; [[7, 0, 0], [0, 1, 1.15], [0, 1, 2.05], [0, 0, 3.05]].forEach(([s, oc, d], k) => this.hit(this.note(hz(s, oc - 1), 6.5, o, 'd'), this.drone, T + d, k === 3 ? .34 : .2, 0, (k - 1.5) * .18)); this.dt0 += 4.7; }
+    if (this.next < t + .3) this.next = this.phrase(this.next, hour, m === 'film' ? 1.2 : 1, this.lead);
+  }
+  /** wander through the raga of the hour and come to rest on Sa or Pa */
+  private phrase(t: number, hour: number, busy: number, to: GainNode) {
+    const S = ragaAt(hour), n = S.length, r = this.r, at = (d: number) => S[((d % n) + n) % n] + 12 * Math.floor(d / n), L = 3 + Math.floor(r.next() * 4 * busy), R = [.36, .36, .54, .72, 1.08]; for (let k = 0; k < L; k++) { this.deg = clamp(this.deg + r.pick([-2, -1, -1, 1, 1, 2, 0]), -2, n + 3); if (k === L - 1) { const home = [0, S.indexOf(7) >= 0 ? S.indexOf(7) : S.indexOf(5), n]; this.deg = home.reduce((a, b) => Math.abs(b - this.deg) < Math.abs(a - this.deg) ? b : a); } const f = hz(at(this.deg), 0), gl = r.chance(.34) ? at(this.deg + r.pick([-1, 1])) - at(this.deg) : 0; this.hit(this.note(f, 3.2, { bright: .62, buzz: .22 }, 'l'), to, t, .3 + r.next() * .12 - (k ? 0 : -.05), gl, .12); if (r.chance(.16)) this.hit(this.note(f, 3.2, { bright: .62, buzz: .22 }, 'l'), to, t + .12, .18, 0, .12); t += r.pick(R) * (k === L - 1 ? 1.6 : 1); } this.i++; return t + r.range(1.6, 4.2) / busy;
+  }
+  /** a few bright notes for a new place */
+  arrive(hour: number) { if (this.c.state !== 'running') return; const S = ragaAt(hour), t = this.c.currentTime + .05, g = this.c.createGain(); g.gain.value = .8; g.connect(this.out); g.connect(this.dly); [0, 2, 3, S.length].forEach((d, k) => { const s = S[d % S.length] + 12 * Math.floor(d / S.length); this.hit(this.note(hz(s, 0), 3.2, { bright: .62, buzz: .22 }, 'l'), g, t + [0, .17, .34, .62][k], .3, 0, (k - 1.5) * .2); }); setTimeout(() => g.disconnect(), 6000); }
+}
