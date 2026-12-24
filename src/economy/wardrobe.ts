@@ -1,0 +1,49 @@
+// Clothes the player can buy, own and wear, and how a face plus a set of clothes becomes a character.
+import type { BodyId, Look } from '../actors/people';
+export type SlotId = 'outfit' | 'over' | 'head' | 'feet';
+export interface Wear { id: string; name: string; ur: string; price: number; slot: SlotId; sex: 'm' | 'f' | 'u'; parts: string[]; bare?: boolean; toes?: boolean; top?: number[]; bottom?: number[]; extra?: number[]; match?: boolean; art: string; note: string }
+/** one piece of clothing you own */
+export interface Garment { g: string; top: number; bottom: number; extra: number }
+const PLAIN = [0xf1efe8, 0xe3dac4, 0xb9bcc0, 0x5b6067, 0x1d1f23, 0x27344f, 0x6f87a3, 0x7c7a5c, 0x6a4a34, 0xb7c4b1], SHIRT = [0xe8ecf0, 0x9db4cf, 0x4d6a93, 0x2a3446, 0xb9aa8d, 0x8a3b3b, 0x5e7f6c, 0x1f2329], TROU = [0x2b2d33, 0x4a4438, 0x6d6554, 0x23304a], JEAN = [0x2c3f5e, 0x4b658a, 0x1f2836, 0x6b7f98], LAWN = [0xb8325a, 0x1f8a8c, 0xd99a2b, 0x7a3b8f, 0x2f5fa8, 0xd0453b, 0x3f7f5a, 0xf0dfe0, 0x222a3a, 0xe56f9a], COAT = [0x1d1e21, 0x33363b, 0x26324a, 0x4a3a2c, 0x3f4a3c, 0x6a2430], SCARF = [0xf4f1ea, 0x1f2329, 0xb8325a, 0x1f8a8c, 0xd99a2b, 0x7a3b8f, 0x6a5a50];
+const W = (id: string, name: string, ur: string, price: number, slot: SlotId, sex: Wear['sex'], parts: string, art: string, note: string, o: Partial<Wear> = {}): Wear => ({ id, name, ur, price, slot, sex, parts: parts ? parts.split(' ') : [], art, note, ...o });
+export const WEARS: Record<string, Wear> = Object.fromEntries([
+  W('suit_sk', 'Shalwar kameez', 'شلوار قمیض', 5800, 'outfit', 'm', 'kameez shalwar', 'kameez', 'Wash-and-wear, stitched and ready.', { top: PLAIN, match: true }),
+  W('kurta', 'Kurta with jeans', 'کرتا', 4900, 'outfit', 'm', 'kurta jeans', 'kurta', 'Light cotton, side pockets.', { top: PLAIN, bottom: JEAN }),
+  W('shirt', 'Shirt and trousers', 'شرٹ پینٹ', 5400, 'outfit', 'm', 'shirt trouser', 'shirt', 'For the office on Mall Road.', { top: SHIRT, bottom: TROU }),
+  W('polo', 'Polo and jeans', 'پولو شرٹ', 4600, 'outfit', 'm', 'polo jeans', 'tee', 'Pique cotton.', { bare: true, top: SHIRT, bottom: JEAN }),
+  W('tee', 'T-shirt and jeans', 'ٹی شرٹ', 3600, 'outfit', 'm', 'tee', 'tee', 'Easy fit.', { bare: true, top: SHIRT, bottom: JEAN }),
+  W('stripes', 'Striped shirt', 'دھاری دار شرٹ', 3900, 'outfit', 'm', 'stripes', 'shirt', 'Worn open at the collar.', { top: SHIRT, bottom: JEAN }),
+  W('jacket', 'Winter jacket', 'جیکٹ', 8900, 'outfit', 'm', 'jacket', 'jacket', 'Lahore gets foggy in January.', { top: COAT, bottom: JEAN }),
+  W('suit', 'Two-piece suit', 'کوٹ پینٹ', 24500, 'outfit', 'm', 'suit', 'suit', 'Tailored on MM Alam Road.', { top: COAT, bottom: TROU }),
+  W('waistcoat', 'Waistcoat', 'واسکٹ', 4700, 'over', 'm', 'waistcoat', 'waistcoat', 'Goes over a kameez.', { extra: COAT }),
+  W('topi', 'Topi', 'ٹوپی', 650, 'head', 'm', 'topi', 'topi', 'A round embroidered cap.', { extra: [0xf4f1ea, 0x8a2f34, 0x23304a, 0x1d1e21, 0x3f7f5a] }),
+  W('lawnsuit', 'Lawn suit with dupatta', 'لان سوٹ', 6900, 'outfit', 'f', 'kameez dupatta shalwar', 'kameez', 'Block printed.', { top: LAWN, bottom: SCARF, extra: LAWN }),
+  W('printsuit', 'Printed suit', 'پرنٹڈ سوٹ', 6200, 'outfit', 'f', 'kameez2 scarf shalwar', 'kameez', 'With a light scarf.', { top: LAWN, bottom: SCARF, extra: SCARF }),
+  W('kurti', 'Kurti and jeans', 'کرتی', 4700, 'outfit', 'f', 'kurti jeans', 'kurta', 'Short and airy.', { top: LAWN, bottom: JEAN }),
+  W('abaya', 'Abaya', 'عبایا', 7400, 'outfit', 'f', 'abaya', 'abaya', 'Soft crepe with a clean fall.', { top: [0x15161a, 0x26324a, 0x3a3440, 0x4a3a2c] }),
+  W('veil', 'Headscarf', 'دوپٹہ', 900, 'head', 'f', 'veil', 'scarf', 'Viscose, two metres.', { extra: SCARF }),
+  W('chappal', 'Rubber chappal', 'ہوائی چپل', 450, 'feet', 'm', 'chappal', 'flipflop', 'Every house has a pair by the door.', { toes: true }),
+  W('brogue', 'Leather brogues', 'بروگ', 9800, 'feet', 'm', 'brogue', 'shoe', 'Tan, resoleable.'),
+  W('oxford', 'Oxford shoes', 'جوتے', 8600, 'feet', 'm', 'oxford', 'shoe', 'For weddings and interviews.'),
+  W('sneaker', 'Trainers', 'سنیکر', 6900, 'feet', 'u', 'sneaker', 'sneaker', 'Made for walking the city.'),
+  W('sandal', 'Sandals', 'سینڈل', 3200, 'feet', 'f', 'sandal', 'chappal', 'Flat, with a soft strap.', { toes: true }),
+].map(w => [w.id, w]));
+export const wearsFor = (shop: number) => Object.values(WEARS).filter(w => (shop === 9 ? w.slot === 'feet' : shop === 0 ? w.slot !== 'feet' : false));
+export interface Face { sex: 'm' | 'f'; body: BodyId; head: string; hair: string; tone: number; hairCol: number }
+export const FACES: { sex: 'm' | 'f'; body: BodyId; head: string; skin: string; name: string }[] = [
+  { sex: 'm', body: 'm', head: 'head_a', skin: 'skin_m1', name: 'Face 1' }, { sex: 'm', body: 'm', head: 'head_b', skin: 'skin_m2', name: 'Face 2' }, { sex: 'm', body: 'm', head: 'head_c', skin: 'skin_m3', name: 'Face 3' },
+  { sex: 'f', body: 'f', head: 'head_a', skin: 'skin_f1', name: 'Face 4' }, { sex: 'f', body: 'f', head: 'head_b', skin: 'skin_f2', name: 'Face 5' },
+];
+export const HAIR = { m: ['hair_short1', 'hair_short2', 'hair_short3', 'hair_short4', 'hair_messy'], f: ['hair_long1', 'hair_ponytail1', 'hair_braid1'] };
+export const HAIR_COLOURS = [0x14100e, 0x241a15, 0x3a2418, 0x5a3420, 0x8a8a86];
+export interface Worn { outfit: Garment; over: Garment | null; head: Garment | null; feet: Garment }
+/** build the renderable character and its packed dyes from a face and clothes */
+export function compose(f: Face, w: Worn): { look: Look; dye: Uint32Array } {
+  const o = WEARS[w.outfit.g], ft = WEARS[w.feet.g], hd = w.head && WEARS[w.head.g].sex === f.sex ? w.head : null, ov = w.over && o.parts.includes('kameez') && f.sex === 'm' ? w.over : null;
+  const parts = [f.head, hd ? WEARS[hd.g].parts[0] : f.hair, o.bare ? 'arms' : 'hands', ...o.parts, ...(ov ? WEARS[ov.g].parts : []), ...(ft.toes ? ['feet'] : []), ...ft.parts], skin = FACES.find(q => q.sex === f.sex && q.head === f.head)?.skin ?? 'skin_m1';
+  const top = w.outfit.top, bottom = o.match ? top : w.outfit.bottom, extra = ov ? ov.extra : hd ? hd.extra : w.outfit.extra, p = [0xf5efe2, 0xe2b23a, 0xffffff, 0xd8436a][(top >> 4) & 3];
+  return { look: { id: 'player', body: f.body, skin, parts }, dye: new Uint32Array([(((f.tone & 255) << 24) | top) >>> 0, ((((p >> 16) & 255) << 24) | bottom) >>> 0, ((((p >> 8) & 255) << 24) | extra) >>> 0, (((p & 255) << 24) | f.hairCol) >>> 0]) };
+}
+/** a garment in given colours; missing ones fall back to the first of its palette */
+export function garment(id: string, top?: number, bottom?: number, extra?: number): Garment { const w = WEARS[id]; return { g: id, top: top ?? w.top?.[0] ?? 0xf1efe8, bottom: bottom ?? w.bottom?.[0] ?? 0x2b2d33, extra: extra ?? w.extra?.[0] ?? 0xf1efe8 }; }
+export const hex = (c: number) => '#' + c.toString(16).padStart(6, '0');
