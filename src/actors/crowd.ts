@@ -3,11 +3,11 @@ import { F as RF, type Graph } from '../world/geo';
 import { zoneAt, type Zone } from '../world/zones';
 import type { Tile, World } from '../world/world';
 import { I, type ShopInfo } from '../world/buildings';
-import { clamp, damp, dampAngle, hash, Rng, wrapPi } from '../core/util';
+import { clamp, damp, dampAngle, hash, Rng, smooth, wrapPi } from '../core/util';
 import type { Cull, Physics, Body as Bump } from '../game/physics';
 import type { Obst, Pt, Traffic } from '../traffic/traffic';
 import { hourly } from '../traffic/traffic';
-import { type Look, type People } from './people';
+import { veiled, type Look, type People } from './people';
 import { dyes, KIDS, LOOKS, MEN, WOMEN, type LookId } from './looks';
 import { FEMALE, LAST, MALE } from './names';
 import { Puppet } from './puppet';
@@ -16,7 +16,7 @@ export type State = 'walk' | 'pose' | 'talk' | 'flee' | 'wait';
 export interface Spot { x: number; y: number; z: number; yaw: number; clips: string[]; role: 'keeper' | 'customer' | 'diner' | 'vendor' | 'idle' | 'guard' | 'worship'; shop?: ShopRef; p: number; h: number; who?: 'm' | 'f' | 'any' | 'staff'; sit?: boolean; open?: [number, number] }
 export interface ShopRef extends ShopInfo { wx: number; wz: number; id: string; tile: number; hours?: [number, number]; stall?: string }
 export interface Area { id: string; x: number; z: number; r: number; inner?: number; n: number; y?: number; act: { walk: number; photo: number; talk: number; sit: number; idle: number; play?: number; pray?: number }; focus?: { x: number; z: number }; hours?: number[]; ok?: (x: number, z: number) => boolean; women?: number; kids?: number; at?: [number, number][] }
-export interface Npc { id: number; look: LookId; L: Look; dye: Uint32Array; female: boolean; kid: boolean; name: string; scale: number; x: number; y: number; z: number; yaw: number; tx: number; tz: number; ty: number; v: number; vt: number; pace: number; st: State; clip: string; t: number; dur: number; face: number | null; mode: 0 | 1 | 2 | 3; e: number; d: number; s: number; lat: number; area: Area | null; spot: Spot | null; lead: Npc | null; ox: number; oz: number; pup: Puppet | null; dist: number; ny: number; side: number; cd: number; say: [string, string] | null; sayT: number; look2: number; road: boolean; walk: string; money: number; interest: number; seed: number; hold: boolean; dead?: boolean; /** something this person is busy with; returns false when finished */ task?: ((dt: number) => boolean) | null }
+export interface Npc { id: number; look: LookId; L: Look; dye: Uint32Array; female: boolean; kid: boolean; name: string; scale: number; x: number; y: number; z: number; yaw: number; tx: number; tz: number; ty: number; v: number; vt: number; pace: number; st: State; clip: string; t: number; dur: number; face: number | null; mode: 0 | 1 | 2 | 3; e: number; d: number; s: number; lat: number; area: Area | null; spot: Spot | null; lead: Npc | null; ox: number; oz: number; pup: Puppet | null; dist: number; ny: number; side: number; cd: number; say: [string, string] | null; sayT: number; look2: number; road: boolean; walk: string; money: number; interest: number; seed: number; hold: boolean; /** how far dissolved in front of the camera, 0 to 1 */ veil?: number; dead?: boolean; /** something this person is busy with; returns false when finished */ task?: ((dt: number) => boolean) | null }
 const DAY = [.08, .05, .04, .04, .08, .25, .45, .55, .65, .75, .85, .9, .9, .9, .85, .85, .92, 1, 1, 1, .95, .8, .5, .22], NIGHTLIFE = [.6, .3, .1, .05, .05, .1, .2, .25, .25, .3, .35, .45, .6, .65, .5, .45, .55, .75, .95, 1, 1, 1, .95, .8], PARK = [.05, .02, .02, .05, .15, .5, .7, .6, .5, .5, .55, .55, .5, .5, .6, .8, 1, 1, .95, .8, .6, .35, .15, .08];
 const O: Pt = { x: 0, y: 0, z: 0, dx: 0, dz: 1, h: 0 }, WALKS = ['walk', 'walk', 'walk-formal', 'walk-relaxed', 'walk-happy', 'texting-walk'], IDLES = ['idle-a', 'idle-subtle', 'idle-foldarms', 'idle-talkingphone', 'scroll', 'idle-listening'];
 const pickW = (l: [LookId, number][], r: Rng): LookId => { let W = 0; for (const q of l) W += q[1]; let v = r.next() * W; for (const q of l) { v -= q[1]; if (v <= 0) return q[0]; } return l[0][0]; };
@@ -128,19 +128,23 @@ export class Crowd {
   /** walking people are soft obstacles for the player */
   private solids(x: number, z: number, r: number, cb: (b: Bump) => void) { const gx = Math.floor(x / 3), gz = Math.floor(z / 3); for (let i = gx - 1; i <= gx + 1; i++) for (let j = gz - 1; j <= gz + 1; j++) { const L = this.grid.get(i * 8191 + j); if (L) for (const n of L) cb({ x: n.x, z: n.z, y: n.y, h: 1.6, r: n.spot?.sit ? .3 : .2, ref: n }); } }
   // ---------------------------------------------------------------- drawing
-  /** true while the camera is set up for a conversation or a counter: nobody may stand in the picture */ framed = false;
+  /** true while the camera is set up for a conversation or a counter: nobody may stand in the picture */ framed = false; /** seen through the player's own eyes, people may come closer before they dissolve */ ownEyes = false;
+  /** people dissolve when the camera is about to pass through them, or when they cross a conversation */
+  private veil(n: Npc, c: Cull, fx: number, fz: number, fl: number) {
+    let w = 0; if (!n.hold && n.dist < 12) { const ex = n.x - c.x, ez = n.z - c.z, ey = c.y - clamp(c.y, n.y, n.y + 1.75 * n.scale), t = (ex * fx + ez * fz) / fl, d = Math.hypot(ex, ey, ez); w = this.framed && t > -.05 && t < .88 && (ex - fx * t) ** 2 + (ez - fz * t) ** 2 < .24 ? 1 : this.ownEyes ? 1 - smooth(.25, .42, d) : 1 - smooth(.75, 1.3, d); }
+    const v = n.veil ?? 0; n.veil = Math.abs(w - v) < .03 ? w : damp(v, w, 12, this.dt); return veiled(n.scale, n.veil);
+  }
   draw(cull: Cull, q = 1) {
     const P = this.P; let slots = this.puppets; const near = this.list.filter(n => n.dist < 15).sort((a, b) => a.dist - b.dist); near.length = Math.min(near.length, slots); const keep = new Set(near); for (const [n] of this.rows) if (!keep.has(n)) this.release(n);
     const fx = this.px - cull.x, fz = this.pz - cull.z, fl = fx * fx + fz * fz || 1;
     for (const n of this.list) {
-      if (!n.hold && n.dist < 5) { const ex = n.x - cull.x, ez = n.z - cull.z, t = (ex * fx + ez * fz) / fl; if (ex * ex + ez * ez < .12 || (this.framed && t > -.05 && t < .88 && (ex - fx * t) ** 2 + (ez - fz * t) ** 2 < .24)) continue; }
-      const d = cull.dist(n.x, n.y + 1, n.z), vis = cull.see(n.x, n.y + .9, n.z, 1.1); if (!vis && d > 9) continue; const px = d / q, lod = px < 3.2 ? 0 : px < 11 ? 1 : px < 34 ? 2 : 3;
-      if (keep.has(n)) { let row = this.rows.get(n); if (row === undefined) { row = this.free.pop(); if (row === undefined) { this.baked(n, lod); continue; } this.rows.set(n, row); n.pup = new Puppet(P, n.L, n.female); n.pup.gaits.walk = P.clips[n.walk] ? n.walk : n.pup.gaits.walk; if (n.vt > 0) { n.pup.loco = true; n.pup.phase = (n.t / P.clips[n.clip].dur) % 1; } else n.pup.play(n.clip, { fade: .01, from: n.t, loop: P.clips[n.clip].loop }); }
-        const p = n.pup!; if (n.vt > .05 || n.v > .35) { if (!p.loco) p.move(.25); } else if (p.loco || p.clip !== n.clip) p.play(n.clip, { fade: .3, from: P.clips[n.clip].loop ? n.t % P.clips[n.clip].dur : 0, loop: P.clips[n.clip].loop ? undefined : false }); const dx = this.px - n.x, dz = this.pz - n.z, pd = Math.hypot(dx, dz), notice = n.hold || (pd < 3.6 && (n.seed < .55 || this.pv > 3)), a = wrapPi(Math.atan2(dx, dz) - n.yaw); p.lookYaw = notice && Math.abs(a) < 1.7 ? a : 0; p.lookPitch = notice && Math.abs(a) < 1.7 ? clamp(-Math.atan2(this.py + 1.55 - (n.y + (n.spot?.sit ? 1.15 : 1.5 * n.scale)), Math.max(pd, .5)), -.4, .4) : 0; p.update(this.dt, n.v); p.write(row); P.put(n.L, lod, n.x, n.y, n.z, n.yaw, row, row, 0, n.scale, n.dye); }
-      else this.baked(n, lod);
+      const d = cull.dist(n.x, n.y + 1, n.z), vis = cull.see(n.x, n.y + .9, n.z, 1.1); if (!vis && d > 9) continue; const sc = this.veil(n, cull, fx, fz, fl), px = d / q, lod = px < 3.2 ? 0 : px < 11 ? 1 : px < 34 ? 2 : 3;
+      if (keep.has(n)) { let row = this.rows.get(n); if (row === undefined) { row = this.free.pop(); if (row === undefined) { this.baked(n, lod, sc); continue; } this.rows.set(n, row); n.pup = new Puppet(P, n.L, n.female); n.pup.gaits.walk = P.clips[n.walk] ? n.walk : n.pup.gaits.walk; if (n.vt > 0) { n.pup.loco = true; n.pup.phase = (n.t / P.clips[n.clip].dur) % 1; } else n.pup.play(n.clip, { fade: .01, from: n.t, loop: P.clips[n.clip].loop }); }
+        const p = n.pup!; if (n.vt > .05 || n.v > .35) { if (!p.loco) p.move(.25); } else if (p.loco || p.clip !== n.clip) p.play(n.clip, { fade: .3, from: P.clips[n.clip].loop ? n.t % P.clips[n.clip].dur : 0, loop: P.clips[n.clip].loop ? undefined : false }); const dx = this.px - n.x, dz = this.pz - n.z, pd = Math.hypot(dx, dz), notice = n.hold || (pd < 3.6 && (n.seed < .55 || this.pv > 3)), a = wrapPi(Math.atan2(dx, dz) - n.yaw); p.lookYaw = notice && Math.abs(a) < 1.7 ? a : 0; p.lookPitch = notice && Math.abs(a) < 1.7 ? clamp(-Math.atan2(this.py + 1.55 - (n.y + (n.spot?.sit ? 1.15 : 1.5 * n.scale)), Math.max(pd, .5)), -.4, .4) : 0; p.update(this.dt, n.v); p.write(row); P.put(n.L, lod, n.x, n.y, n.z, n.yaw, row, row, 0, sc, n.dye); }
+      else this.baked(n, lod, sc);
     }
   }
-  dt = 0.016; private baked(n: Npc, lod: number) { this.P.frame(n.L.body, n.clip, n.t, this.F); this.P.put(n.L, lod, n.x, n.y, n.z, n.yaw, this.F[0], this.F[1], this.F[2], n.scale, n.dye); }
+  dt = 0.016; private baked(n: Npc, lod: number, sc: number) { this.P.frame(n.L.body, n.clip, n.t, this.F); this.P.put(n.L, lod, n.x, n.y, n.z, n.yaw, this.F[0], this.F[1], this.F[2], sc, n.dye); }
   /** the person the player is most likely addressing */
   facing(x: number, z: number, yaw: number, r = 2.4): Npc | null { let b: Npc | null = null, bs = 1e9; for (const n of this.list) { const dx = n.x - x, dz = n.z - z, d = Math.hypot(dx, dz); if (d > r || Math.abs(n.y - this.py) > 1.6 || n.st === 'flee') continue; const a = Math.abs(wrapPi(Math.atan2(dx, dz) - yaw)); if (a > 1.15) continue; const s = d + a * 1.1; if (s < bs) { bs = s; b = n; } } return b; }
 }

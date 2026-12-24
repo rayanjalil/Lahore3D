@@ -32,7 +32,7 @@ void skinM(out vec4 a,out vec4 b,out vec4 c){ a=b=c=vec4(0.0); int r0=int(iB.x+.
 }
 `;
 const POSE = /* glsl */`vec4 ma,mb,mc; skinM(ma,mb,mc); float cy=cos(iA.w),sy=sin(iA.w);`;
-const PLACE = /* glsl */`vec4 lp=vec4(position,1.0); vec3 sp=vec3(dot(ma,lp),dot(mb,lp),dot(mc,lp))*iB.w; vec3 transformed=vec3(sp.x*cy+sp.z*sy,sp.y,-sp.x*sy+sp.z*cy)+iA.xyz;`;
+const PLACE = /* glsl */`vec4 lp=vec4(position,1.0); vec3 sp=vec3(dot(ma,lp),dot(mb,lp),dot(mc,lp))*mod(iB.w,4.0); vec3 transformed=vec3(sp.x*cy+sp.z*sy,sp.y,-sp.x*sy+sp.z*cy)+iA.xyz;`;
 
 export class People {
   bodies = {} as Record<BodyId, Body>; clips: Record<string, ClipInfo> = {}; tex!: THREE.DataArrayTexture; group = new THREE.Group();
@@ -83,9 +83,9 @@ export class People {
   }
   private material(lod: number) {
     const m = new THREE.MeshStandardMaterial({ roughness: .85, alphaToCoverage: lod < 2, side: THREE.DoubleSide }); m.defines = { ...(m.defines ?? {}), INFL: lod < 2 ? 4 : lod === 2 ? 2 : 1 };
-    return patch(m, { uniforms: { tBones: { value: this.bones }, tDyn: { value: this.dyn }, tP: { value: this.tex } }, vp: VERT, v: [[inc('beginnormal_vertex'), `${POSE} vec3 n0=vec3(dot(ma.xyz,normal.xyz),dot(mb.xyz,normal.xyz),dot(mc.xyz,normal.xyz)); vec3 objectNormal=vec3(n0.x*cy+n0.z*sy,n0.y,-n0.x*sy+n0.z*cy);`], [inc('begin_vertex'), `${PLACE} vUL=vec3(uv,aLS.x); vS=aLS.y; int sl=int(aLS.y+.5); vT1=sl==1||sl==6?rgb8(iC.x):sl==2?rgb8(iC.y):sl==3||sl==7?rgb8(iC.z):sl==4?mix(vec3(.62,.56,.52),vec3(1.22,1.2,1.18),float(iC.x>>24)/255.0):sl==5?rgb8(iC.w):vec3(1.0); vT2=sl==6||sl==7?rgb8(iC.w):vec3(0.0); if(sl==5||sl==6||sl==7) vT2=vec3(float((iC.y>>24)&255u),float((iC.z>>24)&255u),float((iC.w>>24)&255u))/255.0;`]],
+    return patch(m, { uniforms: { tBones: { value: this.bones }, tDyn: { value: this.dyn }, tP: { value: this.tex } }, vp: VERT, v: [[inc('beginnormal_vertex'), `${POSE} vec3 n0=vec3(dot(ma.xyz,normal.xyz),dot(mb.xyz,normal.xyz),dot(mc.xyz,normal.xyz)); vec3 objectNormal=vec3(n0.x*cy+n0.z*sy,n0.y,-n0.x*sy+n0.z*cy);`], [inc('begin_vertex'), `${PLACE} vUL=vec3(uv,aLS.x); vS=aLS.y+floor(iB.w*.25)*.026667; int sl=int(aLS.y+.5); vT1=sl==1||sl==6?rgb8(iC.x):sl==2?rgb8(iC.y):sl==3||sl==7?rgb8(iC.z):sl==4?mix(vec3(.62,.56,.52),vec3(1.22,1.2,1.18),float(iC.x>>24)/255.0):sl==5?rgb8(iC.w):vec3(1.0); vT2=sl==6||sl==7?rgb8(iC.w):vec3(0.0); if(sl==5||sl==6||sl==7) vT2=vec3(float((iC.y>>24)&255u),float((iC.z>>24)&255u),float((iC.w>>24)&255u))/255.0;`]],
       fp: `precision highp sampler2DArray; uniform sampler2DArray tP; varying vec3 vUL; varying vec3 vT1; varying vec3 vT2; varying float vS; float pRough; float pSkin; float cH(vec2 u){ return texture(tP,vec3(u,vUL.z)).r; }`,
-      f: [[inc('map_fragment'), `int sl=int(vS+.5); vec4 t=texture(tP,vec3(vUL.xy,floor(vUL.z+.5))); float al=1.0; pRough=.9; pSkin=0.0; vec3 c=t.rgb;
+      f: [[inc('map_fragment'), `int sl=int(vS+.5); { float veil=(vS-float(sl))*2.5; if(veil>.03&&fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))<veil) discard; } vec4 t=texture(tP,vec3(vUL.xy,floor(vUL.z+.5))); float al=1.0; pRough=.9; pSkin=0.0; vec3 c=t.rgb;
         if(sl==4){ c=t.rgb*vT1; pRough=.52; pSkin=1.0; } else if(sl==5){ al=t.a; c=vT1*(.22+t.r*1.15); pRough=.66; } else if(sl==6||sl==7){ vec3 p2=vT2*vT2; c=mix(vT1,p2,smoothstep(.25,.75,t.g)); c=mix(c,vT1.brg*.6+p2*.45,smoothstep(.25,.75,t.b)); c*=t.r*1.62; } else if(sl==1||sl==2||sl==3){ c=vT1*t.r*1.62; } else if(sl==8){ pRough=.08; } else { al=t.a; pRough=.7; }
         ${lod < 2 ? 'float fw=max(fwidth(al),1e-3); if(al<.12) discard; diffuseColor.a=clamp((al-.42)/fw*.5+.5,0.0,1.0);' : 'if(al<.4) discard;'} diffuseColor.rgb=c;`], [inc('roughnessmap_fragment'), `float roughnessFactor=mix(pRough,pRough*.6,uWet*(1.0-pSkin)*.6);`],
         [inc('normal_fragment_begin'), `float faceDirection=gl_FrontFacing?1.0:-1.0; vec3 normal=normalize(vNormal); if(int(vS+.5)!=5) normal*=faceDirection; vec3 nonPerturbedNormal=normal;${lod < 2 ? `
@@ -99,7 +99,7 @@ export class People {
   bucket(L: Look, lod: number): Bucket { const k = L.id + lod; let b = this.buckets.get(k); if (!b) { b = new Bucket(this.geometry(L, lod), this.mats[lod], this.depth[lod], lod); this.buckets.set(k, b); this.group.add(b.mesh); } return b; }
   drop(L: Look) { for (let l = 0; l < 4; l++) { const b = this.buckets.get(L.id + l); if (b) { this.group.remove(b.mesh); b.mesh.geometry.dispose(); this.buckets.delete(L.id + l); this.live = this.live.filter(q => q !== b); } } }
   begin(x: number, z: number) { this.anchor.set(Math.round(x), 0, Math.round(z)); for (const b of this.live) b.n = 0; }
-  /** queue one person for this frame */
+  /** queue one person for this frame; `scale` may carry a dissolve, see `veiled` */
   put(L: Look, lod: number, x: number, y: number, z: number, yaw: number, r0: number, r1: number, w: number, scale: number, dye: Uint32Array | number[]) { const b = this.bucket(L, lod); if (!b.on) { b.on = true; b.n = 0; this.live.push(b); } b.push(x - this.anchor.x, y, z - this.anchor.z, yaw, r0, r1, w, scale, dye); }
   end() { this.dyn.needsUpdate = true; for (const b of this.live) b.flush(this.anchor); }
   stats() { let n = 0, t = 0; for (const b of this.live) if (b.n) { n += b.n; t += (b.n * b.mesh.geometry.index!.count) / 3; } return { people: n, tris: Math.round(t), draws: this.live.filter(b => b.n).length }; }
@@ -111,4 +111,6 @@ class Bucket {
   push(x: number, y: number, z: number, yaw: number, r0: number, r1: number, w: number, s: number, d: Uint32Array | number[]) { if (this.n >= this.cap) this.grow(this.cap * 2); const a = this.A.array as Float32Array, i = this.n * 8; a[i] = x; a[i + 1] = y; a[i + 2] = z; a[i + 3] = yaw; a[i + 4] = r0; a[i + 5] = r1; a[i + 6] = w; a[i + 7] = s; (this.C.array as Uint32Array).set(d, this.n * 4); this.n++; }
   flush(o: THREE.Vector3) { this.g.instanceCount = this.n; this.mesh.visible = this.n > 0; if (this.n) { this.mesh.position.copy(o); this.A.clearUpdateRanges(); this.A.addUpdateRange(0, this.n * 8); this.A.needsUpdate = true; this.C.clearUpdateRanges(); this.C.addUpdateRange(0, this.n * 4); this.C.needsUpdate = true; } }
 }
+/** a person's scale with a dissolve packed in: 0 = solid, 1 = invisible (the shadow stays) */
+export const veiled = (scale: number, v: number) => scale + 4 * Math.round(clamp(v, 0, 1) * 15);
 const TMPG = new Float32Array(NB * 4), TMPX = new Float32Array(NB * 3);
