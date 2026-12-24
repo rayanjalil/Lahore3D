@@ -1,6 +1,6 @@
 # Lahore — The Open World: progress
 
-Last updated: 24 December 2026, 23:39
+Last updated: 24 December 2026, 23:43
 
 **Where it stands:** you can play it, on this computer or online at [lahore3d.vercel.app](https://lahore3d.vercel.app). Walk through Lahore, talk to people, browse and haggle in shops, buy and wear clothes, eat, hire a motorbike, run your own roadside stall, and find your way with a searchable city map and turn-by-turn directions. It starts from a proper main menu, a new game opens with a flight over the city, and games can be saved and loaded. The streets have sound: traffic, horns, market voices, footsteps, rain and the call to prayer. On this MacBook Pro it runs at a steady 60 frames per second with the High setting.
 
@@ -132,4 +132,4 @@ Frame rate on this MacBook Pro (M5) at full screen, 3024 × 1890, measured on 24
 
 With the limit on, High ran at a steady 60 with no frame longer than 19 ms, including in rain at the Railway Station.
 
-The 1.7 GB of raw downloads sits in a temporary folder outside the project. The game does not need it, but rebuilding the map or converting more assets does. If it is cleared, scripts in [tools](tools) fetch the map data, textures and trees again. The vehicles, bodies, movements and sounds were downloaded by hand, from the sources listed in [CREDITS.md](CREDITS.md).
+The raw downloads (1.8 GB) were deleted on 24 December to free space. The game does not need them. To rebuild the map, scripts in [tools](tools) fetch the map data, textures and trees again. The vehicles, bodies, movements and sounds were downloaded by hand, so changing how those are converted would mean downloading them again from the sources in [CREDITS.md](CREDITS.md).
