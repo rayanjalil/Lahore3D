@@ -6,7 +6,7 @@ import type { State } from '../game/state';
 import { fill, h, rs, ur } from './dom';
 import type { UI } from './ui';
 import { TOUCH } from '../core/device';
-const SLOTS: [SlotId, string][] = [['outfit', 'Outfits'], ['over', 'Over the top'], ['head', 'Head'], ['feet', 'Shoes']];
+const SLOTS: [SlotId, string][] = [['outfit', 'Outfits'], ['over', 'Over the top'], ['head', 'Head'], ['face', 'Glasses'], ['feet', 'Shoes']];
 export class BagUI {
   frame: (on: boolean) => void = () => { }; eat: (ids: string[]) => void = () => { }; private tab = 'Bag'; private sel = '';
   constructor(private G: Game, private S: State, private ui: UI) { }
