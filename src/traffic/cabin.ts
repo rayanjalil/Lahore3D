@@ -6,7 +6,7 @@ import type { Spec } from './specs';
 type V = [number, number, number];
 const PAL = [0xc8102e, 0xf2a900, 0x00843d, 0x0057b8, 0xf6f1e3, 0xe4572e, 0x6a1b9a, 0x00a3a1, 0xff5fa2], C = new THREE.Color();
 /** collects coloured pieces into one mesh: rgb, roughness and glow per vertex */
-class Kit {
+export class Kit {
   p: number[] = []; n: number[] = []; c: number[] = []; r: number[] = []; ix: number[] = [];
   private vert(p: V, n: V, col: number, ro: number, gl: number) { C.setHex(col); this.p.push(...p); this.n.push(...n); this.c.push(C.r, C.g, C.b); this.r.push(ro, gl); return this.p.length / 3 - 1; }
   quad(a: V, b: V, c: V, d: V, col: number, ro = .8, gl = 0) { const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [d[0] - a[0], d[1] - a[1], d[2] - a[2]], n: V = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]], l = Math.hypot(...n) || 1; n[0] /= l; n[1] /= l; n[2] /= l; const i = [a, b, c, d].map(q => this.vert(q, n, col, ro, gl)); this.ix.push(i[0], i[1], i[2], i[0], i[2], i[3]); return this; }
@@ -22,7 +22,8 @@ class Kit {
     const o = this.p.length / 3, e = .002; for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) { const u = i / nu, v = j / nv, a = f(Math.max(0, u - e), v), b = f(Math.min(1, u + e), v), c = f(u, Math.max(0, v - e)), d = f(u, Math.min(1, v + e)), U = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], W = [d[0] - c[0], d[1] - c[1], d[2] - c[2]], n: V = [U[1] * W[2] - U[2] * W[1], U[2] * W[0] - U[0] * W[2], U[0] * W[1] - U[1] * W[0]], l = Math.hypot(...n) || 1; this.vert(f(u, v), [n[0] / l, n[1] / l, n[2] / l], typeof col === 'number' ? col : col(u, v), ro, gl); }
     for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) { const a = o + j * (nu + 1) + i; this.ix.push(a, a + 1, a + nu + 2, a, a + nu + 2, a + nu + 1); } return this;
   }
-  mesh(m: THREE.Material) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(this.p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(this.n, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(this.c, 3)); g.setAttribute('aR', new THREE.Float32BufferAttribute(this.r, 2)); g.setIndex(this.ix); const q = new THREE.Mesh(g, m); q.castShadow = q.receiveShadow = true; q.frustumCulled = false; return q; }
+  geometry() { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(this.p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(this.n, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(this.c, 3)); g.setAttribute('aR', new THREE.Float32BufferAttribute(this.r, 2)); g.setIndex(this.ix); return g; }
+  mesh(m: THREE.Material) { const q = new THREE.Mesh(this.geometry(), m); q.castShadow = q.receiveShadow = true; q.frustumCulled = false; return q; }
 }
 let trim: THREE.Material | null = null, dialM: THREE.Material | null = null, needM: THREE.Material | null = null;
 const trimMat = () => trim ??= patch(new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide, roughness: .8 }), { vp: 'attribute vec2 aR; varying vec2 vR; varying vec3 vLo;', fp: 'varying vec2 vR; varying vec3 vLo;', v: [[inc('begin_vertex'), `${inc('begin_vertex')}\n vR=aR; vLo=position;`]], f: [[inc('color_fragment'), `${inc('color_fragment')}\n if(vR.x>.7){ float g=texture2D(uNoise,vLo.xz*7.0+vLo.y*5.0).r; diffuseColor.rgb*=.86+.28*g; }`], [inc('roughnessmap_fragment'), 'float roughnessFactor=vR.x;'], [inc('metalnessmap_fragment'), 'float metalnessFactor=step(vR.x,.12)*.9;'], [inc('emissivemap_fragment'), 'totalEmissiveRadiance+=diffuseColor.rgb*vR.y;']] }, 'cabin');

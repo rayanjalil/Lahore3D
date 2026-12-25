@@ -6,7 +6,7 @@ export interface Plan { id: string; name: string; x: number; z: number; ang: num
 export interface MarkProp { id: string; x: number; y: number; z: number; yaw: number; s: number; tint: number }
 export interface MarkSpot { x: number; y: number; z: number; yaw: number; clips: string[]; role: string; p: number; h: number; who?: string; sit?: boolean; open?: [number, number] }
 export interface MarkArea { id: string; x: number; z: number; r: number; n: number; y?: number; act: Record<string, number>; focus?: { x: number; z: number }; women?: number; kids?: number; poly?: number[]; hours?: string }
-export interface MarkAct { id: string; label: string; x: number; y: number; z: number; r: number; to?: [number, number, number, number]; say?: string }
+export interface MarkAct { id: string; label: string; x: number; y: number; z: number; r: number; to?: [number, number, number, number]; say?: string; /** what happens, for things the game itself put there */ run?: () => void; /** ready-made second line of the prompt */ sub?: string }
 export interface MarkShop { x: number; y: number; z: number; yaw: number; w: number; d: number; type: number; cell: number; open: boolean; up: number; kx: number; kz: number; h: number }
 export interface MarkMsg { rooms: number[]; shops: MarkShop[]; id: string; x: number; z: number; y: number; r: number; top: number; lod: number; mesh: MeshData; col: Tris | null; props: MarkProp[]; stalls: { kind: string; x: number; y: number; z: number; yaw: number }[]; spots: MarkSpot[]; areas: MarkArea[]; acts: MarkAct[]; pools: number[]; glows: number[] }
 export const LAT = 47 as L, ORN = 62 as L; // extra surface layers: see-through lattice, ornament sheet
