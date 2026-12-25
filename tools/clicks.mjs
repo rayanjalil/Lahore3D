@@ -10,8 +10,8 @@ await p.goto(url, { waitUntil: 'domcontentloaded' }); if (!await until('!!docume
 console.log(T(), 'in play, pointer locked:', await p.evaluate('!!document.pointerLockElement'));
 
 
-const st = () => p.evaluate(() => ({ L: document.pointerLockElement ? 'captured' : 'free', top: window.play.ui.top?.id ?? '-', money: window.play.S.money, en: Math.round(window.game.player.energy ?? -1), n: window.play.ui.stack.length }));
-let bad = 0; const expect = async (what, want, extra = '') => { const s = await st(), ok = s.L === want; if (!ok) bad++; console.log(T(), ok ? 'ok  ' : 'BAD ', what.padEnd(34), 'mouse', s.L.padEnd(8), 'page', s.top, 'Rs', s.money, 'energy', s.en, extra); return s; };
+const st = () => p.evaluate(() => ({ L: document.pointerLockElement ? 'captured' : 'free', top: window.play.ui.top?.id ?? '-', money: window.play.S.money, n: window.play.ui.stack.length }));
+let bad = 0; const expect = async (what, want, extra = '') => { const s = await st(), ok = s.L === want; if (!ok) bad++; console.log(T(), ok ? 'ok  ' : 'BAD ', what.padEnd(34), 'mouse', s.L.padEnd(8), 'page', s.top, 'Rs', s.money, extra); return s; };
 const key = async (k, w = 700) => { await p.keyboard.press(k); await Z(w); };
 await expect('in play', 'captured');
 for (const [k, n] of [['KeyI', 'bag'], ['Tab', 'your page'], ['KeyM', 'map']]) { await key(k, 900); await expect('open ' + n, 'free'); if (n === 'map') { const box = await p.evaluate(() => { const e = document.querySelector('.mapview input'); if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; }); if (box) { await p.mouse.click(box.x, box.y); await p.keyboard.type('Liberty', { delay: 30 }); await Z(500); console.log('     map search:', await p.evaluate(() => [...document.querySelectorAll('.mapview button')].map(b => b.textContent.trim()).filter(t => /Liberty/i.test(t)).slice(0, 2).join(' / '))); } await key('Escape', 400); if ((await st()).top !== '-') await key('Escape', 400); } else await key(k, 900); await Z(500); await expect('closed ' + n, 'captured'); }
