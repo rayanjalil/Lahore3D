@@ -9,6 +9,7 @@ import { clamp, damp } from '../core/util';
 import { clockText, fill, h, icon, rs, ur, type Child } from './dom';
 import { UI_ICON } from './icons';
 import { TOUCH } from '../core/device';
+import { urduOf, type Speaker } from '../audio/voices';
 export interface Panel { id: string; el: HTMLElement; pause?: boolean; hud?: boolean; keep?: boolean; onKey?(a: Action, e: KeyboardEvent): boolean | void; onRaw?(e: KeyboardEvent): boolean | void; onClose?(): void; tick?(dt: number): void; toggle?: Action }
 const SKY: Record<string, [string, string]> = { sunny: ['sun', 'Clear'], cloudy: ['cloud', 'Cloudy'], rain: ['rain', 'Rain'], fog: ['fog', 'Fog'], dusty: ['dust', 'Dust'] };
 interface Bubble { el: HTMLElement; t: number; w: number; h: number; /** pixels raised to clear a nearer one */ up: number }
@@ -46,9 +47,13 @@ export class UI {
   /** the name of a place as you arrive */
   arrive(name: string, urdu = '') { fill(this.where, h('b', null, name), urdu && ur(urdu)); this.where.classList.add('on'); this.whereT = 5.2; }
   area(name: string, road: string) { fill(this.areaEl, name, road && h('small', null, road)); }
-  say(n: Npc, text: string, urdu = '', time = 3.4) { const o = this.bubbles.get(n); o?.el.remove(); if (this.bubbles.size > 7) return; const el = h('div.bubble', null, urdu && ur(urdu), text); this.hudEl.append(el); this.bubbles.set(n, { el, t: time, w: el.offsetWidth, h: el.offsetHeight, up: -1 }); }
+  /** set by the sound engine: speaks recorded lines and answers how many seconds they take */ voice: (w: Speaker, keys: string | string[], o?: { phone?: boolean; horn?: boolean; vol?: number; wait?: number; ref?: number }) => number = () => 0; hush: (w?: object) => void = () => { };
+  /** a speech bubble, spoken aloud when the line was recorded; `key` names the recording if the words on screen differ from it */
+  say(n: Npc, text: string, urdu = '', time = 3.4, key = text) { urdu ||= urduOf(key, n.female); const len = this.voice(n, key); if (len) time = Math.max(time, len + .7); const o = this.bubbles.get(n); o?.el.remove(); if (this.bubbles.size > 7) return; const el = h('div.bubble', null, urdu && ur(urdu), text); this.hudEl.append(el); this.bubbles.set(n, { el, t: time, w: el.offsetWidth, h: el.offsetHeight, up: -1 }); }
   ask(label: string, sub = '', urdu = '', k: Action = 'interact') { const id = label + sub; if (id === this.lastPrompt) return; this.lastPrompt = id; this.act = k; if (label) fill(this.prompt, this.key(k), h('span', null, label), sub && h('small', null, sub), urdu && ur(urdu)); this.prompt.classList.toggle('on', !!label); }
   direct(turn: string, text: string, far: string) { const id = turn + text + far; if (id === this.lastGuide) return; this.lastGuide = id; this.guide.classList.toggle('hide', !text); if (text) fill(this.guide, icon(UI_ICON[turn] ?? UI_ICON.straight, 'turn'), h('div', null, h('b', null, far), h('span', null, text))); }
+  /** a strip at the top of the screen, for trains and other things under way */
+  private bandEl = h('div.band.shade.hide'); band(parts: Child[]) { if (!this.bandEl.isConnected) this.hudEl.append(this.bandEl); this.bandEl.classList.toggle('hide', !parts.length); fill(this.bandEl, parts); }
   // ---------------------------------------------------------------- every frame
   update(dt: number) {
     const G = this.G, t = clockText(G.hour) + G.weather; if (t !== this.lastClock) { this.lastClock = t; const w = SKY[G.weather] ?? SKY.sunny, night = G.hour < 6 || G.hour > 18.4; fill(this.clock, icon(UI_ICON[night && w[0] === 'sun' ? 'moon' : w[0]]), clockText(G.hour)); }
