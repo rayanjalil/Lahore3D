@@ -1,6 +1,6 @@
 # Lahore — The Open World: progress
 
-Last updated: 26 December 2026, 01:57
+Last updated: 26 December 2026, 02:01
 
 **Where it stands:** you can play it, on this computer or online at [lahore3d.vercel.app](https://lahore3d.vercel.app). Walk through Lahore, talk to people who answer out loud, shop, eat, dress up, ride the Orange Line, call friends, take somebody to a café, go to a party in DHA, earn money with a stall, a rickshaw or food deliveries, buy your own car, and find your way with a searchable city map. It starts from a main menu, a new game opens with a flight over the city, and games can be saved and loaded. On this MacBook Pro it runs at a steady 60 frames per second with the High setting.
 
@@ -43,7 +43,7 @@ Contents: [What's done](#whats-done) · [What's left](#whats-left) · [Key desig
 | Sound | Working | Public-domain street recordings from Lahore, Karachi, Delhi and Puducherry for traffic, markets, vendors, horns and the call to prayer. Engines, footsteps, rain, wind and thunder are made by the game, and so is the music. I can measure the sound but not hear it, so please judge the balance. |
 | Parks | Working | Lamps, benches with people on them, and a lake you can wade into. |
 | Workshop page | Working | Shows the running game on the left and a live build log on the right. |
-| Online version | Working | Live at [lahore3d.vercel.app](https://lahore3d.vercel.app), with the data packed to about 97 MB. A first visit downloads about 55 MB. Downloads that hang or break off are made again: the game still started with 33 requests sabotaged on purpose. |
+| Online version | Working | Live at [lahore3d.vercel.app](https://lahore3d.vercel.app), with everything packed to about 98 MB. A first visit downloads about 55 MB. Downloads that hang or break off are made again: the game still started with 33 requests sabotaged on purpose. |
 | GitHub | Working | [rayanjalil/Lahore3D](https://github.com/rayanjalil/Lahore3D), one commit per improvement. |
 | Phones | Working on a virtual Android phone | Touch controls, pages arranged for small screens, and a light graphics level that the game picks by itself. Tested on a virtual Pixel 8: a new game, walking, shopping, the map, hiring and driving a car. **Not tested on an iPhone**, because this Mac has no way to imitate one. Older phones with little memory may still struggle. |
 | Slower laptops | Working | The game guesses a level from the graphics chip and steps down by itself when it runs slowly. Tested by slowing this Mac's processor 8 times: it went from 10 to about 52 frames a second in half a minute. |
@@ -71,7 +71,7 @@ Good next steps: a wider map that reaches Pine Avenue, homes you can own, cricke
 - **Landmarks are modelled individually.** Generic buildings are removed from those plots, so nothing generic stands in for a real landmark. Overall shapes, footprints and main dimensions follow real data where I found it; fine ornament is my own interpretation, not a scan.
 - **One coordinate system for everything.** Metres from 31.5250° N, 74.3450° E, with +X east and +Z south. The world and the map screen share it, so directions and routes match reality. It covers about 24 × 21 km.
 - **Shop signs and adverts are fictional.** Real names are used only for landmarks, malls, roads and map places.
-- **The online version is uploaded from this computer.** A push to GitHub does not change the live site. Vercel's free plan includes [100 GB of traffic a month](https://vercel.com/docs/plans/hobby), which is roughly 1,800 first visits, and can pause the site for about 30 days if it goes over. To publish a new version, see [How to run the game](#how-to-run-the-game).
+- **A push to GitHub publishes the game.** The Vercel project is connected to the repository, so it builds and publishes every push to `main` by itself in about a minute. Vercel's free plan includes [100 GB of traffic a month](https://vercel.com/docs/plans/hobby), which is roughly 1,800 first visits, and can pause the site for about 30 days if it goes over. To publish a new version, see [How to run the game](#how-to-run-the-game).
 - **Assets are free to use, but some need credit.** Textures, trees, bodies and movements are public domain (CC0). The vehicles and some of the clothes are CC-BY, so their authors must be listed in the credits.
 
 ## How to run the game
@@ -87,7 +87,7 @@ Then open:
 - The game: http://localhost:5173
 - Side-by-side workshop page: http://localhost:5173/studio.html
 
-To publish a new version online, use Vercel's command-line tool from the project folder. The upload limit on the free plan is 100 MB, and the build is about 97 MB:
+To publish a new version online, push to `main` on GitHub. You can also publish straight from this computer with Vercel's command-line tool. Its upload limit on the free plan is 100 MB, and the build is about 98 MB:
 
 ```bash
 npx vercel build --prod
@@ -126,6 +126,8 @@ You can also add `&w=` with `sunny`, `cloudy`, `rain`, `fog` or `dusty`, and `&q
 | Bug | Status |
 |---|---|
 | A few vehicles brush through each other at busy junctions (about 1 to 4 pairs out of 280 at any moment). | Open, minor. |
+
+Fixed and checked on screen on 26 December: cars floating where flyovers meet (the deck had no underside), steps and walls across the road at raised junctions, no shopkeepers in malls and landmark shops, buttons covering the small map on upright phones, messages covering the turn panel, two copies of the same person after a date.
 
 Fixed and checked on screen on 24 December: returning visitors seeing old cars for a day after an update, crumpled cars and vans in the distance, motorbikes missing under far-away riders, sellers missing on light graphics levels, opening lines left on screen after skipping the flight, dark band across the ground, blue smear on the horizon, pale leaves, missing road surface at junctions, half-empty Walled City, newly built data files loading as a web page, bare orange soil in the markets, shop shelves showing plain coloured blocks, people, vehicles and tree crowns vanishing in busy places, giant kiosks, ordinary buildings standing inside landmark grounds, empty mall halls, missing shopkeepers, unlit roads too dark to ride at night, invisible direction arrows, banded palm trunks, small black specks, a greenish haze, puddles that looked like snow, falling forever through the park lake, a creased canal, a pitch-dark park, drivers whose legs poked through the car, dotted glass, black windscreens in first person, a pedestrian fault that could stop the sound, paving that changed between starts, mall floors nobody could reach, streets without people in Firefox, short freezes when new streets loaded, overlapping speech bubbles, passers-by blocking the camera at shop counters, a menu view filmed from under the mosque floor, a 16-second black screen before the opening flight, passers-by walking through the camera, a loading screen that could wait for ever on a bad connection, shop lists that did not react to the mouse when opened from a conversation, a camera that stopped following the mouse after Esc or after the full opening flight, and a diagonal pattern on the park lake.
 
