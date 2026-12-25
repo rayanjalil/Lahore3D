@@ -5,10 +5,11 @@ import { hash } from '../../core/util';
 export interface Plan { id: string; name: string; x: number; z: number; ang: number; len: number; wid: number; ring: number[] }
 export interface MarkProp { id: string; x: number; y: number; z: number; yaw: number; s: number; tint: number }
 export interface MarkSpot { x: number; y: number; z: number; yaw: number; clips: string[]; role: string; p: number; h: number; who?: string; sit?: boolean; open?: [number, number] }
-export interface MarkArea { id: string; x: number; z: number; r: number; n: number; y?: number; act: Record<string, number>; focus?: { x: number; z: number }; women?: number; kids?: number; poly?: number[]; hours?: string }
+export interface MarkArea { id: string; x: number; z: number; r: number; n: number; y?: number; act: Record<string, number>; focus?: { x: number; z: number }; women?: number; kids?: number; poly?: number[]; hours?: string; /** 'smart': only the young and well dressed */ style?: string }
 export interface MarkAct { id: string; label: string; x: number; y: number; z: number; r: number; to?: [number, number, number, number]; say?: string; /** what happens, for things the game itself put there */ run?: () => void; /** ready-made second line of the prompt */ sub?: string }
 export interface MarkShop { x: number; y: number; z: number; yaw: number; w: number; d: number; type: number; cell: number; open: boolean; up: number; kx: number; kz: number; h: number }
-export interface MarkMsg { rooms: number[]; shops: MarkShop[]; id: string; x: number; z: number; y: number; r: number; top: number; lod: number; mesh: MeshData; col: Tris | null; props: MarkProp[]; stalls: { kind: string; x: number; y: number; z: number; yaw: number }[]; spots: MarkSpot[]; areas: MarkArea[]; acts: MarkAct[]; pools: number[]; glows: number[] }
+export interface MarkSign { x: number; y: number; z: number; yaw: number; w: number; h: number; en: string; ur?: string; sub?: string; bg: string; fg: string; edge?: string; lit: number }
+export interface MarkMsg { signs: MarkSign[]; rooms: number[]; shops: MarkShop[]; id: string; x: number; z: number; y: number; r: number; top: number; lod: number; mesh: MeshData; col: Tris | null; props: MarkProp[]; stalls: { kind: string; x: number; y: number; z: number; yaw: number }[]; spots: MarkSpot[]; areas: MarkArea[]; acts: MarkAct[]; pools: number[]; glows: number[] }
 export const LAT = 47 as L, ORN = 62 as L; // extra surface layers: see-through lattice, ornament sheet
 export const C = { white: [255, 252, 244] as RGB, marble: [244, 240, 230] as RGB, red: [160, 88, 68] as RGB, redDark: [138, 74, 58] as RGB, redLight: [184, 114, 92] as RGB, brick: [255, 226, 212] as RGB, cream: [236, 224, 198] as RGB, gold: [226, 176, 72] as RGB, steel: [190, 196, 200] as RGB, dark: [58, 54, 50] as RGB, grey: [176, 172, 164] as RGB, green: [40, 112, 82] as RGB };
 export type ArchKind = 'm' | 'c' | 'r' | 'g' | 's';
@@ -21,7 +22,7 @@ export function curve(kind: ArchKind, w: number, sp: number, h: number, n: numbe
 type V3 = readonly number[]; const ROWS = 6;
 export class Kit {
   M = new Mesher(); private C: number[] = []; private S: number[][] = []; x = 0; y = 0; z = 0; yaw = 0; cs = 1; sn = 0; flood = 0; top = 0;
-  props: MarkProp[] = []; stalls: MarkMsg['stalls'] = []; spots: MarkSpot[] = []; areas: MarkArea[] = []; acts: MarkAct[] = []; shops: MarkShop[] = []; pools: number[] = []; glows: number[] = []; rooms: number[] = [];
+  props: MarkProp[] = []; stalls: MarkMsg['stalls'] = []; spots: MarkSpot[] = []; areas: MarkArea[] = []; acts: MarkAct[] = []; shops: MarkShop[] = []; signs: MarkSign[] = []; pools: number[] = []; glows: number[] = []; rooms: number[] = [];
   constructor(public P: Plan, public lod: number, private T: (x: number, z: number) => number) { }
   get hi() { return this.lod === 0; }
   /** near : far */
@@ -57,6 +58,8 @@ export class Kit {
   ornFlat(cell: number, x0: number, z0: number, x1: number, z1: number, y: number, s = 3, up = true, tint: RGB = C.white, part = [0, 0, 1, 1]) { const nx = Math.max(1, Math.round((x1 - x0) / s)), nz = Math.max(1, Math.round((z1 - z0) / (s * (part[3] - part[1]) / (part[2] - part[0])))), w = (x1 - x0) / nx, d = (z1 - z0) / nz; this.mat(ORN, tint); for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) { const a = x0 + i * w, b = z0 + j * d, q = (u: number, v: number) => this.uvc(cell, part[u * 2], part[v * 2 + 1]), P = [[a, y, b + d], [a + w, y, b + d], [a + w, y, b], [a, y, b]], T = [q(0, 1), q(1, 1), q(1, 0), q(0, 0)]; up ? this.poly(P, T) : this.poly(P.reverse(), T.reverse()); } return this; }
   /** name board number i from the sheet, w metres wide, centred at x */
   name(i: number, x: number, y: number, z: number, w: number, tint?: RGB) { const f = this.flood; this.flood = Math.max(f, 7 + 8); this.orn(16 + (i >> 2), x - w / 2, y - w / 8, x + w / 2, y + w / 8, z, [0, (i & 3) / 4, 1, ((i & 3) + 1) / 4], tint); this.flood = f; return this; }
+  /** a board with its own words, painted when the place comes into view. Without a background only the letters are there, as neon */
+  sign(x: number, y: number, z: number, w: number, h: number, en: string, o: { ur?: string; sub?: string; bg?: string; fg?: string; edge?: string; lit?: number; yaw?: number } = {}) { const p = this.world(x, z); this.signs.push({ x: p[0], y: y + this.y, z: p[1], yaw: this.yaw + (o.yaw ?? 0), w, h, en, ur: o.ur, sub: o.sub, bg: o.bg ?? '', fg: o.fg ?? '#fff', edge: o.edge, lit: o.lit ?? 1 }); return this; }
   /** ornament from the sheet: 4x4 cells, s = part of the cell [u0,v0,u1,v1] with v downwards */
   orn(cell: number, x0: number, y0: number, x1: number, y1: number, z = .02, s: number[] = [0, 0, 1, 1], tint: RGB = C.white) {
     this.mat(ORN, tint); const q = (u: number, v: number) => this.uvc(cell, u, v); this.poly([[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z]], [q(s[0], s[3]), q(s[2], s[3]), q(s[2], s[1]), q(s[0], s[1])]); return this;
@@ -153,6 +156,6 @@ export class Kit {
   done(): MarkMsg {
     const mesh = this.M.done(), P = this.P; let r = 4, top = this.top, y = 1e9; for (let i = 0; i < mesh.pos.length; i += 3) { r = Math.max(r, Math.hypot(mesh.pos[i], mesh.pos[i + 2])); top = Math.max(top, mesh.pos[i + 1]); y = Math.min(y, mesh.pos[i + 1]); }
     let col: Tris | null = null; if (this.C.length) { const a = new Float32Array(this.C); let x0 = 1e9, z0 = 1e9, x1 = -1e9, z1 = -1e9; for (let i = 0; i < a.length; i += 3) { x0 = Math.min(x0, a[i]); x1 = Math.max(x1, a[i]); z0 = Math.min(z0, a[i + 2]); z1 = Math.max(z1, a[i + 2]); } col = gridTris(a, x0 - 1, z0 - 1, x1 + 1, z1 + 1); r = Math.max(r, x1, z1, -x0, -z0); }
-    return { rooms: this.rooms, shops: this.shops, id: P.id, x: P.x, z: P.z, y, r, top, lod: this.lod, mesh, col, props: this.props, stalls: this.stalls, spots: this.spots, areas: this.areas, acts: this.acts, pools: this.pools, glows: this.glows };
+    return { signs: this.signs, rooms: this.rooms, shops: this.shops, id: P.id, x: P.x, z: P.z, y, r, top, lod: this.lod, mesh, col, props: this.props, stalls: this.stalls, spots: this.spots, areas: this.areas, acts: this.acts, pools: this.pools, glows: this.glows };
   }
 }

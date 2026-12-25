@@ -11,11 +11,12 @@ import type { Crowd } from '../actors/crowd';
 import type { Physics } from '../game/physics';
 import { U } from '../render/globals';
 import { get } from '../core/net';
+import { board, scrap } from './boards';
 
 interface Mark { P: Plan; lod: number; busy: number; near: number; mesh: THREE.Group | null; msg: MarkMsg | null; undo: (() => void)[] }
 /** [hour, value, …] pairs (hours may run past 24) to one value per hour */
 const perHour = (p: number[]) => Array.from({ length: 24 }, (_, i) => { const h = i < p[0] ? i + 24 : i; if (h >= p[p.length - 2]) return p[p.length - 1]; for (let j = 0; j < p.length - 2; j += 2) if (h <= p[j + 2]) { const t = (h - p[j]) / (p[j + 2] - p[j]); return Math.max(0, p[j + 1] + (p[j + 3] - p[j + 1]) * t); } return 0; });
-const MALL = perHour([9.5, 0, 11, .5, 17, .9, 20, 1, 23, .7, 23.8, 0]), COL = [[1, .72, .4], [.9, .95, 1], [.35, 1, .5], [.45, .6, 1]], EVE: Record<string, number[]> = { night: perHour([11, .12, 17, .25, 19, 1, 23, 1, 25.5, .1, 27, 0]) };
+const MALL = perHour([9.5, 0, 11, .5, 17, .9, 20, 1, 23, .7, 23.8, 0]), COL = [[1, .72, .4], [.9, .95, 1], [.35, 1, .5], [.45, .6, 1]], EVE: Record<string, number[]> = { night: perHour([11, .12, 17, .25, 19, 1, 23, 1, 25.5, .1, 27, 0]), party: perHour([19.4, 0, 20.2, .5, 21.5, 1, 25, 1, 25.9, .5, 26.2, 0]), cafe: perHour([8, 0, 9, .3, 13, .5, 17, .8, 20, 1, 24, .9, 25.5, 0]) };
 export class Landmarks {
   marks = new Map<string, Mark>(); acts: MarkAct[] = []; loading = 0;
   constructor(private W: World, private D: PropField, private C: Crowd, private phys: Physics, private L: Lights) { W.onMark = m => this.arrive(m); }
@@ -29,7 +30,7 @@ export class Landmarks {
   private clear(m: Mark) { if (m.mesh) this.W.dispose(m.mesh); for (const f of m.undo) f(); m.undo = []; m.mesh = null; m.msg = null; m.lod = -1; }
   private arrive(q: MarkMsg) {
     const m = this.marks.get(q.id); if (!m) return; const old = m.mesh; for (const f of m.undo) f(); m.undo = []; const o = new THREE.Group(); o.position.set(q.x, 0, q.z); this.W.masonry(o, q.mesh, q.lod ? this.W.material.mid : this.W.material.near, q.x, q.z); o.updateMatrixWorld(true); o.traverse(c => { c.matrixAutoUpdate = false; }); o.name = 'mark:' + q.id; this.W.scene.add(o); if (old) this.W.dispose(old); m.mesh = o; m.msg = q; m.lod = q.lod; m.busy = -1; (q as any).mesh = null;
-    if (q.lod) return; const { D, C, phys } = this; if (q.col) { const s = { x: q.x, z: q.z, r: q.r + 1, t: q.col }; phys.solids.push(s); m.undo.push(() => { const i = phys.solids.indexOf(s); if (i >= 0) phys.solids.splice(i, 1); }); }
+    if (q.lod) return; const { D, C, phys } = this; if (q.signs.length) { const g = new THREE.Group(); for (const s of q.signs) g.add(board(s)); g.name = 'signs:' + q.id; this.W.scene.add(g); m.undo.push(() => { this.W.scene.remove(g); g.children.forEach(scrap); }); } if (q.col) { const s = { x: q.x, z: q.z, r: q.r + 1, t: q.col }; phys.solids.push(s); m.undo.push(() => { const i = phys.solids.indexOf(s); if (i >= 0) phys.solids.splice(i, 1); }); }
     const it = q.props.map(p => D.place(p.id, p.x, p.y, p.z, p.yaw, p.s, p.tint)); m.undo.push(() => it.forEach(i => D.unplace(i)));
     const st = q.stalls.map((s, i) => D.stall(s.kind as any, s.x, s.y, s.z, s.yaw, i * 977 + Math.round(Math.abs(s.x)), -1)); D.stalls.push(...st); const sp: any[] = [...q.spots.map(s => ({ ...s })), ...st.flatMap(s => D.crew(s))]; C.extraSpots.push(...sp); m.undo.push(() => { D.stalls = D.stalls.filter(s => !st.includes(s)); C.extraSpots = C.extraSpots.filter(s => !sp.includes(s)); });
     const ar = q.areas.map((a: MarkArea) => C.area({ ...a, act: a.act as any, hours: a.hours === 'mall' ? MALL : a.hours ? EVE[a.hours] : undefined, ok: a.poly ? (x: number, z: number) => inPoly(a.poly!, x, z) : undefined } as any)); m.undo.push(() => { C.areas = C.areas.filter(a => !ar.includes(a)); }); if (q.shops.length) { const key = -5000 - [...this.marks.keys()].indexOf(q.id); C.addShops(key, q.id, q.shops as any, 1.1); m.undo.push(() => { C.spots.delete(key); C.shops.delete(key); }); } this.acts.push(...q.acts); m.undo.push(() => { this.acts = this.acts.filter(a => !q.acts.includes(a)); });
