@@ -5,8 +5,11 @@ import { Shell } from './game/shell';
 import { Sound } from './audio/sound';
 import { net } from './core/net';
 const q = new URLSearchParams(location.search), canvas = document.getElementById('c') as HTMLCanvasElement, cover = document.getElementById('cover')!, bar = cover.querySelector('i') as HTMLElement, line = cover.querySelector('p') as HTMLElement, note = cover.querySelector('small') as HTMLElement;
-/** unpacked size of everything that loads before the menu */ const FIRST = 7.8e7; let steps = 0; const began = performance.now();
-const show = setInterval(() => { const t = performance.now(); bar.style.width = Math.round(Math.max(steps, Math.min(.95, net.bytes / FIRST)) * 100) + '%'; if (t - began > 5000) note.textContent = net.open && t - Math.max(net.beat, began) > 6000 ? 'Your connection has gone quiet. Still trying.' : 'The first visit downloads about 50 MB. After that it opens much faster.'; }, 200);
+/** unpacked size of everything that loads before the menu, and what that is on the wire in MB */ const FIRST = 7.8e7, WIRE = 43; let steps = 0, shown = 0, seen = 0; const began = performance.now();
+const show = setInterval(() => { // always say how far it is: on a slow line a bar alone looks frozen
+  const t = performance.now(), f = Math.min(.97, net.bytes / FIRST), s = (t - began) / 1000; shown = Math.max(shown, steps >= 1 ? 1 : f, Math.min(steps, .97)); bar.style.width = Math.round(shown * 100) + '%'; if (s < 1.6 || steps >= .9 || f > .96) { if (f > .96 || steps >= .9) note.textContent = s > 4 ? 'Nearly there. Building the streets.' : ''; return; }
+  const left = f > .03 ? (s / f) * (1 - f) : 0; if (t - seen < 900) return; seen = t; note.textContent = net.open && t - Math.max(net.beat, began) > 6000 ? 'Your connection has gone quiet. Still trying.' : `${Math.round(f * WIRE)} of ${WIRE} MB` + (left > 4 && s > 4 ? `, about ${left < 55 ? Math.ceil(left / 5) * 5 + ' seconds' : left < 90 ? 'a minute' : Math.round(left / 60) + ' minutes'} left` : '') + (s > 9 ? '. The next visit opens much faster.' : '');
+}, 200);
 const lift = () => { clearInterval(show); cover.classList.add('gone'); setTimeout(() => cover.remove(), 900); };
 async function boot() {
   const set = new Settings(), G = await Game.create(canvas, q.get('q') ?? set.p.preset, (f, t) => { steps = f; line.textContent = t; }), W = window as any; W.game = G; W.net = net; if (q.get('t')) G.hour = +q.get('t')!; if (q.get('w')) G.setWeather(q.get('w')!, true); G.start(); if (!q.get('q')) set.attach(G);
