@@ -42,7 +42,7 @@ Simulation also gets cheaper with distance. People beyond about 45 m stop steeri
 
 The renderer is three.js on WebGL 2. Its standard material is extended through `patch()` in [`globals.ts`](../src/render/globals.ts), so every surface shares the same sunlight, three shadow cascades, cloud shadows, street lamps, wet ground and haze. An unpatched material will look wrong.
 
-[`post.ts`](../src/render/post.ts) adds ambient occlusion, bloom, exposure and film grading.
+[`post.ts`](../src/render/post.ts) adds ambient occlusion, bloom, light shafts, a soft background during conversations, exposure and film grading. The two lightest levels smooth edges with FXAA instead of multisampling.
 
 ## Even frames
 
@@ -70,11 +70,27 @@ Bodies come from MakeHuman and share a 31-bone skeleton. The crowd reads its pos
 
 [`crowd.ts`](../src/actors/crowd.ts) decides who exists and what they do: walkers on real streets, shopkeepers and customers in open shops, diners, worshippers, families in parks and people on benches. Numbers follow the place, the hour and the rain.
 
+[`talk.ts`](../src/game/talk.ts) runs conversations. [`voices.ts`](../src/audio/voices.ts) says the lines: 279 short recordings, made beforehand with the open Kokoro-82M speech model, in five kinds of voice. Lines on the phone are filtered to sound like a phone.
+
+[`social.ts`](../src/game/social.ts) holds friends, dates and parties, and [`friends.ts`](../src/game/friends.ts) what the game remembers about each of them. The party house and the café row are ordinary landmarks in [`src/world/marks`](../src/world/marks), so streaming treats them like any other building.
+
+## Jobs and vehicles
+
+[`work.ts`](../src/game/work.ts) covers rickshaw fares, food deliveries and used vehicles. A passenger waves only when a rickshaw comes past slowly. A vehicle you own is part of the save file and is put at the nearest free kerb when you ask for it.
+
+## Trains
+
+[`metro.ts`](../src/world/metro.ts) runs the Orange Line: a timetable gives the place of every train at any moment, so trains far away cost nothing. Doors, tickets and the ride itself only exist near the player. [`train.ts`](../src/world/train.ts) does the same for the main line. It strings the pieces of track from the map together, and closes level crossings to traffic while a train passes.
+
 ## Traffic
 
 [`traffic.ts`](../src/traffic/traffic.ts) drives up to 280 vehicles along the road graph. Each follows the one in front with the intelligent driver model, keeps left, obeys the signals in [`signals.ts`](../src/traffic/signals.ts), gives way, and stops for people crossing.
 
 Each vehicle has four detail levels. The nearest is the real model. Simplifying that model further would tear its paintwork, so the distant levels are something else: a closed shell wrapped around the model, painted with pictures of it taken from the left, right, top, front and back. [`shell.html`](../tools/vehicles/shell.html) makes them, and the picture's alpha channel tells the shader what takes the paint colour and what is a lamp. A car costs about 1,200, 450 and 170 triangles that way.
+
+## Birds and kites
+
+[`flock.ts`](../src/world/flock.ts) moves both entirely on the graphics chip. Each bird or kite is one instance with a random number, and the vertex shader works out where it is.
 
 ## Money and trade
 
