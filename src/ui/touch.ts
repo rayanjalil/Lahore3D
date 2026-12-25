@@ -17,8 +17,18 @@ export class Touch {
     cv.addEventListener('pointermove', e => { const w = this.walk, v = this.view; if (w?.id === e.pointerId) this.steer(e.clientX - w.x, e.clientY - w.y); else if (v?.id === e.pointerId) { I.mx += (e.clientX - v.x) * 2.4; I.my += (e.clientY - v.y) * 2; v.x = e.clientX; v.y = e.clientY; } });
     const up = (e: PointerEvent) => { if (this.walk?.id === e.pointerId) this.rest(); if (this.view?.id === e.pointerId) this.view = null; }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
     addEventListener('gesturestart', e => e.preventDefault()); // Safari would zoom the page itself
+    this.second(); P.ui.mini.parentElement!.addEventListener('click', () => { if (G.mode === 'play' && !P.ui.open) I.tap('map'); });
     // full screen, held sideways, from the first tap in the menu. iPhones do not offer this and simply stay as they are.
     P.ui.root.addEventListener('click', e => { if (G.mode !== 'play' && (e.target as Element).closest?.('.item,.btn.go')) this.wide(); }); G.systems.push({ update: () => this.update() });
+  }
+  /** Phones send no click for a finger that taps while another one is down, for example a thumb on the stick. Such a tap is turned into a click here, so every button works with either hand */
+  private second() {
+    const D = new Map<number, { b: HTMLElement | null; x: number; y: number; t: number; more: boolean }>(); let own = 0;
+    window.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') return; for (const q of D.values()) q.more = true; D.set(e.pointerId, { b: (e.target as Element).closest?.('button,.prompt,.mini,.deal .acts>div') as HTMLElement | null, x: e.clientX, y: e.clientY, t: performance.now(), more: D.size > 0 }); }, true);
+    window.addEventListener('pointerup', e => { const q = D.get(e.pointerId); D.delete(e.pointerId); if (!q?.b?.isConnected || !q.more || performance.now() - q.t > 700 || Math.hypot(e.clientX - q.x, e.clientY - q.y) > 24) return; own = performance.now(); q.b.click(); }, true);
+    window.addEventListener('pointercancel', e => { D.delete(e.pointerId); }, true);
+    // should a browser send its own click after all, once is enough
+    window.addEventListener('click', e => { if (e.isTrusted && performance.now() - own < 350) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
   }
   private wide() { const d = document.documentElement; if (document.fullscreenElement || !d.requestFullscreen) return; d.requestFullscreen({ navigationUI: 'hide' }).then(() => (screen.orientation as any)?.lock?.('landscape')).catch(() => { /* allowed to say no */ }); }
   private steer(dx: number, dy: number) { const I = this.P.G.input, l = Math.hypot(dx, dy), k = l > R ? R / l : 1, y = (dy * k) / R, far = l > R * 1.6 && !this.driving; I.pad.x = (dx * k) / R; I.pad.y = this.driving && Math.abs(y) < .5 ? 0 : y; this.knob.style.transform = `translate(${dx * k}px,${dy * k}px)`; if (far) I.held.add('sprint'); else I.held.delete('sprint'); this.base.classList.toggle('run', far); }
