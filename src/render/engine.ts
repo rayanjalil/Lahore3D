@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { Post } from './post';
 import { Sky } from './sky';
 import { U } from './globals';
+import { smooth } from '../core/util';
 export interface Quality { name: string; scale: number; msaa: number; shadow: number; cascades: number; near: number; mid: number; far: number; ao: boolean; crowd: number; traffic: number; grass: number; tex: number; props: number; /** metres: trees with the finer trunk, full trees, flat trees */ trees: [number, number, number]; /** leave out what is thinner than this many pixels */ fine: number; /** how far the finer people and vehicles reach, 1 = normal */ close: number }
 export const QUALITY: Record<string, Quality> = {
   phone: { name: 'Phone', scale: .8, msaa: 0, shadow: 1024, cascades: 2, near: 95, mid: 380, far: 2000, ao: false, crowd: .32, traffic: .35, grass: 0, tex: 256, props: .5, trees: [16, 44, 1500], fine: 1.3, close: .42 },
@@ -26,5 +27,8 @@ export class Engine {
   }
   /** build every shader of the scene side by side, without drawing anything. Left to the first frame they are built one after the other, which holds up a first visit in Safari for many seconds */
   async prepare() { const r = this.r, t = r.getRenderTarget(); r.setRenderTarget(this.post.rt); this.cam.updateMatrixWorld(); const p = r.compileAsync(this.scene, this.cam); r.setRenderTarget(t); await Promise.race([p, new Promise(q => setTimeout(q, 20000))]); }
-  render(hook?: () => void) { this.frame++; this.r.info.reset(); this.cam.updateMatrixWorld(); this.cascades(); this.hemi.color.copy(this.sky.ambient); this.hemi.intensity = 0; this.post.grade.exposure = U.uExpose.value = this.sky.exposure; this.scene.environmentIntensity = 1; this.post.render(this.scene, this.cam, hook); }
+  private v = new THREE.Vector3(); private f = new THREE.Vector3();
+  /** where the sun stands in the picture, and how much its light shows in the air: most in dust and haze, low in the sky */
+  private shafts() { const P = this.post, s = this.sky.sun, w = this.sky.w; this.cam.getWorldDirection(this.f); const a = this.f.dot(s), v = this.v.copy(this.cam.position).addScaledVector(s, 1000).project(this.cam), air = .5 + .35 * w.haze + .5 * w.dust, k = smooth(.2, .75, a) * this.sky.sunI * (1 - .92 * w.dens) * (1 - .8 * w.fog) * (.16 + .84 * (1 - smooth(.12, .62, s.y))) * Math.min(1.7, air); P.sun.set(v.x * .5 + .5, v.y * .5 + .5, k > .01 ? k * .085 : 0); P.sunC.copy(this.sky.mat.uniforms.uSunC.value as THREE.Color); P.wet = U.uWet.value; }
+  render(hook?: () => void) { this.frame++; this.r.info.reset(); this.cam.updateMatrixWorld(); this.cascades(); this.hemi.color.copy(this.sky.ambient); this.hemi.intensity = 0; const dark = this.sky.night; this.post.grade.exposure = U.uExpose.value = this.sky.exposure * (1 + .34 * dark); this.post.grade.contrast = 1.19 - .15 * dark; this.post.grade.black = .004 * (1 - dark); this.scene.environmentIntensity = 1; this.shafts(); this.post.render(this.scene, this.cam, hook); }
 }
