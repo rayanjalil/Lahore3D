@@ -73,6 +73,7 @@ export function buildRoads(rg: RoadGeo, edges: Iterable<number>, x0: number, z0:
     const Y = P.map(p => T(p.x, p.z) + p.h + lift);
     const major = c <= 4, elevated = (i: number) => P[i].h > .3, sunk = (i: number) => P[i].h < -.3, bridge = (fl & F.BRIDGE) !== 0, tunnel = (fl & F.TUNNEL) !== 0;
     const real = (n: number, t: number) => { const q = rg.node(n); return t > .9 && q.edges.length >= 3 && !(fl & (F.LINK | F.BRIDGE | F.TUNNEL)); }, ofA = real(g.a[e], tA) ? 0 : 500, ofB = real(g.b[e], tB) ? 0 : 500;
+    const merge = !walk(c) && P.some(p => Math.abs(p.h) > .3) ? rivals(rg, e, cx, cz) : [], onRival = (x: number, z: number, h: number) => merge.some(r => inside(r, x, z, h));
     const seed = hash(e, 3), walkW = c === 5 ? 0 : c <= 2 ? 2.6 : c === 3 ? 2.2 : 1.8, kerbs = major && !(fl & F.ROUND && false);
     let prev = -1;
     for (let i = 0; i < P.length; i++) {
@@ -85,7 +86,7 @@ export function buildRoads(rg: RoadGeo, edges: Iterable<number>, x0: number, z0:
           const m = N[i - 1], yq = Y[i - 1], LL = [q.x - m[0] * w, yq, q.z - m[1] * w], RR = [q.x + m[0] * w, yq, q.z + m[1] * w], l2 = [Lx, y, Lz], r2 = [Rx, y, Rz];
           if (Math.abs(p.h) > .12 || Math.abs(q.h) > .12) colQ(LL, RR, r2, l2);
           const up = elevated(i) || elevated(i - 1), dn = sunk(i) || sunk(i - 1);
-          if ((up || dn) && !walk(c)) structure(M, q, p, m, n, w, yq, y, up, bridge && Math.min(q.h, p.h) > 3.2, tunnel && dn, T, colQ, dn);
+          if ((up || dn) && !walk(c)) { const h = (p.h + q.h) / 2, nx = (m[0] + n[0]) / 2 * w, nz = (m[1] + n[1]) / 2 * w; structure(M, q, p, m, n, w, yq, y, up, bridge && Math.min(q.h, p.h) > 3.2, tunnel && dn, T, colQ, dn, merge.length > 0 && onRival(mx - nx, mz - nz, h), merge.length > 0 && onRival(mx + nx, mz + nz, h)); }
           else if (kerbs) {
             for (const side of [-1, 1]) {
               const isMed = side === 1 && ow && med > 0; const W = isMed ? clamp(med / 2, .25, 3.2) : walkW; if (fl & F.LINK && side === 1 && !isMed) { }
@@ -114,17 +115,23 @@ export function buildRoads(rg: RoadGeo, edges: Iterable<number>, x0: number, z0:
     const x = g.nx(n) - cx, z = g.nz(n) - cz; if (!inT(x, z)) continue; const q = rg.node(n), k = q.edges.length; if (!k) continue; const h = g.nh[n] / 100;
     if (k === 1) { const e = q.edges[0]; if (g.cls[e] > 7) continue; }
     let cm = 12, fl = 0, wmax = 0; for (const e of q.edges) { if (g.cls[e] < cm) cm = g.cls[e]; fl |= g.flags[e] & F.ROUND; wmax = Math.max(wmax, g.hw(e)); }
-    const ring: number[] = [];
+    const ring: number[] = [], rh: number[] = [], mouth = new Set<number>(); // rh: every street arrives at its own height
     for (let i = 0; i < k; i++) {
       const e = q.edges[i], w = g.hw(e), t = q.trim[i], o = { x: 0, z: 0, dx: 0, dz: 0, h: 0 }; g.at(e, g.a[e] === n ? t : g.len[e] - t, o); const sg = g.a[e] === n ? 1 : -1, dx = o.dx * sg, dz = o.dz * sg, px = o.x - cx, pz = o.z - cz;
-      const l = [px + dz * w, pz - dx * w], r = [px - dz * w, pz + dx * w]; ring.push(l[0], l[1], r[0], r[1]);
+      const l = [px + dz * w, pz - dx * w], r = [px - dz * w, pz + dx * w]; mouth.add(ring.length / 2); ring.push(l[0], l[1], r[0], r[1]); rh.push(o.h, o.h);
       if (k > 1) { const c = q.corner[i], j = (i + 1) % k, e2 = q.edges[j], w2 = g.hw(e2), o2 = { x: 0, z: 0, dx: 0, dz: 0, h: 0 }; g.at(e2, g.a[e2] === n ? q.trim[j] : g.len[e2] - q.trim[j], o2); const s2 = g.a[e2] === n ? 1 : -1, bx = o2.x - cx + o2.dz * s2 * w2, bz = o2.z - cz - o2.dx * s2 * w2, qx = c[0] - cx, qz = c[1] - cz;
-        for (const u of c[2] ? [.2, .4, .6, .8] : [.5]) ring.push((1 - u) ** 2 * r[0] + 2 * u * (1 - u) * qx + u * u * bx, (1 - u) ** 2 * r[1] + 2 * u * (1 - u) * qz + u * u * bz); }
+        for (const u of c[2] ? [.2, .4, .6, .8] : [.5]) rh.push(o.h + (o2.h - o.h) * u), ring.push((1 - u) ** 2 * r[0] + 2 * u * (1 - u) * qx + u * u * bx, (1 - u) ** 2 * r[1] + 2 * u * (1 - u) * qz + u * u * bz); }
     }
     const y0 = T(x, z) + h + LIFT[cm] + .004, b = R.v(x, y0 + (k > 1 ? .02 : 0), z, 0, 0, 99, 99, wmax, cm, 0, 0); const m = ring.length / 2;
-    for (let i = 0; i < m; i++) R.v(ring[2 * i], T(ring[2 * i], ring[2 * i + 1]) + h + LIFT[cm] + .003, ring[2 * i + 1], 0, 0, 99, 99, wmax, cm, 0, 0);
+    const ry = rh.map((v, i) => T(ring[2 * i], ring[2 * i + 1]) + v + LIFT[cm] + .003); for (let i = 0; i < m; i++) R.v(ring[2 * i], ry[i], ring[2 * i + 1], 0, 0, 99, 99, wmax, cm, 0, 0);
     for (let i = 0; i < m; i++) R.tri(b, b + 1 + ((i + 1) % m), b + 1 + i);
-    if (Math.abs(h) > .12) for (let i = 0; i < m; i++) { const j = (i + 1) % m; col(x, y0, z, ring[2 * j], y0, ring[2 * j + 1], ring[2 * i], y0, ring[2 * i + 1]); }
+    if (Math.abs(h) > .12 || rh.some(v => Math.abs(v) > .12)) for (let i = 0; i < m; i++) { const j = (i + 1) % m; col(x, y0, z, ring[2 * j], ry[j], ring[2 * j + 1], ring[2 * i], ry[i], ring[2 * i + 1]); }
+    // where flyovers meet: an underside, walls between the mouths of the streets, and a pillar. Lower ones stand on a solid bank
+    if (h > 1 && k > 1) {
+      const deck = h > 3.2 && q.edges.some(e => g.flags[e] & F.BRIDGE), lo = ry.map((v, i) => deck ? v - 1.15 : T(ring[2 * i], ring[2 * i + 1]) - .3), inLane = (dx: number, dz: number) => q.edges.some(e => { const d = rg.dirAt(e, n); return dx * d[0] + dz * d[1] > .5 && Math.abs(dx * d[1] - dz * d[0]) < g.hw(e) - .9; });
+      if (deck) { M.mat(L.Concrete, [176, 170, 160]); for (let i = 0; i < m; i++) { const j = (i + 1) % m, a = [ring[2 * i], ring[2 * i + 1]], c = [ring[2 * j], ring[2 * j + 1]]; M.quad([x, y0 - 1.15, z, a[0], lo[i], a[1], c[0], lo[j], c[1], c[0], lo[j], c[1]]); } if (h > 3.4) out.pillars.push(x, T(x, z) + h - 1.1, z, 0, Math.min(wmax, 5), h - 1.1); }
+      M.mat(L.Concrete, [214, 208, 198]); for (let i = 0; i < m; i++) { if (mouth.has(i)) continue; const j = (i + 1) % m, a = [ring[2 * i], ring[2 * i + 1]], c = [ring[2 * j], ring[2 * j + 1]], ya = ry[i], yc = ry[j]; if (Math.hypot(a[0] - c[0], a[1] - c[1]) < .05 || rh[i] < .3 && rh[j] < .3 || inLane((a[0] + c[0]) / 2 - x, (a[1] + c[1]) / 2 - z)) continue; M.quad([a[0], ya - .05, a[1], c[0], yc - .05, c[1], c[0], yc + .95, c[1], a[0], ya + .95, a[1]]); M.quad([c[0], lo[j], c[1], a[0], lo[i], a[1], a[0], ya + .95, a[1], c[0], yc + .95, c[1]]); colQ([a[0], ya - .1, a[1]], [c[0], yc - .1, c[1]], [c[0], yc + .95, c[1]], [a[0], ya + .95, a[1]]); }
+    }
     if (signalled(rg, n)) for (let i = 0; i < k; i++) { const e = q.edges[i]; if (g.cls[e] > 4) continue; const incoming = !g.oneway(e) || g.b[e] === n; if (!incoming) continue; const o = { x: 0, z: 0, dx: 0, dz: 0, h: 0 }; g.at(e, g.a[e] === n ? q.trim[i] + 1 : g.len[e] - q.trim[i] - 1, o); const sg = g.a[e] === n ? 1 : -1, w = g.hw(e) + .7; out.signals.push(o.x - cx - o.dz * sg * w, T(o.x - cx, o.z - cz) + .15, o.z - cz + o.dx * sg * w, Math.atan2(o.dx * sg, o.dz * sg), n, e); }
   }
 }
@@ -151,9 +158,21 @@ function kerb(M: Mesher, q: Pt, p: Pt, m: number[], n: number[], w: number, side
   }
   colQ([a[0], ya, a[1]], [d2[0], ya, d2[1]], [c2[0], yb, c2[1]], [b[0], yb, b[1]]);
 }
+/** centre lines of the streets that run into this one within 120 m: half width, then x, z and height of each point */
+function rivals(rg: RoadGeo, e: number, cx: number, cz: number) {
+  const g = rg.g, out: number[][] = [], seen = new Set([e]), todo: [number, number][] = [[g.a[e], 0], [g.b[e], 0]];
+  while (todo.length) { const [n, d] = todo.pop()!; for (const f of rg.node(n).edges) { if (seen.has(f)) continue; seen.add(f); const r = [g.hw(f)], fw = g.a[f] === n, i0 = g.vo[f], i1 = g.vo[f + 1] - 1; let l = d; for (let i = fw ? i0 : i1; fw ? i <= i1 : i >= i0; i += fw ? 1 : -1) { const x = g.xy[2 * i] / 50 - cx, z = g.xy[2 * i + 1] / 50 - cz, k = r.length; if (k > 1) l += Math.hypot(x - r[k - 3], z - r[k - 2]); r.push(x, z, g.h[i] / 100); if (l > 220) break; } out.push(r); if (d + g.len[f] < 120) todo.push([fw ? g.b[f] : g.a[f], d + g.len[f]]); } }
+  return out;
+}
+/** whether a point lies on that street, at about its height */
+function inside(r: number[], x: number, z: number, h: number) {
+  const w = r[0] - .4; for (let i = 1; i + 5 < r.length; i += 3) { const ax = r[i], az = r[i + 1], bx = r[i + 3] - ax, bz = r[i + 4] - az, t = clamp(((x - ax) * bx + (z - az) * bz) / (bx * bx + bz * bz || 1), 0, 1), dx = x - ax - bx * t, dz = z - az - bz * t; if (dx * dx + dz * dz < w * w && Math.abs(r[i + 2] + (r[i + 5] - r[i + 2]) * t - h) < 1.3) return true; } return false;
+}
+
 /** ramps, decks, parapets, retaining walls and tunnels */
-function structure(M: Mesher, q: Pt, p: Pt, m: number[], n: number[], w: number, yq: number, yp: number, up: boolean, deck: boolean, tunnel: boolean, T: (x: number, z: number) => number, colQ: CQ, dn: boolean) {
+function structure(M: Mesher, q: Pt, p: Pt, m: number[], n: number[], w: number, yq: number, yp: number, up: boolean, deck: boolean, tunnel: boolean, T: (x: number, z: number) => number, colQ: CQ, dn: boolean, openL: boolean, openR: boolean) {
   for (const side of [-1, 1]) {
+    if (side < 0 ? openL : openR) continue;
     const f = (P: Pt, N: number[], o: number) => [P.x + N[0] * side * o, P.z + N[1] * side * o], a = f(q, m, w), b = f(p, n, w), a2 = f(q, m, w + .28), b2 = f(p, n, w + .28), ga = T(q.x, q.z), gb = T(p.x, p.z);
     const face = (A: number[], B: number[], ya0: number, yb0: number, ya1: number, yb1: number, out: boolean) => { const o = out === side > 0; if (o) M.quad([A[0], ya0, A[1], B[0], yb0, B[1], B[0], yb1, B[1], A[0], ya1, A[1]]); else M.quad([B[0], yb0, B[1], A[0], ya0, A[1], A[0], ya1, A[1], B[0], yb1, B[1]]); };
     M.mat(L.Concrete, [214, 208, 198]);
