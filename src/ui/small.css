@@ -39,4 +39,4 @@
 
 .touch .guide:not(.hide)~.band{top:60px}.touch .band{top:8px;left:41%;padding:5px 12px 5px 9px;gap:9px}.touch .band b{font-size:15px}.touch .band span{font-size:12.5px}.touch .band .turn{width:23px;height:23px}#ui .touch .band>.ur{font-size:14px}
 @media (max-height:480px){.face.big{width:52px;height:52px;font-size:24px}.callcard{padding:4px 0}.callcard b{font-size:19px}.panel .line{font-size:16px;min-height:60px;padding:4px 0 8px}.panel .line .ur{font-size:16px}}
-@media (max-width:620px){.touch .band{left:50%;top:222px}.touch .guide:not(.hide)~.band{top:278px}.touch .hud:has(.guide:not(.hide),.band:not(.hide)) .toasts{top:340px}}
+@media (max-width:620px){.touch .guide{width:max-content;max-width:calc(100vw - 28px)}.touch .guide span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.touch .band{left:50%;top:222px}.touch .guide:not(.hide)~.band{top:278px}.touch .hud:has(.guide:not(.hide),.band:not(.hide)) .toasts{top:340px}}
