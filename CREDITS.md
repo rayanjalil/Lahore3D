@@ -64,6 +64,7 @@ Street recordings from radio aporee, released to the public domain. Engines, foo
 - **Evening azan, Empress Market, a seller with a loudspeaker, traffic in Saddar, Karachi** — recorded by Chris Weaver
 - **Common mynas, horns from inside a rickshaw, Delhi** — recorded by Piotrek Zyla
 - **Lychee seller, peanut seller, rickshaw horn** — recorded by Jean-François Cavro
+- **Everything people say** — spoken by computer voices from Kokoro-82M by hexgrad, Apache 2.0. No real person is heard. ([source](https://huggingface.co/hexgrad/Kokoro-82M))
 
 ## Surfaces, trees and objects
 
