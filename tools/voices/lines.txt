@@ -1,0 +1,297 @@
+# What people say aloud. One line each:  English shown on screen | Urdu shown on screen | the same in Devanagari letters, which spell out every vowel for the voice
+# {a/b} is what a man / a woman says. "@ o a" starts a block and names the voices that record it: o and p are men, a and b women, k a child, l the loudspeaker.
+# A key starting with # stands for sentences with a price, a name or a place in them.
+@ o a
+Walaikum assalam, bhai. | وعلیکم السلام بھائی۔ | वालेकुम अस्सलाम भाई।
+Walaikum assalam, baji. | وعلیکم السلام باجی۔ | वालेकुम अस्सलाम बाजी।
+Walaikum assalam, beta. | وعلیکم السلام بیٹا۔ | वालेकुम अस्सलाम बेटा।
+Watch the puddles, they are deeper than they look. | پانی سے بچ کے، گڑھے بہت گہرے ہیں۔ | पानी से बच के, गढ़े बहुत गहरे हैं।
+This rain! Pakoray weather. | یہ بارش! پکوڑوں کا موسم ہے۔ | ये बारिश! पकोड़ों का मौसम है।
+Can you even see the road today? | آج تو سڑک بھی نظر نہیں آ رہی۔ | आज तो सड़क भी नज़र नहीं आ रही।
+Cover your face, the dust is bad today. | منہ ڈھانپ لیں، آج بہت مٹی ہے۔ | मुँह ढाँप लें, आज बहुत मिट्टी है।
+You are out early. | آج تو صبح صبح نکل آئے۔ | आज तो सुबह सुबह निकल आए।
+Have you had breakfast? | ناشتہ کر لیا؟ | नाश्ता कर लिया?
+Late, but Lahore never sleeps. | رات ہو گئی، مگر لاہور کبھی نہیں سوتا۔ | रात हो गई, मगर लाहौर कभी नहीं सोता।
+All well? | سب خیریت؟ | सब ख़ैरियत?
+What can I do for you? | جی، میں کیا خدمت کر {سکتا/سکتی} ہوں؟ | जी, मैं क्या ख़िदमत कर {सकता/सकती} हूँ?
+Lovely day for a walk. | گھومنے کے لیے کیا خوب دن ہے۔ | घूमने के लिए क्या ख़ूब दिन है।
+You ask a lot of questions, my friend. I like it. | آپ سوال بہت کرتے ہیں۔ مجھے اچھا لگا۔ | आप सवाल बहुत करते हैं। मुझे अच्छा लगा।
+They want too much for this. Stand here with me, he will lower it. | یہ بہت مہنگا دے رہے ہیں۔ آپ یہیں کھڑے رہیں، قیمت کم ہو جائے گی۔ | ये बहुत महँगा दे रहे हैं। आप यहीं खड़े रहें, क़ीमत कम हो जाएगी।
+I came for one thing and I have already picked three. | ایک چیز لینے {آیا تھا/آئی تھی}، تین اٹھا لیں۔ | एक चीज़ लेने {आया था/आई थी}, तीन उठा लीं।
+The food is good, so life is good. | کھانا اچھا ہو تو زندگی اچھی ہے۔ | खाना अच्छा हो तो ज़िंदगी अच्छी है।
+Order the karahi. Trust me. | کڑاہی منگوائیں، میری مانیں۔ | कड़ाही मँगवाएँ, मेरी मानें।
+I come here when my head is noisy. It goes quiet. | دل پریشان ہو تو یہاں آ {جاتا/جاتی} ہوں۔ سکون مل جاتا ہے۔ | दिल परेशान हो तो यहाँ आ {जाता/जाती} हूँ। सुकून मिल जाता है।
+My train was at two. It is still “arriving shortly”. | گاڑی دو بجے تھی۔ ابھی تک بس آنے ہی والی ہے۔ | गाड़ी दो बजे थी। अभी तक बस आने ही वाली है।
+My children wanted to see the tower. I wanted to sit on the grass. | بچوں کو مینار دیکھنا تھا، مجھے گھاس پر بیٹھنا تھا۔ | बच्चों को मीनार देखना था, मुझे घास पर बैठना था।
+I came for the air conditioning, honestly. | سچ کہوں تو اے سی کے لیے {آیا/آئی} ہوں۔ | सच कहूँ तो ए सी के लिए {आया/आई} हूँ।
+Office, traffic, office. But the tea helps. | دفتر، ٹریفک، پھر دفتر۔ بس چائے بچا لیتی ہے۔ | दफ़्तर, ट्रैफ़िक, फिर दफ़्तर। बस चाय बचा लेती है।
+I remember when a tonga ride across town cost four annas. | ہمارے زمانے میں تانگہ چار آنے میں پورا شہر گھما دیتا تھا۔ | हमारे ज़माने में ताँगा चार आने में पूरा शहर घुमा देता था।
+My knees tell the weather better than the radio. | میرے گھٹنے ریڈیو سے بہتر موسم بتاتے ہیں۔ | मेरे घुटने रेडियो से बेहतर मौसम बताते हैं।
+Lunch first, worries later. | پہلے کھانا، پریشانی بعد میں۔ | पहले खाना, परेशानी बाद में।
+Trying to get home before the traffic gets worse. It is already worse. | رش سے پہلے گھر پہنچنا تھا، مگر رش تو پہلے ہی ہو گیا۔ | रश से पहले घर पहुँचना था, मगर रश तो पहले ही हो गया।
+Thank God, all well. Prices are up, but so are we. | اللہ کا شکر ہے، سب ٹھیک۔ مہنگائی ہے، مگر ہم بھی ہیں۔ | अल्लाह का शुक्र है, सब ठीक। महँगाई है, मगर हम भी हैं।
+Busy. My cousin’s wedding is on Friday and nothing is stitched. | بہت مصروف۔ جمعے کو کزن کی شادی ہے اور کپڑے سلے ہی نہیں۔ | बहुत मसरूफ़। जुमे को कज़न की शादी है और कपड़े सिले ही नहीं।
+If you have not seen Lahore, you have not been born! | جنے لاہور نئیں ویکھیا، او جمیا ای نئیں! | जिन्ने लाहौर नहीं वेख्या, ओ जम्म्या ही नहीं!
+It is hot today, have a lassi. | آج گرمی بہت ہے، لسی پی لیں۔ | आज गर्मी बहुत है, लस्सी पी लें।
+Do not even ask about the traffic. | ٹریفک کا تو پوچھیں ہی مت۔ | ट्रैफ़िक का तो पूछें ही मत।
+Been to Food Street? The view of Badshahi Mosque from there is amazing. | فوڈ سٹریٹ گئے ہیں؟ وہاں سے بادشاہی مسجد کا نظارہ کمال ہے۔ | फ़ूड स्ट्रीट गए हैं? वहाँ से बादशाही मस्जिद का नज़ारा कमाल है।
+Always bargain in Anarkali. | انارکلی میں بھاؤ ضرور کرنا۔ | अनारकली में भाव ज़रूर करना।
+Shall we have tea? The stall is right there. | چائے پیتے ہیں؟ ڈھابہ سامنے ہی ہے۔ | चाय पीते हैं? ढाबा सामने ही है।
+Did you watch the match yesterday? What a win! | کل میچ دیکھا؟ کیا جیت تھی! | कल मैच देखा? क्या जीत थी!
+Have nihari in the morning and your day is made. | صبح صبح نہاری کھائیں، دن بن جاتا ہے۔ | सुबह सुबह निहारी खाएँ, दिन बन जाता है।
+Go to Minar-e-Pakistan in the evening, the lights are worth seeing. | شام کو مینارِ پاکستان جائیں، روشنیاں دیکھنے والی ہوتی ہیں۔ | शाम को मीनार-ए-पाकिस्तान जाएँ, रोशनियाँ देखने वाली होती हैं।
+The power went out again last night. | رات کو بجلی پھر چلی گئی تھی۔ | रात को बिजली फिर चली गई थी।
+I miss the days of the kite festival. | بسنت کے دن یاد آتے ہیں۔ | बसंत के दिन याद आते हैं।
+Are you new here? Welcome to Lahore! | آپ یہاں نئے ہیں؟ لاہور میں خوش آمدید! | आप यहाँ नए हैं? लाहौर में ख़ुश आमदीद!
+The Lahore Resolution was passed on this very ground on 23 March 1940. The tower went up in the 1960s. | یہیں تئیس مارچ انیس سو چالیس کو قراردادِ لاہور منظور ہوئی تھی۔ | यहीं तेईस मार्च उन्नीस सौ चालीस को क़रारदाद-ए-लाहौर मंज़ूर हुई थी।
+Look at the base. Rough uncut stone at the bottom, polished marble at the top. That is the whole story of the movement, in stone. | نیچے کھردرا پتھر ہے، اوپر سنگِ مرمر۔ یہی ہماری کہانی ہے۔ | नीचे खुरदरा पत्थर है, ऊपर संग-ए-मरमर। यही हमारी कहानी है।
+Old people still call it Minto Park. The lake and the big fountains came with the new park in 2016. | پرانے لوگ اسے اب بھی منٹو پارک کہتے ہیں۔ | पुराने लोग इसे अब भी मिंटो पार्क कहते हैं।
+Come at eight in the evening. Half of Lahore is here with a picnic sheet. | رات آٹھ بجے آئیں، آدھا لاہور یہیں ہوتا ہے۔ | रात आठ बजे आएँ, आधा लाहौर यहीं होता है।
+Emperor Aurangzeb had it finished in 1673. For some three hundred years no mosque in the world was bigger. | یہ مسجد اورنگزیب نے بنوائی تھی۔ تین سو سال تک دنیا کی سب سے بڑی مسجد تھی۔ | ये मस्जिद औरंगज़ेब ने बनवाई थी। तीन सौ साल तक दुनिया की सब से बड़ी मस्जिद थी।
+Allama Iqbal is buried just outside, by the gate. People stop there first. | علامہ اقبال کا مزار باہر دروازے کے پاس ہی ہے۔ | अल्लामा इक़बाल का मज़ार बाहर दरवाज़े के पास ही है।
+Akbar rebuilt the fort in brick in the 1560s and nearly every emperor after him added a room. | اکبر نے یہ قلعہ پکی اینٹوں سے بنوایا تھا۔ ہر بادشاہ نے ایک کمرہ اور بڑھا دیا۔ | अकबर ने ये क़िला पक्की ईंटों से बनवाया था। हर बादशाह ने एक कमरा और बढ़ा दिया।
+Shah Jahan gave it the Sheesh Mahal. One candle in there and the whole ceiling lights up. | شیش محل شاہ جہاں نے بنوایا۔ ایک موم بتی جلاؤ، پوری چھت چمک اٹھتی ہے۔ | शीश महल शाहजहाँ ने बनवाया। एक मोमबत्ती जलाओ, पूरी छत चमक उठती है।
+Come after sunset and sit upstairs. The whole mosque lights up in front of your plate. | مغرب کے بعد آئیں اور اوپر بیٹھیں۔ پوری مسجد سامنے جگمگاتی ہے۔ | मग़रिब के बाद आएँ और ऊपर बैठें। पूरी मस्जिद सामने जगमगाती है।
+One of the first food streets in the country. Eat the fish here, not the burger. | یہاں کی مچھلی کھائیں، برگر نہیں۔ | यहाँ की मछली खाएँ, बर्गर नहीं।
+One of the oldest bazaars in this part of the world. They say it is named after a dancer Prince Saleem loved. | یہ بہت پرانا بازار ہے۔ کہتے ہیں شہزادہ سلیم کی انارکلی کے نام پر ہے۔ | ये बहुत पुराना बाज़ार है। कहते हैं शहज़ादा सलीम की अनारकली के नाम पर है।
+Never pay the first price here. The shopkeeper would be disappointed. | یہاں پہلی قیمت کبھی نہ دینا، دکاندار اداس ہو جائے گا۔ | यहाँ पहली क़ीमत कभी न देना, दुकानदार उदास हो जाएगा।
+The old city had thirteen gates. About six still stand. | پرانے شہر کے تیرہ دروازے تھے۔ اب چھ ہی بچے ہیں۔ | पुराने शहर के तेरह दरवाज़े थे। अब छह ही बचे हैं।
+These lanes were made for people and donkeys. The motorbikes came later and never left. | یہ گلیاں پیدل لوگوں کے لیے بنی تھیں۔ موٹر سائیکلیں بعد میں آئیں، اور پھر گئیں ہی نہیں۔ | ये गलियाँ पैदल लोगों के लिए बनी थीं। मोटर साइकिलें बाद में आईं, और फिर गईं ही नहीं।
+Wholesale of everything: toys, crockery, cosmetics. Vans come from all over Punjab. | یہاں ہر چیز تھوک میں ملتی ہے۔ پورے پنجاب سے گاڑیاں آتی ہیں۔ | यहाँ हर चीज़ थोक में मिलती है। पूरे पंजाब से गाड़ियाँ आती हैं।
+Cloth by the bale. People say it is one of the biggest cloth markets in Asia. | کپڑے کی اتنی بڑی مارکیٹ شاید ہی کہیں ہو۔ | कपड़े की इतनी बड़ी मार्केट शायद ही कहीं हो।
+Spices have been traded here since Mughal times. Breathe in. That is a hundred warehouses of chilli. | مغلوں کے زمانے سے یہاں مصالحے بکتے ہیں۔ ذرا سانس لے کے دیکھیں۔ | मुग़लों के ज़माने से यहाँ मसाले बिकते हैं। ज़रा साँस ले के देखें।
+Books, all of it. Every school in the city buys here. | یہاں کتابیں ہی کتابیں ہیں۔ | यहाँ किताबें ही किताबें हैं।
+Phones, amplifiers, wires, repairs. If it has a plug, Hall Road can mend it. | جو چیز بجلی سے چلتی ہے، ہال روڈ پر ٹھیک ہو جاتی ہے۔ | जो चीज़ बिजली से चलती है, हॉल रोड पर ठीक हो जाती है।
+Second-hand coats and shoes by the heap. Dig, and you find something good. | لنڈے میں ڈھونڈو تو کمال کی چیز ملتی ہے۔ | लंडे में ढूँढो तो कमाल की चीज़ मिलती है।
+Built around 1860, just after the uprising, so they made it like a fort. Look at the towers. | انگریزوں نے یہ اسٹیشن قلعے کی طرح بنایا تھا۔ یہ برج دیکھیں۔ | अंग्रेज़ों ने ये स्टेशन क़िले की तरह बनाया था। ये बुर्ज देखें।
+Hazrat Ali Hujwiri rests here. We call him Data Ganj Bakhsh. He came to Lahore in the eleventh century. | یہاں حضرت علی ہجویری آرام فرما ہیں۔ ہم انہیں داتا گنج بخش کہتے ہیں۔ | यहाँ हज़रत अली हुजवेरी आराम फ़रमा हैं। हम उन्हें दाता गंज बख़्श कहते हैं।
+Nobody goes hungry here. The langar feeds people day and night. | یہاں کوئی بھوکا نہیں جاتا۔ لنگر دن رات چلتا ہے۔ | यहाँ कोई भूखा नहीं जाता। लंगर दिन रात चलता है।
+The courts, the museum, the post office, the Assembly, all on one road. The British laid it out in the 1850s. | عدالت، عجائب گھر، ڈاک خانہ، سب اسی ایک سڑک پر ہیں۔ | अदालत, अजायब घर, डाकख़ाना, सब इसी एक सड़क पर हैं।
+Shoes, bangles, suits. The night before Eid you cannot find space to stand. | چاند رات کو یہاں پاؤں رکھنے کی جگہ نہیں ہوتی۔ | चाँद रात को यहाँ पाँव रखने की जगह नहीं होती।
+Named after the air force pilot of the 1965 war. Now it is all restaurants. | یہ سڑک پینسٹھ کی جنگ کے ہیرو ایم ایم عالم کے نام پر ہے۔ | ये सड़क पैंसठ की जंग के हीरो एम एम आलम के नाम पर है।
+Laptops and phones, floor after floor. Open the box before you pay. | پیسے دینے سے پہلے ڈبہ ضرور کھول کے دیکھنا۔ | पैसे देने से पहले डिब्बा ज़रूर खोल के देखना।
+Gulberg’s everyday market, busy from breakfast on. | یہ گلبرگ کا روز کا بازار ہے، صبح سے ہی رش ہوتا ہے۔ | ये गुलबर्ग का रोज़ का बाज़ार है, सुबह से ही रश होता है।
+Plazas in front, big old houses behind. It changes every year. | آگے پلازے، پیچھے پرانی کوٹھیاں۔ گلبرگ ہر سال بدل جاتا ہے۔ | आगे प्लाज़े, पीछे पुरानी कोठियाँ। गुलबर्ग हर साल बदल जाता है।
+There was a packaging works here for decades. The mall kept the name. | یہاں پہلے پیکجز کی فیکٹری تھی۔ مال نے نام وہی رکھا۔ | यहाँ पहले पैकेजेस की फ़ैक्टरी थी। मॉल ने नाम वही रखा।
+It opened in 2016, right by the expo centre. You can lose a whole day inside. | یہاں آدمی پورا دن گزار سکتا ہے۔ | यहाँ आदमी पूरा दिन गुज़ार सकता है।
+Better for wedding cloth than Liberty, and cheaper. But you must bargain. | شادی کے کپڑے یہاں لبرٹی سے سستے ملتے ہیں، بس بھاؤ کرنا آنا چاہیے۔ | शादी के कपड़े यहाँ लिबर्टी से सस्ते मिलते हैं, बस भाव करना आना चाहिए।
+The students from the university all eat here. | یونیورسٹی کے سارے طالب علم یہیں کھاتے ہیں۔ | यूनिवर्सिटी के सारे तालिब-इल्म यहीं खाते हैं।
+Sweets on one side, karahi on the other. That is our market. | ایک طرف مٹھائی، دوسری طرف کڑاہی۔ یہ ہے ہماری مارکیٹ۔ | एक तरफ़ मिठाई, दूसरी तरफ़ कड़ाही। ये है हमारी मार्केट।
+The Horse and Cattle Show used to fill this stadium in spring. | بہار میں یہاں گھوڑوں کا میلہ لگتا تھا۔ | बहार में यहाँ घोड़ों का मेला लगता था।
+Wide roads, quiet evenings and too many cafés. | کھلی سڑکیں، خاموش شامیں، اور ہر موڑ پر ایک کیفے۔ | खुली सड़कें, ख़ामोश शामें, और हर मोड़ पर एक कैफ़े।
+A cooperative society laid it out in the 1920s, in rings around a park. | ماڈل ٹاؤن ایک پارک کے گرد گول دائروں میں بنا ہے۔ | मॉडल टाउन एक पार्क के गिर्द गोल दायरों में बना है।
+Forty years ago this was fields. Now look. | چالیس سال پہلے یہاں کھیت تھے۔ اب دیکھ لیں۔ | चालीस साल पहले यहाँ खेत थे। अब देख लें।
+#hood | بس ایک محلہ ہے، سب ایک دوسرے کو جانتے ہیں۔ | बस एक मोहल्ला है, सब एक दूसरे को जानते हैं।
+Houses, a tandoor, a mosque and a cricket pitch. What more do you need? | گھر، تندور، مسجد اور کرکٹ کا میدان۔ اور کیا چاہیے؟ | घर, तंदूर, मस्जिद और क्रिकेट का मैदान। और क्या चाहिए?
+Of course. Where do you want to go? | جی ضرور۔ کہاں جانا ہے؟ | जी ज़रूर। कहाँ जाना है?
+No problem. | کوئی بات نہیں۔ | कोई बात नहीं।
+#way.near | بس ادھر ہی ہے، دو منٹ کا راستہ ہے۔ | बस इधर ही है, दो मिनट का रास्ता है।
+#way.walk | زیادہ دور نہیں، پیدل چلے جائیں۔ | ज़्यादा दूर नहीं, पैदल चले जाएँ।
+#way.ride | تھوڑا دور ہے، رکشہ لے لیں۔ | थोड़ा दूर है, रिक्शा ले लें।
+#way.far | وہ تو شہر کے دوسرے کونے پر ہے۔ گاڑی لے لیں۔ | वो तो शहर के दूसरे कोने पर है। गाड़ी ले लें।
+Any time. | کوئی مسئلہ نہیں۔ | कोई मसला नहीं।
+Around here? Go to Food Street and thank me later. | یہاں؟ فوڈ سٹریٹ جائیں، دعائیں دیں گے۔ | यहाँ? फ़ूड स्ट्रीट जाएँ, दुआएँ देंगे।
+#eat | وہاں جائیں، کمال کا کھانا ہے۔ میرا نام لیں، دگنے پیسے لے گا! | वहाँ जाएँ, कमाल का खाना है। मेरा नाम लें, दुगने पैसे लेगा!
+Ask me. | جی پوچھیں۔ | जी पूछें।
+No, no, I look terrible today. | نہیں نہیں، آج میں بالکل {اچھا نہیں لگ رہا/اچھی نہیں لگ رہی}۔ | नहीं नहीं, आज मैं बिल्कुल {अच्छा नहीं लग रहा/अच्छी नहीं लग रही}।
+Send it to me! | مجھے بھی بھیج دینا! | मुझे भी भेज देना!
+Let me see. What have you got? | دکھائیں، کیا ہے آپ کے پاس؟ | दिखाएँ, क्या है आप के पास?
+As you like. | جیسے آپ کی مرضی۔ | जैसे आप की मर्ज़ी।
+Not today, thank you. | آج نہیں، شکریہ۔ | आज नहीं, शुक्रिया।
+What would I do with that? | میں اس کا کیا {کروں گا/کروں گی}؟ | मैं इस का क्या {करूँगा/करूँगी}?
+I have three of those at home. | ایسے تو گھر میں تین پڑے ہیں۔ | ऐसे तो घर में तीन पड़े हैं।
+Done. Good dealing with you. | ٹھیک ہے، سودا پکا۔ | ठीक है, सौदा पक्का।
+Here you go. Count it. | یہ لیں، گن لیں۔ | ये लें, गिन लें।
+Fine, fine. You drive a hard bargain. | اچھا اچھا، آپ تو بڑے پکے ہیں۔ | अच्छा अच्छा, आप तो बड़े पक्के हैं।
+Maybe next time. | پھر کبھی سہی۔ | फिर कभी सही।
+No. That is my last word. Khuda hafiz. | نہیں، یہ میری آخری بات ہے۔ خدا حافظ۔ | नहीं, ये मेरी आख़िरी बात है। ख़ुदा हाफ़िज़।
+#bid.0 | میں اس کے اتنے دے {سکتا/سکتی} ہوں۔ | मैं इस के इतने दे {सकता/सकती} हूँ।
+#bid.1 | اتنا؟ بازار میں اس سے سستا ملتا ہے۔ | इतना? बाज़ार में इस से सस्ता मिलता है।
+#bid.2 | تھوڑا کم کریں نا۔ | थोड़ा कम करें ना।
+#bid.3 | چیز اچھی ہے، مگر اتنی بھی نہیں۔ | चीज़ अच्छी है, मगर इतनी भी नहीं।
+@ p a
+#reg.2 | آئیے آئیے! پہلے چائے ہو جائے؟ | आइए आइए! पहले चाय हो जाए?
+#reg.1 | پھر آ گئے! آج کیا چاہیے؟ | फिर आ गए! आज क्या चाहिए?
+Assalam-o-alaikum! Looking is free. | السلام علیکم! دیکھنے کے پیسے نہیں لگتے۔ | अस्सलाम-ओ-अलैकुम! देखने के पैसे नहीं लगते।
+Ji, tell me. What do you need? | جی فرمائیے، کیا چاہیے؟ | जी फ़रमाइए, क्या चाहिए?
+Come in, come in. Everything is fresh stock. | آ جائیں، سارا مال تازہ ہے۔ | आ जाएँ, सारा माल ताज़ा है।
+Walaikum assalam. Take your time. | وعلیکم السلام۔ آرام سے دیکھیں۔ | वालेकुम अस्सलाम। आराम से देखें।
+Sorry, fixed prices. The computer does not bargain. | معذرت، ایک ہی ریٹ ہے۔ کمپیوٹر بھاؤ نہیں کرتا۔ | माज़रत, एक ही रेट है। कंप्यूटर भाव नहीं करता।
+You can see for yourself, I have no time to sit. | دیکھ لیں، بیٹھنے کی بھی فرصت نہیں۔ | देख लें, बैठने की भी फ़ुर्सत नहीं।
+Rain comes, customers go. That is the law of the bazaar. | بارش آئی، گاہک گیا۔ یہی بازار کا قانون ہے۔ | बारिश आई, गाहक गया। यही बाज़ार का क़ानून है।
+First sale of the day is lucky. Buy something and bless the till. | ابھی بوہنی کا وقت ہے۔ کچھ لے لیں، برکت ہو جائے گی۔ | अभी बोहनी का वक़्त है। कुछ ले लें, बरकत हो जाएगी।
+Evening is when it picks up. Come on a Saturday and you will not get in. | کام شام کو ہی چلتا ہے۔ ہفتے کو تو اندر آنے کی جگہ نہیں ملتی۔ | काम शाम को ही चलता है। हफ़्ते को तो अंदर आने की जगह नहीं मिलती।
+Slow. Everyone looks, everyone asks, nobody opens the wallet. | مندا ہے۔ سب پوچھتے ہیں، لیتا کوئی نہیں۔ | मंदा है। सब पूछते हैं, लेता कोई नहीं।
+God gives. The rent takes. | اللہ دیتا ہے، کرایہ لے جاتا ہے۔ | अल्लाह देता है, किराया ले जाता है।
+My father sat here, I sit here, and my son wants to be a YouTuber. | والد صاحب یہیں بیٹھتے تھے، میں بھی یہیں ہوں، اور بیٹا یوٹیوبر بننا چاہتا ہے۔ | वालिद साहब यहीं बैठते थे, मैं भी यहीं हूँ, और बेटा यूट्यूबर बनना चाहता है।
+Better price? Tell me what you were thinking. | کم؟ آپ بتائیں، کیا سوچ کے آئے ہیں؟ | कम? आप बताएँ, क्या सोच के आए हैं?
+Done. Only for you, and only today. | چلیں ٹھیک ہے۔ صرف آپ کے لیے، صرف آج۔ | चलें ठीक है। सिर्फ़ आप के लिए, सिर्फ़ आज।
+As you like. The price is honest. | جیسے مرضی۔ قیمت مناسب ہے۔ | जैसे मर्ज़ी। क़ीमत मुनासिब है।
+#cut.last | اچھا ٹھیک ہے! آپ نے تو لوٹ لیا مجھے۔ | अच्छा ठीक है! आप ने तो लूट लिया मुझे।
+#cut.0 | چلو اتنا کم کر دیا۔ ہنس {رہا/رہی} ہوں، مگر اندر سے رو {رہا/رہی} ہوں۔ | चलो इतना कम कर दिया। हँस {रहा/रही} हूँ, मगर अंदर से रो {रहा/रही} हूँ।
+#cut.1 | ہاں جی، کم کر دیا۔ گھر والے پوچھیں گے ضرور۔ | हाँ जी, कम कर दिया। घर वाले पूछेंगे ज़रूर।
+#cut.no | بس! اس سے ایک روپیہ کم نہیں ہو گا۔ | बस! इस से एक रुपया कम नहीं होगा।
+Then go next door, janab. And bring me back the receipt. | تو پھر ساتھ والی دکان سے لے لیں جناب۔ | तो फिर साथ वाली दुकान से ले लें जनाब।
+Too much. I bought it for more than that. | یہ بہت زیادہ ہے۔ میری تو خرید ہی اس سے اوپر ہے۔ | ये बहुत ज़्यादा है। मेरी तो ख़रीद ही इस से ऊपर है।
+Bhai jaan, I also have children. Say something sensible. | جناب، میرے بھی بچے ہیں۔ کوئی مناسب بات کریں۔ | जनाब, मेरे भी बच्चे हैं। कोई मुनासिब बात करें।
+At that price I would buy it from you. | اس قیمت پہ تو میں خود آپ سے خرید لوں۔ | इस क़ीमत पे तो मैं ख़ुद आप से ख़रीद लूँ।
+May God give you more. Come again! | اللہ اور دے۔ پھر آئیے گا! | अल्लाह और दे। फिर आइएगा!
+Shukriya! | شکریہ! | शुक्रिया!
+@ o p a
+Khuda hafiz! | خدا حافظ! | ख़ुदा हाफ़िज़!
+Allah hafiz, phir milenge. | اللہ حافظ، پھر ملیں گے۔ | अल्लाह हाफ़िज़, फिर मिलेंगे।
+Apna khayal rakhna. | اپنا خیال رکھنا۔ | अपना ख़याल रखना।
+@ o a
+Dekh ke bhai! | دیکھ کے بھائی! | देख के भाई!
+Oye, aaram se! | اوئے، آرام سے! | ओए, आराम से!
+Kya kar rahe ho yaar? | کیا کر رہے ہو یار؟ | क्या कर रहे हो यार?
+Ankhein khol ke chalo! | آنکھیں کھول کے چلو! | आँखें खोल के चलो!
+Bachao! | بچاؤ! | बचाओ!
+Oye pagal ho gaye ho? | اوئے پاگل ہو گئے ہو؟ | ओए पागल हो गए हो?
+Hat jao! | ہٹ جاؤ بھائی، ہٹ جاؤ! | हट जाओ भाई, हट जाओ!
+For me? Thank you! | میرے لیے؟ شکریہ! | मेरे लिए? शुक्रिया!
+Salaam! How much is this? | سلام! یہ کتنے کا ہے؟ | सलाम! ये कितने का है?
+Let me have a look. | ذرا دکھائیں۔ | ज़रा दिखाएँ।
+What’s good today? | آج کیا اچھا ہے؟ | आज क्या अच्छा है?
+Fresh? | تازہ ہے نا؟ | ताज़ा है ना?
+Hello? Anyone here? | کوئی ہے؟ | कोई है?
+I will take this one. | یہ دے دیں۔ | ये दे दें।
+Good price. Pack it. | ٹھیک ہے، پیک کر دیں۔ | ठीक है, पैक कर दें।
+#buy.many | اتنے پیک کر دیں۔ | इतने पैक कर दें।
+#buy.bid | کچھ کم کریں، اتنے دوں {گا/گی}۔ | कुछ कम करें, इतने दूँ{गा/गी}।
+No. Too much. | نہیں بھائی، بہت زیادہ ہے۔ | नहीं भाई, बहुत ज़्यादा है।
+#buy.last | اس سے زیادہ نہیں دوں {گا/گی}۔ | इस से ज़्यादा नहीं दूँ{गा/गी}।
+You are not listening. Khuda hafiz. | آپ تو سن ہی نہیں رہے۔ خدا حافظ۔ | आप तो सुन ही नहीं रहे। ख़ुदा हाफ़िज़।
+Then keep it. | تو پھر رکھیں اپنے پاس۔ | तो फिर रखें अपने पास।
+@ k
+Salaam! Do you have a balloon? | سلام! آپ کے پاس غبارہ ہے؟ | सलाम! आप के पास ग़ुबारा है?
+My father says I cannot talk long. | ابو کہتے ہیں زیادہ باتیں نہیں کرنی۔ | अब्बू कहते हैं ज़्यादा बातें नहीं करनी।
+I am going to be a fast bowler. | مجھے تو فاسٹ بالر بننا ہے۔ | मुझे तो फ़ास्ट बॉलर बनना है।
+Did you see the big lift in the tower? | آپ نے مینار والی لفٹ دیکھی ہے؟ | आप ने मीनार वाली लिफ़्ट देखी है?
+Right there! Khuda hafiz! | وہ رہے، ادھر! خدا حافظ! | वो रहे, उधर! ख़ुदा हाफ़िज़!
+#kid.gift | میرے لیے؟ شکریہ! | मेरे लिए? शुक्रिया!
+@ p
+Garma garam chai! | گرما گرم چائے! | गर्मा गर्म चाय!
+Taza phal, meetha phal! | تازہ پھل، میٹھا پھل! | ताज़ा फल, मीठा फल!
+Naya maal, sasta maal! | نیا مال، سستا مال! | नया माल, सस्ता माल!
+Cover, charger, glass! | کور، چارجر، گلاس! | कवर, चार्जर, ग्लास!
+Khilonay lay lo! | کھلونے لے لو! | खिलौने ले लो!
+Kitabein, aadhi qeemat! | کتابیں، آدھی قیمت! | किताबें, आधी क़ीमत!
+Chappal, joota, sab size! | چپل، جوتا، سب سائز! | चप्पल, जूता, सब साइज़!
+Bun kebab, garam garam! | بن کباب، گرم گرم! | बन कबाब, गर्म गर्म!
+Tikka, kebab, boti! | تکہ، کباب، بوٹی! | तिक्का, कबाब, बोटी!
+Kulfi, thandi kulfi! | قلفی، ٹھنڈی قلفی! | क़ुल्फ़ी, ठंडी क़ुल्फ़ी!
+Ghubaray! | غبارے! | ग़ुबारे!
+Lachha, lachha! | لچھا، لچھا! | लच्छा, लच्छा!
+@ p b
+Hello! Where have you been hiding? | ہیلو! کہاں غائب ہو یار؟ | हैलो! कहाँ ग़ायब हो यार?
+Salaam! I was just thinking of you. | سلام! ابھی تمہارا ہی سوچ {رہا تھا/رہی تھی}۔ | सलाम! अभी तुम्हारा ही सोच {रहा था/रही थी}।
+Do you know what time it is? Fine, tell me. | پتا ہے کیا ٹائم ہو رہا ہے؟ اچھا، بولو۔ | पता है क्या टाइम हो रहा है? अच्छा, बोलो।
+Coming! Give me five minutes. | آ {رہا/رہی} ہوں! بس پانچ منٹ۔ | आ {रहा/रही} हूँ! बस पाँच मिनट।
+Done. See you there. | ٹھیک ہے، وہیں ملتے ہیں۔ | ठीक है, वहीं मिलते हैं।
+There is a party in DHA tonight! I put your name on the list. | آج رات ڈی ایچ اے میں پارٹی ہے! تمہارا نام لسٹ میں ڈلوا دیا۔ | आज रात डी एच ए में पार्टी है! तुम्हारा नाम लिस्ट में डलवा दिया।
+All good here. Work, sleep, then work again. | بس یار، کام، نیند، پھر کام۔ | बस यार, काम, नींद, फिर काम।
+I found a new café. The cold coffee is unreal. | ایک نیا کیفے ملا ہے، کولڈ کافی کمال کی ہے۔ | एक नया कैफ़े मिला है, कोल्ड कॉफ़ी कमाल की है।
+Take my car. Just do not scratch it. | میری گاڑی لے جاؤ، بس سکریچ نہ ڈالنا۔ | मेरी गाड़ी ले जाओ, बस स्क्रैच न डालना।
+Okay then. Take care! | اچھا، چلو پھر۔ اپنا خیال رکھنا! | अच्छा, चलो फिर। अपना ख़याल रखना!
+There you are! Where are we going? | لو جی، میں آ {گیا/گئی}! کہاں چلنا ہے؟ | लो जी, मैं आ {गया/गई}! कहाँ चलना है?
+This place is good. We should come more often. | مزے کی جگہ ہے۔ یہاں آتے رہنا چاہیے۔ | मज़े की जगह है। यहाँ आते रहना चाहिए।
+I am hungry. The bill is yours. | بھوک لگی ہے یار۔ بل تمہارا۔ | भूख लगी है यार। बिल तुम्हारा।
+What an outfit! Where did you get it? | کیا کپڑے ہیں یار! کہاں سے لیے؟ | क्या कपड़े हैं यार! कहाँ से लिए?
+I have to go home. Call me! | یار، گھر جانا ہے۔ کال کرنا! | यार, घर जाना है। कॉल करना!
+Drive slowly, I want to live! | آہستہ چلاؤ، ابھی جینا ہے مجھے! | आहिस्ता चलाओ, अभी जीना है मुझे!
+I cannot now, I am at work. Call me in the evening. | ابھی نہیں، دفتر میں ہوں۔ شام کو کال کرنا۔ | अभी नहीं, दफ़्तर में हूँ। शाम को कॉल करना।
+What a night! | کیا رات ہے یار! | क्या रात है यार!
+Come on, let us dance! | آؤ، ڈانس کرتے ہیں! | आओ, डांस करते हैं!
+@ o a
+Coffee? With me? | میرے ساتھ کافی؟ | मेरे साथ कॉफ़ी?
+You have nice manners. All right, one coffee. | آپ کا انداز اچھا لگا۔ ٹھیک ہے، ایک کافی۔ | आप का अंदाज़ अच्छा लगा। ठीक है, एक कॉफ़ी।
+Okay. But somewhere with people around. | ٹھیک ہے، مگر کسی رونق والی جگہ پر۔ | ठीक है, मगर किसी रौनक़ वाली जगह पर।
+That is kind of you, but no. Have a good day. | شکریہ، مگر نہیں۔ اپنا خیال رکھیں۔ | शुक्रिया, मगर नहीं। अपना ख़याल रखें।
+I am engaged. But thank you for asking so politely. | میری منگنی ہو چکی ہے۔ مگر شکریہ، آپ نے تمیز سے پوچھا۔ | मेरी मंगनी हो चुकी है। मगर शुक्रिया, आप ने तमीज़ से पूछा।
+We only just met. Talk to me a little first. | ابھی تو ملے ہیں۔ پہلے کچھ بات تو کریں۔ | अभी तो मिले हैं। पहले कुछ बात तो करें।
+Save my number. And call, do not text. | میرا نمبر رکھ لیں۔ کال کرنا، میسج نہیں۔ | मेरा नंबर रख लें। कॉल करना, मैसेज नहीं।
+That is sweet. Thank you. | کتنی پیاری بات کی۔ شکریہ۔ | कितनी प्यारी बात की। शुक्रिया।
+Does that line ever work? | یہ لائن کبھی چلتی بھی ہے؟ | ये लाइन कभी चलती भी है?
+Hello? Oh, it is you! | ہیلو؟ ارے، آپ! | हैलो? अरे, आप!
+I would like that. See you there. | مجھے اچھا لگے گا۔ وہیں ملتے ہیں۔ | मुझे अच्छा लगेगा। वहीं मिलते हैं।
+Not today, we have guests at home. Another day? | آج نہیں، گھر پہ مہمان ہیں۔ کسی اور دن؟ | आज नहीं, घर पे मेहमान हैं। किसी और दिन?
+You came on time. I am impressed. | وقت پہ آ گئے! کمال ہے۔ | वक़्त पे आ गए! कमाल है।
+So, tell me about yourself. | تو، کچھ اپنے بارے میں بتائیں۔ | तो, कुछ अपने बारे में बताएँ।
+Ha! I like that answer. | واہ! یہ جواب اچھا لگا۔ | वाह! ये जवाब अच्छा लगा।
+Hmm. Okay. | اچھا۔ چلیں۔ | अच्छा... चलें।
+Tea or coffee? Think carefully. | چائے یا کافی؟ سوچ کے بتانا۔ | चाय या कॉफ़ी? सोच के बताना।
+Old Lahore or DHA? | پرانا لاہور یا ڈی ایچ اے؟ | पुराना लाहौर या डी एच ए?
+What do you do on a Sunday? | اتوار کو کیا کرتے ہیں آپ؟ | इतवार को क्या करते हैं आप?
+Be honest. What kind of driver are you? | سچ بتائیں، گاڑی کیسی چلاتے ہیں؟ | सच बताएँ, गाड़ी कैसी चलाते हैं?
+I had a lovely time. Let us do this again. | بہت اچھا وقت گزرا۔ پھر ملیں گے۔ | बहुत अच्छा वक़्त गुज़रा। फिर मिलेंगे।
+I do not want to go home yet. Shall we walk? | ابھی گھر جانے کا دل نہیں۔ تھوڑا ٹہلیں؟ | अभी घर जाने का दिल नहीं। थोड़ा टहलें?
+It is getting late. Thank you for the coffee. | دیر ہو رہی ہے۔ کافی کا شکریہ۔ | देर हो रही है। कॉफ़ी का शुक्रिया।
+I waited for an hour. Please do not do that again. | ایک گھنٹہ انتظار کیا میں نے۔ پھر ایسا مت کرنا۔ | एक घंटा इंतज़ार किया मैं ने। फिर ऐसा मत करना।
+I told my sister about you. | میں نے اپنی بہن کو آپ کے بارے میں بتایا ہے۔ | मैं ने अपनी बहन को आप के बारे में बताया है।
+The view is beautiful from here. | یہاں سے کتنا پیارا منظر ہے۔ | यहाँ से कितना प्यारा मंज़र है।
+@ p
+Your name, please? Let me check the list. | جی نام؟ لسٹ دیکھ لوں۔ | जी नाम? लिस्ट देख लूँ।
+You are on the list. Enjoy! | آپ کا نام ہے۔ جائیں، مزے کریں! | आप का नाम है। जाएँ, मज़े करें!
+You are not on the list. You will need a ticket. | لسٹ میں نہیں ہے۔ ٹکٹ لینا پڑے گا۔ | लिस्ट में नहीं है। टिकट लेना पड़ेगा।
+Now that is style! Half price for you. | کیا سٹائل ہے! آپ کے لیے آدھا ٹکٹ۔ | क्या स्टाइल है! आप के लिए आधा टिकट।
+The party starts at eight. Come back then. | پارٹی آٹھ بجے شروع ہو گی۔ تب آئیے گا۔ | पार्टी आठ बजे शुरू होगी। तब आइएगा।
+Not in slippers, sir. Put some shoes on. | چپل میں نہیں جناب۔ جوتے پہن کے آئیں۔ | चप्पल में नहीं जनाब। जूते पहन के आएँ।
+Welcome! Food is over there, dancing is right here. | خوش آمدید! کھانا ادھر، ڈانس ادھر! | ख़ुश आमदीद! खाना उधर, डांस इधर!
+Put your hands up, Lahore! | لاہور! ہاتھ اوپر! | लाहौर! हाथ ऊपर!
+@ o a
+This song! I love this song! | یہ گانا! میرا فیورٹ ہے! | ये गाना! मेरा फ़ेवरेट है!
+Did you try the mint lemonade? | منٹ لیمونیڈ پیا آپ نے؟ | मिंट लेमोनेड पिया आप ने?
+I know nobody here. Do you? | میں تو یہاں کسی کو نہیں {جانتا/جانتی}۔ آپ؟ | मैं तो यहाँ किसी को नहीं {जानता/जानती}। आप?
+You dance really well! | آپ تو کمال ڈانس کرتے ہیں! | आप तो कमाल डांस करते हैं!
+Whose house is this? It has a lift! | یہ گھر کس کا ہے؟ اس میں تو لفٹ ہے! | ये घर किस का है? इस में तो लिफ़्ट है!
+My mother thinks I am studying. | امی سمجھ رہی ہیں میں پڑھ {رہا/رہی} ہوں۔ | अम्मी समझ रही हैं मैं पढ़ {रहा/रही} हूँ।
+@ p b
+Welcome! What can I get you? | خوش آمدید! کیا لیں گے آپ؟ | ख़ुश आमदीद! क्या लेंगे आप?
+What name for the cup? | کپ پہ کیا نام لکھوں؟ | कप पे क्या नाम लिखूँ?
+Your order is ready! | آپ کا آرڈر تیار ہے! | आप का ऑर्डर तैयार है!
+The Spanish latte is our best. | ہماری سپینش لاٹے سب سے مشہور ہے۔ | हमारी स्पैनिश लाटे सब से मशहूर है।
+@ p
+Where to? | جی، کہاں جانا ہے؟ | जी, कहाँ जाना है?
+Here is your token. The platform is upstairs. | یہ آپ کا ٹوکن۔ پلیٹ فارم اوپر ہے۔ | ये आप का टोकन। प्लेटफ़ॉर्म ऊपर है।
+No ticket, no train. | ٹکٹ کے بغیر اندر نہیں جا سکتے۔ | टिकट के बग़ैर अंदर नहीं जा सकते।
+@ l
+The doors are closing. | دروازے بند ہو رہے ہیں۔ | दरवाज़े बंद हो रहे हैं।
+Please stay behind the yellow line. | براہِ کرم پیلی لائن سے پیچھے رہیں۔ | बराह-ए-करम, पीली लाइन से पीछे रहें।
+Last station. Please leave the train. | یہ آخری اسٹیشن ہے۔ براہِ کرم ٹرین سے اتر جائیں۔ | ये आख़िरी स्टेशन है। बराह-ए-करम, ट्रेन से उतर जाएँ।
+#next:Ali Town | اگلا اسٹیشن، علی ٹاؤن۔ | अगला स्टेशन, अली टाउन।
+#next:Thokar Niaz Baig | اگلا اسٹیشن، ٹھوکر نیاز بیگ۔ | अगला स्टेशन, ठोकर नियाज़ बेग।
+#next:Canal View | اگلا اسٹیشن، کینال ویو۔ | अगला स्टेशन, कैनाल व्यू।
+#next:Hanjarwal | اگلا اسٹیشن، ہنجروال۔ | अगला स्टेशन, हंजरवाल।
+#next:Wahdat Road | اگلا اسٹیشن، وحدت روڈ۔ | अगला स्टेशन, वहदत रोड।
+#next:Awan Town | اگلا اسٹیشن، اعوان ٹاؤن۔ | अगला स्टेशन, आवान टाउन।
+#next:Sabzazar | اگلا اسٹیشن، سبزہ زار۔ | अगला स्टेशन, सब्ज़ा ज़ार।
+#next:Shahnoor | اگلا اسٹیشن، شاہ نور۔ | अगला स्टेशन, शाह नूर।
+#next:Salahuddin Road | اگلا اسٹیشن، صلاح الدین روڈ۔ | अगला स्टेशन, सलाहुद्दीन रोड।
+#next:Bund Road | اگلا اسٹیشن، بند روڈ۔ | अगला स्टेशन, बंद रोड।
+#next:Samanabad | اگلا اسٹیشن، سمن آباد۔ | अगला स्टेशन, समनाबाद।
+#next:Gulshan-e-Ravi | اگلا اسٹیشن، گلشنِ راوی۔ | अगला स्टेशन, गुलशन-ए-रावी।
+#next:Chauburji | اگلا اسٹیشن، چوبرجی۔ | अगला स्टेशन, चौबुर्जी।
+#next:Lakshmi Chowk | اگلا اسٹیشن، لکشمی چوک۔ | अगला स्टेशन, लक्ष्मी चौक।
+#next:Railway Station | اگلا اسٹیشن، ریلوے اسٹیشن۔ | अगला स्टेशन, रेलवे स्टेशन।
+#next:Sultanpura | اگلا اسٹیشن، سلطان پورہ۔ | अगला स्टेशन, सुल्तानपुरा।
+#next:UET | اگلا اسٹیشن، یو ای ٹی۔ | अगला स्टेशन, यू ई टी।
+#next:Baghbanpura | اگلا اسٹیشن، باغبان پورہ۔ | अगला स्टेशन, बाग़बानपुरा।
+#next:Shalimar Garden | اگلا اسٹیشن، شالامار باغ۔ | अगला स्टेशन, शालीमार बाग़।
+#next:Pakistan Mint | اگلا اسٹیشن، پاکستان منٹ۔ | अगला स्टेशन, पाकिस्तान मिंट।
+#next:Mahmood Booti | اگلا اسٹیشن، محمود بوٹی۔ | अगला स्टेशन, महमूद बूटी।
+#next:Salamatpura | اگلا اسٹیشن، سلامت پورہ۔ | अगला स्टेशन, सलामतपुरा।
+#next:Islam Park | اگلا اسٹیشن، اسلام پارک۔ | अगला स्टेशन, इस्लाम पार्क।
+#next:Dera Gujran | اگلا اسٹیشن، ڈیرہ گجراں۔ | अगला स्टेशन, डेरा गुज्जराँ।
+@ o a
+#ride.ask | بھائی، چلو گے؟ | भाई, चलोगे?
+Hurry up, I am late! | جلدی چلیں، دیر ہو رہی ہے! | जल्दी चलें, देर हो रही है!
+Slowly, please! | آرام سے بھائی! | आराम से भाई!
+Stop right here. Thank you! | بس یہیں روک دیں۔ شکریہ! | बस यहीं रोक दें। शुक्रिया!
+Keep the change. | باقی رکھ لیں۔ | बाक़ी रख लें।
+The order is ready. Take it quickly. | آرڈر تیار ہے، جلدی لے جائیں۔ | ऑर्डर तैयार है, जल्दी ले जाएँ।
+Still hot! Thank you. | ابھی تک گرم ہے! شکریہ۔ | अभी तक गर्म है! शुक्रिया।
+It is cold. Where were you? | یہ تو ٹھنڈا ہو گیا۔ کہاں رہ گئے تھے؟ | ये तो ठंडा हो गया। कहाँ रह गए थे?
+@ p
+First owner. Not a scratch on it. | فرسٹ اونر ہے، ایک سکریچ نہیں۔ | फ़र्स्ट ओनर है, एक स्क्रैच नहीं।
+Congratulations! Here are the keys. | مبارک ہو! یہ رہی چابی۔ | मुबारक हो! ये रही चाबी।
