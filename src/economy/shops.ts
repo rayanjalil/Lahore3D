@@ -10,7 +10,8 @@ export interface Offer { item?: Item; wear?: Wear; id: string; price: number; le
 const seed = (id: string) => { let v = 2166136261; for (let i = 0; i < id.length; i++) v = Math.imul(v ^ id.charCodeAt(i), 16777619); return v >>> 0; };
 const rnd = (id: string, k: number) => hash(seed(id) & 0xffff, (seed(id) >>> 16) & 0xffff, k);
 // mall units carry one of twelve painted name boards; everywhere else the name is the one painted on the shop's own sign
-const BOARDS: Record<number, [string, string]> = { 20: ['Noor', 'نور'], 21: ['Zayn & Co', 'زین'], 22: ['Saffron', 'زعفران'], 23: ['Khaab', 'خواب'], 24: ['Chai Khana', 'چائے خانہ'], 25: ['Tandoor', 'تندور'], 26: ['Libaas', 'لباس'], 27: ['Rangrez', 'رنگریز'], 28: ['Kitab Ghar', 'کتاب گھر'], 29: ['Sitara', 'ستارہ'], 30: ['Moti Mahal', 'موتی محل'], 31: ['Dastak', 'دستک'] };
+import { CAFES } from '../world/marks/dha';
+const BOARDS: Record<number, [string, string]> = { ...Object.fromEntries(Object.entries(CAFES).map(([k, c]) => [k, [c.en, c.ur]])) as Record<number, [string, string]>, 20: ['Noor', 'نور'], 21: ['Zayn & Co', 'زین'], 22: ['Saffron', 'زعفران'], 23: ['Khaab', 'خواب'], 24: ['Chai Khana', 'چائے خانہ'], 25: ['Tandoor', 'تندور'], 26: ['Libaas', 'لباس'], 27: ['Rangrez', 'رنگریز'], 28: ['Kitab Ghar', 'کتاب گھر'], 29: ['Sitara', 'ستارہ'], 30: ['Moti Mahal', 'موتی محل'], 31: ['Dastak', 'دستک'] };
 export function shopTitle(s: ShopRef): [string, string] { if (s.cell >= 1000 && BOARDS[s.cell - 1000]) return BOARDS[s.cell - 1000]; const w = signNames[s.cell]; return w ? [w.en, w.ur] : [SHOP_NAMES[s.type] ?? 'Shop', '']; }
 export function keeperOf(id: string, female = false): string { const p = female ? FEMALE : MALE, h = rnd(id, 3); return (!female && h < .18 ? 'Haji ' : !female && h > .86 ? 'Ustad ' : '') + p[Math.floor(rnd(id, 4) * p.length)] + ' ' + LAST[Math.floor(rnd(id, 5) * LAST.length)]; }
 /** how prices run in a district: old bazaars are cheap and bargain, malls are dear and do not */
