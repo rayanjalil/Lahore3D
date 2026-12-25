@@ -1,6 +1,6 @@
 # Lahore — The Open World: progress
 
-Last updated: 26 December 2026, 02:04
+Last updated: 26 December 2026, 02:46
 
 **Where it stands:** you can play it, on this computer or online at [lahore3d.vercel.app](https://lahore3d.vercel.app). Walk through Lahore, talk to people who answer out loud, shop, eat, dress up, ride the Orange Line, call friends, take somebody to a café, go to a party in DHA, earn money with a stall, a rickshaw or food deliveries, buy your own car, and find your way with a searchable city map. It starts from a main menu, a new game opens with a flight over the city, and games can be saved and loaded. On this MacBook Pro it runs at a steady 60 frames per second with the High setting.
 
@@ -48,7 +48,7 @@ Contents: [What's done](#whats-done) · [What's left](#whats-left) · [Key desig
 | Phones | Working on a virtual Android phone | Touch controls, pages arranged for small screens, and a light graphics level that the game picks by itself. Tested on a virtual Pixel 8: a new game, walking, shopping, the map, hiring and driving a car. **Not tested on an iPhone**, because this Mac has no way to imitate one. Older phones with little memory may still struggle. |
 | Slower laptops | Working | The game guesses a level from the graphics chip and steps down by itself when it runs slowly. Tested by slowing this Mac's processor 8 times: it went from 10 to about 52 frames a second in half a minute. |
 | Other browsers | Working | Chrome, Firefox and Safari's engine all start the game, show the crowd and run smoothly. Only Chrome has been played through at length. |
-
+| Promo reel | Done | A funny 30-second vertical film, "Ammi sent you to get milk", shot inside the game with its own streets, people, light and menus. The video is kept outside this repository because of its size. |
 
 ## What's left
 
