@@ -36,3 +36,5 @@
 .presets{grid-template-columns:repeat(3,1fr)}.set input[type=range]{width:110px}.ask .box{width:92vw}.facts{gap:8px}.facts b{font-size:19px}.hud>.deal{min-width:0;width:94vw}.deal .acts{flex-wrap:wrap}
 .touch .prompt{bottom:196px}.touch .speed{bottom:250px}.touch .hud>.deal{bottom:210px}.touch .guide{top:168px;left:50%}.touch .rotate{animation:gone .8s 12s forwards;position:absolute;display:flex;align-items:center;gap:9px;right:14px;top:114px;white-space:nowrap;background:#0d1613d9;border-radius:11px;padding:7px 14px;font-weight:600;font-size:14px}.rotate .ic{font-size:20px;color:var(--gold)}.touch .mini .area{left:2px;top:106px}.touch .toasts{top:168px;left:16px;right:16px;max-width:none;align-items:center}.touch .where{max-width:none;right:16px;top:250px;left:16px;text-align:center}@keyframes gone{to{opacity:0;visibility:hidden}}.touch .where .ur{text-align:center}
 }
+
+.touch .band{top:8px;padding:5px 12px 5px 9px;gap:9px}.touch .band b{font-size:15px}.touch .band span{font-size:12.5px}.touch .band .turn{width:23px;height:23px}#ui .touch .band>.ur{font-size:14px}
