@@ -34,7 +34,7 @@ export class Shell {
   /** black out, do something slow, and come back */
   private async curtain(f: () => Promise<void> | void, title = '', sub = '') { const P = this.P, v = P.veil; this.busy = true; if (title) fill(v, h('div.voyage', null, h('b', null, title), sub && h('span', null, sub), h('i', null, h('div.ribbon')))); v.style.opacity = '1'; await wait(420); try { await f(); } finally { await wait(160); v.style.opacity = '0'; this.busy = false; setTimeout(() => { if (!this.busy) fill(v); }, 420); } }
   // ---------------------------------------------------------------- the menu
-  async home(first = false) { if (this.busy) return; const P = this.P, G = this.G; const go = async () => { if (P.live) await this.saves.write('auto'); P.live = false; P.ui.closeAll(); P.ui.quiet = true; G.ready = false; G.input.enabled = false; G.input.unlock(); P.clean(); await this.back.open(0); this.menus.home(); P.ui.refresh(); }; if (first) await go(); else await this.curtain(go, 'Lahore', 'Saving your game'); }
+  async home(first = false) { if (this.busy) return; const P = this.P, G = this.G; const go = async () => { if (P.live) await this.saves.write('auto'); P.live = false; P.ui.closeAll(); P.ui.quiet = true; G.ready = false; G.input.enabled = false; G.input.unlock(); P.clean(); await this.back.open(0); this.menus.home(); P.ui.refresh(); }; if (first) { G.veiled = true; try { await go(); await G.E.prepare(); } finally { G.veiled = false; } } else await this.curtain(go, 'Lahore', 'Saving your game'); }
   private exit() { this.saves.now(); window.close(); setTimeout(() => this.menus.bye(), 160); }
   // ---------------------------------------------------------------- a new life
   private make() {
