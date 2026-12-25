@@ -7,6 +7,13 @@ const ROWS: Row[] = [
   ['chai', 'Doodh patti', 'دودھ پتی', 80, [5, 4], 'd', 10, 'cup', '#b9783f', 'Strong tea boiled in milk.'],
   ['kashmiri', 'Kashmiri chai', 'کشمیری چائے', 190, [5], 'd', 12, 'cup', '#e39aa6', 'Pink tea with crushed pistachio.'],
   ['coffee', 'Cappuccino', 'کافی', 480, [5], 'd', 12, 'cup', '#8a5a3b', 'From the machine at the counter.'],
+  ['spanish', 'Spanish latte', 'سپینش لاٹے', 740, [], 'd', 16, 'glass', '#c99b6d', 'Espresso over cold milk and condensed milk.'],
+  ['flatwhite', 'Flat white', 'فلیٹ وائٹ', 620, [], 'd', 14, 'cup', '#a06f4a', 'Two shots, a little silky milk.'],
+  ['iced', 'Iced americano', 'آئسڈ امریکانو', 560, [], 'd', 13, 'glass', '#5b3521', 'Black, over a lot of ice.'],
+  ['coldcoffee', 'Cold coffee', 'کولڈ کافی', 650, [], 'd', 20, 'glass', '#b98a62', 'Blended with ice cream, the Lahore way.'],
+  ['cheesecake', 'Lotus cheesecake', 'چیز کیک', 850, [], 'f', 26, 'cake', '#d9a05b', 'One slice, two forks.'],
+  ['brownie', 'Warm brownie', 'براؤنی', 520, [], 'f', 20, 'cake', '#5a3524', 'With a scoop of vanilla.'],
+  ['club', 'Club sandwich', 'کلب سینڈوچ', 980, [], 'f', 38, 'burger', '#e0b56e', 'Chicken, egg and fries.'],
   ['lassi', 'Sweet lassi', 'میٹھی لسی', 280, [4, 5, 6], 'd', 22, 'glass', '#f3ead2', 'A steel glass with cream on top.'],
   ['juice', 'Fresh juice', 'تازہ جوس', 260, [5, 15], 'd', 16, 'glass', '#f08a24', 'Kinnow, squeezed while you wait.'],
   ['cane', 'Sugarcane juice', 'گنے کا رس', 130, [5, 15], 'd', 14, 'glass', '#c3cf6a', 'Pressed with lemon and mint.'],
@@ -122,6 +129,8 @@ const KIND: Record<string, Kind> = { f: 'food', d: 'drink', t: 'thing' };
 export const ITEMS: Record<string, Item> = Object.fromEntries(ROWS.map(r => [r[0], { id: r[0], name: r[1], ur: r[2], price: r[3], shops: r[4], kind: KIND[r[5]], energy: r[6], art: r[7], col: r[8], note: r[9] }]));
 export const ALL = Object.values(ITEMS);
 export const forShop = (t: number) => ALL.filter(i => i.shops.includes(t));
+/** what the new cafés in DHA serve */
+export const CAFE_GOODS = ['spanish', 'flatwhite', 'coffee', 'iced', 'coldcoffee', 'kashmiri', 'cheesecake', 'brownie', 'club', 'water'];
 /** what a street cart of each kind sells to you */
 export const STALL_GOODS: Record<string, string[]> = {
   chai: ['chai', 'kashmiri', 'rusk', 'biscuits', 'samosa'], fruit: ['kinnow', 'apple', 'banana', 'guava', 'anar', 'grapes', 'juice'], clothes: [], mobile: ['cover', 'protector', 'cable', 'charger', 'earbuds', 'powerbank'], toys: ['toycar', 'doll', 'ball', 'balloon', 'minar'], books: ['novel', 'iqbal', 'guidebook', 'stories', 'dictionary', 'notebook'], shoes: [], burger: ['bunkebab', 'burger', 'samosa', 'cola', 'water'], grill: ['seekh', 'corn', 'naan', 'water'], ice: ['kulfi', 'icecream', 'falooda'], balloons: ['balloon', 'toycar'], candy: ['floss', 'corn'],
