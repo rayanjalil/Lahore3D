@@ -1,5 +1,6 @@
 // Keeps you on course: follows the route, gives the next turn, draws the small map and the marks on the ground.
 import * as THREE from 'three';
+import { TOUCH } from '../core/device';
 import { clamp, damp, hypot, wrapPi } from '../core/util';
 import type { Game } from '../game/game';
 import type { Place, State } from '../game/state';
@@ -15,7 +16,7 @@ const TYPE_ICON = ['shop', 'shop', 'shop', 'shop', 'food', 'food', 'food', 'shop
 export class Guide {
   router: Router; data: MapData; tiles: Tiles; route: Route | null = null; prog = 0; mode: Mode = 'walk'; private off = 0; private t = 0; private f = 0; private s = .9; private marks: THREE.InstancedMesh; private beam: THREE.Mesh; private M = new THREE.Matrix4(); private again = 0; onArrive: (p: Place) => void = () => { }; onTurn: (i: number, far: number) => void = () => { }; private told = -1; private side = 1; left = 0;
   constructor(private G: Game, private S: State, private ui: UI, public dir: Directory) {
-    this.router = new Router(G.g); this.data = new MapData(G.g); this.tiles = new Tiles(this.data, NIGHT, 40); this.data.load();
+    this.router = new Router(G.g); this.data = new MapData(G.g); this.tiles = new Tiles(this.data, NIGHT, TOUCH ? 26 : 40); this.data.load();
     const sh = new THREE.Shape(); sh.moveTo(-.62, -.42); sh.lineTo(0, .2); sh.lineTo(.62, -.42); sh.lineTo(.62, .02); sh.lineTo(0, .64); sh.lineTo(-.62, .02); const g = new THREE.ShapeGeometry(sh); g.rotateX(Math.PI / 2); g.setAttribute('aK', new THREE.InstancedBufferAttribute(new Float32Array(N), 1)); const glow = (fs: string, vs: string, side = THREE.DoubleSide) => new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -40, uniforms: { uExpose: U.uExpose, uK: { value: 1 } } as any, vertexShader: vs, fragmentShader: fs });
     this.marks = new THREE.InstancedMesh(g, glow(`uniform float uExpose; varying float vK; void main(){ gl_FragColor=vec4(vec3(1.0,.62,.1)*1.5/uExpose,vK); }`, `attribute float aK; varying float vK; void main(){ vK=aK; gl_Position=projectionMatrix*viewMatrix*modelMatrix*instanceMatrix*vec4(position,1.0); }`), N); this.marks.frustumCulled = false; this.marks.renderOrder = 30; this.marks.visible = false;
     const c = new THREE.CylinderGeometry(1, 1, 1, 24, 1, true); c.translate(0, .5, 0); this.beam = new THREE.Mesh(c, glow(`uniform float uExpose,uK; varying float vY; void main(){ gl_FragColor=vec4(vec3(1.0,.62,.12)*1.3/uExpose,.42*uK*pow(1.0-vY,2.2)); }`, `varying float vY; void main(){ vY=position.y; gl_Position=projectionMatrix*viewMatrix*modelMatrix*vec4(position,1.0); }`)); this.beam.frustumCulled = false; this.beam.renderOrder = 31; this.beam.visible = false; G.E.scene.add(this.marks, this.beam); G.bus.on('enter', () => { if (S.dest) this.plan('drive'); }); G.bus.on('exit', () => { if (S.dest) this.plan(this.left < 1500 ? 'walk' : this.mode); }); G.bus.on('arrive', () => { if (S.dest) this.plan(); });
