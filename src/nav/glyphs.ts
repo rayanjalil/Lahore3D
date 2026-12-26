@@ -18,9 +18,15 @@ export const GLYPH: Record<string, string> = {
   star: 'M8 1.3l2 4.3 4.7.6-3.5 3.2.9 4.7L8 11.8l-4.1 2.3.9-4.7L1.3 6.2 6 5.6z',
   stall: 'M8 1.2c3.8 0 6.3 2 6.8 4.8H8.7v3.5H13v2H3v-2h4.3V6H1.2C1.7 3.2 4.2 1.2 8 1.2zM5 12.3a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4zm6 0a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z',
   car: 'M4 3.5h8l1.6 4 .9.8v4h-1.8v1.2h-1.9v-1.2H5.2v1.2H3.3v-1.2H1.5v-4l.9-.8zM5 5l-.9 2.5h7.8L11 5zM3.7 9.2a.9.9 0 1 0 0 1.8.9.9 0 0 0 0-1.8zm8.6 0a.9.9 0 1 0 0 1.8.9.9 0 0 0 0-1.8z',
+  story: 'M6.7 1.5h2.6l-.5 8.3H7.2zM8 11.3a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2z',
+  side: 'M6.7 1.5h2.6l-.5 8.3H7.2zM8 11.3a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2z',
+  kite: 'M8 1l5 6-5 5.200L3 7zM6.600 12.800h2.800L8 15.500z',
+  race: 'M3 1.500h1.500v13H3zM5 2h2.700v2.700H5zM10.400 2H13v2.700h-2.600zM7.700 4.700h2.700v2.700H7.700zM5 7.400h2.700v2.600H5zM10.400 7.400H13v2.600h-2.600z',
+  thief: 'M8 1.500a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM2.500 14.500c0-3.700 2.500-6 5.500-6s5.500 2.300 5.500 6z',
+  photo: 'M5.500 3l1-1.500h3l1 1.500H14v10H2V3zM8 5.200a2.800 2.800 0 1 0 0 5.600 2.800 2.800 0 0 0 0-5.600z',
   flag: 'M3.5 1.3H5v1h8.3l-1.8 3.2 1.8 3.2H5v5.8H3.5z',
 };
-export const HUE: Record<string, string> = { worship: '#1f7a74', food: '#c9760b', shop: '#7a4a9c', park: '#4d8a3a', transit: '#2f5fa8', sight: '#b5432a', health: '#b52a4a', school: '#5a6b2f', fuel: '#5b5b5b', stay: '#8a5a24', bank: '#2f6b57', office: '#66707a', road: '#66583f', hood: '#66583f', pin: '#d0603f', star: '#c98500', stall: '#c2553a', car: '#1f6f8c', flag: '#c2351c' };
+export const HUE: Record<string, string> = { worship: '#1f7a74', food: '#c9760b', shop: '#7a4a9c', park: '#4d8a3a', transit: '#2f5fa8', sight: '#b5432a', health: '#b52a4a', school: '#5a6b2f', fuel: '#5b5b5b', stay: '#8a5a24', bank: '#2f6b57', office: '#66707a', road: '#66583f', hood: '#66583f', pin: '#d0603f', star: '#c98500', stall: '#c2553a', car: '#1f6f8c', flag: '#c2351c', story: '#d98a00', side: '#14877f', kite: '#c98500', race: '#b5302f', thief: '#c2351c', photo: '#7a4a9c' };
 const paths = new Map<string, Path2D>(); export const glyph = (k: string) => { let p = paths.get(k); if (!p) paths.set(k, (p = new Path2D(GLYPH[k] ?? GLYPH.pin))); return p; };
 /** a round marker with its symbol */
 export function badge(c: CanvasRenderingContext2D, k: string, x: number, y: number, r: number, ring = '#fffdf7', hue = HUE[k] ?? HUE.pin) { c.beginPath(); c.arc(x, y, r, 0, 6.2832); c.fillStyle = hue; c.fill(); c.lineWidth = Math.max(1, r * .16); c.strokeStyle = ring; c.stroke(); c.save(); const f = (r * 1.24) / 16; c.translate(x - 8 * f, y - 8 * f); c.scale(f, f); c.fillStyle = '#fffdf7'; c.fill(glyph(k), 'evenodd'); c.restore(); }
