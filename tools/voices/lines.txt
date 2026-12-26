@@ -295,3 +295,63 @@ It is cold. Where were you? | یہ تو ٹھنڈا ہو گیا۔ کہاں رہ �
 @ p
 First owner. Not a scratch on it. | فرسٹ اونر ہے، ایک سکریچ نہیں۔ | फ़र्स्ट ओनर है, एक स्क्रैच नहीं।
 Congratulations! Here are the keys. | مبارک ہو! یہ رہی چابی۔ | मुबारक हो! ये रही चाबी।
+# The story and the side quests, src/game/story.ts
+@ o
+Stop! That nose. You are Sadiq’s grandchild! | رکو! یہ ناک۔ تم صادق کے پوتے ہو! | रुको! ये नाक। तुम सादिक़ के घर के हो!
+Knew him? His chai stall stood right here. The queue reached Badshahi Mosque. | جانتا تھا؟ اس کی چائے کا کھوکھا یہیں تھا۔ لائن بادشاہی مسجد تک جاتی تھی۔ | जानता था? उसकी चाय का खोखा यहीं था। लाइन बादशाही मस्जिद तक जाती थी।
+Before he died he tore his recipe into four pieces and gave them to four friends. | مرنے سے پہلے اس نے اپنی ترکیب کے چار ٹکڑے کیے، اور چار دوستوں کو دے دیے۔ | मरने से पहले उसने अपनी तरकीब के चार टुकड़े किए, और चार दोस्तों को दे दिए।
+So that nobody could sell it. Find the four pieces, and his stall is yours. | تاکہ کوئی اسے بیچ نہ سکے۔ چاروں ٹکڑے ڈھونڈ لو، کھوکھا تمہارا۔ | ताकि कोई उसे बेच न सके। चारों टुकड़े ढूँढ लो, खोखा तुम्हारा।
+All four pieces! Let me see them. Hold them up to the light. | چاروں ٹکڑے! دکھاؤ ذرا۔ روشنی میں پکڑو۔ | चारों टुकड़े! दिखाओ ज़रा। रोशनी में पकड़ो।
+Hey! That boy took them! Run after him, my knees are from 1950! | اوئے! وہ لڑکا لے گیا! بھاگو اس کے پیچھے، میرے گھٹنے انیس سو پچاس کے ہیں! | ओए! वो लड़का ले गया! भागो उसके पीछे, मेरे घुटने उन्नीस सौ पचास के हैं!
+The stove is hot. What goes in first? | چولہا گرم ہے۔ سب سے پہلے کیا ڈالیں گے؟ | चूल्हा गरम है। सबसे पहले क्या डालेंगे?
+And now? | اور اب؟ | और अब?
+When does the milk go in? | دودھ کب ڈالیں گے؟ | दूध कब डालेंगे?
+And the last secret? | اور آخری راز؟ | और आख़िरी राज़?
+That smell. I am twenty years old again. Call everybody! | یہ خوشبو! میں پھر سے بیس سال کا ہو گیا۔ سب کو بلاؤ! | ये ख़ुशबू! मैं फिर से बीस साल का हो गया। सबको बुलाओ!
+Your Dada just turned over in his grave. Try again! | تمہارے دادا نے قبر میں کروٹ لی ہے۔ پھر سے سوچو! | तुम्हारे दादा ने क़ब्र में करवट ली है। फिर से सोचो!
+The wind took six of my kites! My knees cannot run any more. Yours can. | ہوا میری چھ پتنگیں لے گئی! میرے گھٹنے اب نہیں بھاگتے، تمہارے بھاگتے ہیں۔ | हवा मेरी छह पतंगें ले गई! मेरे घुटने अब नहीं भागते, तुम्हारे भागते हैं।
+In the lanes around here. Hurry, before the boys find them! | یہیں گلیوں میں گری ہیں۔ جلدی کرو، لڑکوں سے پہلے! | यहीं गलियों में गिरी हैं। जल्दी करो, लड़कों से पहले!
+All six! Your Dada also ran like that, mostly from your Dadi. | پوری چھ! تمہارے دادا بھی ایسے ہی بھاگتے تھے، زیادہ تر تمہاری دادی سے۔ | पूरी छह! तुम्हारे दादा भी ऐसे ही भागते थे, ज़्यादातर तुम्हारी दादी से।
+Here is the second piece. Bano Apa has the third, in Urdu Bazaar. | یہ لو دوسرا ٹکڑا۔ تیسرا بانو آپا کے پاس ہے، اردو بازار میں۔ | ये लो दूसरा टुकड़ा। तीसरा बानो आपा के पास है, उर्दू बाज़ार में।
+Okay, okay! Take it! Seth Mithu paid me only two hundred rupees! | اچھا اچھا! لے لو! سیٹھ مٹھو نے صرف دو سو روپے دیے تھے! | अच्छा अच्छा! ले लो! सेठ मिट्ठू ने सिर्फ़ दो सौ रुपये दिए थे!
+He wants to meet you at the old stall. Please do not tell my mother. | وہ پرانے کھوکھے پر ملنا چاہتا ہے۔ میری امی کو نہ بتانا۔ | वो पुराने खोखे पर मिलना चाहता है। मेरी अम्मी को न बताना।
+I have a fight today and I have eaten nothing. Only twelve parathas. | آج میری کشتی ہے اور میں نے کچھ نہیں کھایا۔ بس بارہ پراٹھے۔ | आज मेरी कुश्ती है और मैंने कुछ नहीं खाया। बस बारह पराठे।
+Halwa puri, a sweet lassi, and bananas. For strength. | حلوہ پوری، میٹھی لسی، اور کیلے۔ طاقت کے لیے۔ | हलवा पूरी, मीठी लस्सी, और केले। ताक़त के लिए।
+Now I am ready. If anyone troubles you, say my name. | اب میں تیار ہوں۔ کوئی تنگ کرے تو میرا نام لے لینا۔ | अब मैं तैयार हूँ। कोई तंग करे तो मेरा नाम ले लेना।
+Munna! I looked everywhere! God bless you, my friend. | منا! میں نے ہر جگہ ڈھونڈا! اللہ آپ کو خوش رکھے۔ | मुन्ना! मैंने हर जगह ढूँढा! अल्लाह आपको ख़ुश रखे।
+@ p
+Sadiq’s recipe? First show me that you know good food. | صادق کی ترکیب؟ پہلے دکھاؤ کہ کھانے کی پہچان ہے۔ | सादिक़ की तरकीब? पहले दिखाओ कि खाने की पहचान है।
+Bring me hot jalebi and one litre of milk. Do not ask why. | گرم جلیبی لاؤ اور ایک لیٹر دودھ۔ کیوں، یہ مت پوچھنا۔ | गरम जलेबी लाओ और एक लीटर दूध। क्यों, ये मत पूछना।
+You dip the jalebi in the milk. Now you are from Lahore. | جلیبی کو دودھ میں ڈبوؤ۔ اب تم لاہوری ہو۔ | जलेबी को दूध में डुबोओ। अब तुम लाहौरी हो।
+Here is the first piece. Next, find Ustad Nazir at Delhi Gate. He lives for kites. | یہ لو پہلا ٹکڑا۔ اب دہلی دروازے پر استاد نذیر سے ملو۔ وہ پتنگوں کا دیوانہ ہے۔ | ये लो पहला टुकड़ा। अब दिल्ली दरवाज़े पर उस्ताद नज़ीर से मिलो। वो पतंगों का दीवाना है।
+The last piece? I won it from my father, and he won it in a race. | آخری ٹکڑا؟ یہ میں نے ابا سے جیتا، اور انہوں نے ریس میں۔ | आख़िरी टुकड़ा? ये मैंने अब्बा से जीता, और उन्होंने रेस में।
+Take my rickshaw. Go through every gate before the time runs out. And do not scratch her! | میرا رکشہ لو۔ وقت ختم ہونے سے پہلے ہر گیٹ سے گزرو۔ اور اسے خراش نہ آئے! | मेरा रिक्शा लो। वक़्त ख़त्म होने से पहले हर गेट से गुज़रो। और इसे ख़राश न आए!
+How did you do that? She has never gone so fast. Even downhill. | یہ کیسے کیا؟ یہ تو ڈھلان پر بھی اتنا تیز نہیں چلا۔ | ये कैसे किया? ये तो ढलान पर भी इतना तेज़ नहीं चला।
+Fine, here is the last piece. But be careful. Seth Mithu has been asking about it. | ٹھیک ہے، یہ لو آخری ٹکڑا۔ مگر دھیان سے۔ سیٹھ مٹھو اس کا پوچھ رہا تھا۔ | ठीक है, ये लो आख़िरी टुकड़ा। मगर ध्यान से। सेठ मिट्ठू इसका पूछ रहा था।
+He owns forty tea shops. And his chai tastes like wet cardboard. | اس کی چائے کی چالیس دکانیں ہیں۔ اور چائے کا ذائقہ گیلے گتے جیسا۔ | उसकी चाय की चालीस दुकानें हैं। और चाय का ज़ायक़ा गीले गत्ते जैसा।
+So you are Sadiq’s grandchild. I will give you three lakh rupees for that recipe. | تو تم ہو صادق کی اولاد۔ اس ترکیب کے تین لاکھ روپے دوں گا۔ | तो तुम हो सादिक़ की औलाद। इस तरकीब के तीन लाख रुपये दूँगा।
+Think about it. Nobody remembers an old chai stall. | سوچ لو۔ پرانا کھوکھا کسی کو یاد نہیں۔ | सोच लो। पुराना खोखा किसी को याद नहीं।
+We need one more batsman. Ours went home, his mother called him. | ہمیں ایک بیٹسمین چاہیے۔ ہمارا گھر چلا گیا، امی نے بلا لیا۔ | हमें एक बैट्समैन चाहिए। हमारा घर चला गया, अम्मी ने बुला लिया।
+Twenty four runs in two overs. Hit the ball exactly when it reaches you! | دو اوور میں چوبیس رنز۔ گیند جیسے ہی پہنچے، تب مارنا! | दो ओवर में चौबीस रन्ज़। गेंद जैसे ही पहुँचे, तब मारना!
+From here to the Assembly. My cousin did it in no time. In a dream, but still. | یہاں سے اسمبلی تک۔ میرا کزن منٹوں میں پہنچا تھا۔ خواب میں، مگر پھر بھی۔ | यहाँ से असेंबली तक। मेरा कज़न मिनटों में पहुँचा था। ख़्वाब में, मगर फिर भी।
+The boulevard is a river of cars, my friend. Can you swim? | یہ بولیوارڈ گاڑیوں کا دریا ہے، دوست۔ تیرنا آتا ہے؟ | ये बुलेवार्ड गाड़ियों का दरिया है, दोस्त। तैरना आता है?
+@ a
+I have sold books for fifty years. My eyes are tired and I miss the city. | پچاس سال سے کتابیں بیچ رہی ہوں۔ آنکھیں تھک گئی ہیں، اور شہر یاد آتا ہے۔ | पचास साल से किताबें बेच रही हूँ। आँखें थक गई हैं, और शहर याद आता है।
+Bring me two photographs. The museum, and Data Darbar. As they look today. | مجھے دو تصویریں لا دو۔ عجائب گھر کی، اور داتا دربار کی۔ جیسے آج ہیں۔ | मुझे दो तस्वीरें ला दो। अजायब घर की, और दाता दरबार की। जैसे आज हैं।
+Look at that. Your Dada proposed to your Dadi on those steps. She said no, twice. | یہ دیکھو۔ تمہارے دادا نے انہی سیڑھیوں پر رشتہ مانگا تھا۔ دادی نے دو بار انکار کیا۔ | ये देखो। तुम्हारे दादा ने इन्हीं सीढ़ियों पर रिश्ता माँगा था। दादी ने दो बार इनकार किया।
+The third time he brought chai. Here, the third piece. Billu has the last one, at the railway station. | تیسری بار وہ چائے لائے۔ یہ لو تیسرا ٹکڑا۔ آخری بلو کے پاس ہے، ریلوے اسٹیشن پر۔ | तीसरी बार वो चाय लाए। ये लो तीसरा टुकड़ा। आख़िरी बिल्लू के पास है, रेलवे स्टेशन पर।
+He took my phone! It has all my wedding pictures. Please, catch him! | وہ میرا فون لے گیا! اس میں میری شادی کی ساری تصویریں ہیں۔ پلیز اسے پکڑیں! | वो मेरा फ़ोन ले गया! उसमें मेरी शादी की सारी तस्वीरें हैं। प्लीज़ उसे पकड़ें!
+You got it! And the screen was already broken, do not worry. | مل گیا! اور سکرین پہلے سے ٹوٹی تھی، فکر نہ کریں۔ | मिल गया! और स्क्रीन पहले से टूटी थी, फ़िक्र न करें।
+I dropped my camera and the magazine wants three pictures by tonight. | میرا کیمرہ گر گیا، اور رسالے کو آج رات تک تین تصویریں چاہئیں۔ | मेरा कैमरा गिर गया, और रिसाले को आज रात तक तीन तस्वीरें चाहिएँ।
+Wazir Khan Mosque, the Fort, and Badshahi Mosque. Make them look beautiful. | مسجد وزیر خان، قلعہ، اور بادشاہی مسجد۔ خوبصورت آنی چاہئیں۔ | मस्जिद वज़ीर ख़ान, क़िला, और बादशाही मस्जिद। ख़ूबसूरत आनी चाहिएँ।
+These are better than mine. Do not tell anyone. | یہ تو میری تصویروں سے اچھی ہیں۔ کسی کو مت بتانا۔ | ये तो मेरी तस्वीरों से अच्छी हैं। किसी को मत बताना।
+@ k
+My father is lost. I told him to hold my hand. | میرے ابو گم ہو گئے ہیں۔ میں نے کہا تھا میرا ہاتھ پکڑیں۔ | मेरे अब्बू गुम हो गए हैं। मैंने कहा था मेरा हाथ पकड़ें।
+@ b
+Son, get some milk. And come straight home! | بیٹا، دودھ لے آؤ۔ اور سیدھا گھر آنا! | बेटा, दूध ले आओ। और सीधा घर आना!
+The eggs are finished. Did you eat them all? | انڈے ختم ہو گئے۔ سارے تم نے کھا لیے؟ | अंडे ख़त्म हो गए। सारे तुमने खा लिए?
+Bring a dozen kinnow. Not the sour ones! | ایک درجن کینو لے آؤ۔ کھٹے نہ ہوں! | एक दर्जन कीनू ले आओ। खट्टे न हों!
+Guests are here! Bring naan, quickly! | مہمان آ گئے ہیں! جلدی سے نان لے آؤ! | मेहमान आ गए हैं! जल्दी से नान ले आओ!
+There is no sugar in this house. Bring some! | گھر میں چینی نہیں ہے۔ لے آؤ! | घर में चीनी नहीं है। ले आओ!
+Good. And eat something, you sound thin. | شاباش۔ اور کچھ کھا لینا، آواز سے کمزور لگ رہے ہو۔ | शाबाश। और कुछ खा लेना, आवाज़ से कमज़ोर लग रहे हो।
+Busy? I will show you busy! | مصروف؟ ابھی بتاتی ہوں مصروف! | मसरूफ़? अभी बताती हूँ मसरूफ़!
