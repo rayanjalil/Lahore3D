@@ -48,7 +48,7 @@ Contents: [What's done](#whats-done) · [What's left](#whats-left) · [Key desig
 | Phones | Working on a virtual Android phone | Touch controls, pages arranged for small screens, and a light graphics level that the game picks by itself. Tested on a virtual Pixel 8: a new game, walking, shopping, the map, hiring and driving a car. **Not tested on an iPhone**, because this Mac has no way to imitate one. Older phones with little memory may still struggle. |
 | Slower laptops | Working | The game guesses a level from the graphics chip and steps down by itself when it runs slowly. Tested by slowing this Mac's processor 8 times: it went from 10 to about 52 frames a second in half a minute. |
 | Other browsers | Working | Chrome, Firefox and Safari's engine all start the game, show the crowd and run smoothly. Only Chrome has been played through at length. |
-| Promo reel | Done | A funny 30-second vertical film, "Ammi sent you to get milk", shot inside the game with its own streets, people, light and menus. The video is kept outside this repository because of its size. |
+| Promo reels | Done | Two funny vertical films shot inside the game with its own streets, people, light and menus: "Ammi sent you to get milk" (30 seconds) and "Abba said get a job" (40 seconds: food delivery, chai stall, clothes, café, Orange Line, Minar, lake and map). The videos are kept outside this repository because of their size. |
 
 ## What's left
 
