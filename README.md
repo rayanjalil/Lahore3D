@@ -56,6 +56,8 @@ To host your own copy, run `npm run build:web`. It makes a `dist` folder with th
 
 - **Explore on foot.** Walk, sprint, jump, crouch, wade through the canal, sit on a park bench, or switch to first person.
 - **Meet people.** Up to about 330 people around you walk, shop, eat, pray, work and take photos. Stop anyone and ask about the area, the food or the way. They answer out loud.
+- **Follow the story.** Your Dada's chai recipe is lost in four pieces. Press `J` for the story, the side quests and golden kites. They are all marked on the map.
+- **Play street cricket, race a rickshaw, catch a thief,** and pick up when Ammi calls.
 - **Call your friends.** Press `F` for your phone. Friends join you for a walk, meet you at a café, lend you a car or drop you across town. Add your own by name.
 - **Go out.** Ask somebody for a date at one of three cafés in DHA, or get on the guest list for the evening's house party: music, a dance floor, food and new people.
 - **Shop.** Sixteen kinds of shops with 120 goods and 32 garments in many colours, from shalwar kameez to varsity jackets. Browse, haggle, wear what you buy, eat what you order.
@@ -90,6 +92,7 @@ Also modelled: Lahore Fort, Hazuri Bagh, Data Darbar, Wazir Khan Mosque, Delhi G
 | `V` | First person or third person |
 | `M` | City map |
 | `F` | Your phone: friends, dates, buying a car |
+| `J` | Quests, story and golden kites |
 | `I` | Bag and clothes |
 | `B` | Set up or manage your stall |
 | `H` `L` | Horn (or call customers), headlights |

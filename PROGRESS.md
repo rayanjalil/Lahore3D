@@ -1,6 +1,6 @@
 # Lahore — The Open World: progress
 
-Last updated: 26 December 2026, 02:46
+Last updated: 26 December 2026, late evening
 
 **Where it stands:** you can play it, on this computer or online at [lahore3d.vercel.app](https://lahore3d.vercel.app). Walk through Lahore, talk to people who answer out loud, shop, eat, dress up, ride the Orange Line, call friends, take somebody to a café, go to a party in DHA, earn money with a stall, a rickshaw or food deliveries, buy your own car, and find your way with a searchable city map. It starts from a main menu, a new game opens with a flight over the city, and games can be saved and loaded. On this MacBook Pro it runs at a steady 60 frames per second with the High setting.
 
@@ -24,12 +24,16 @@ Contents: [What's done](#whats-done) · [What's left](#whats-left) · [Key desig
 | People and clothes | Working | 7 body types, 40 everyday looks (shalwar kameez, waistcoats, topis, dupattas, abayas, shirts and jeans, hoodies, leather and varsity jackets, sunglasses) with changeable colours and prints, and 72 movements from walking to dancing. |
 | Player | Working | Walk, sprint for as long as you like, jump, crouch, wade, collisions with walls, people and vehicles, and a third-person camera that stays out of walls. Sitting works. `V` switches to first person, where you see your own arms and body. `Space` in front of a wall climbs it, up to about 2.3 m. |
 | Crowds | Working | Up to about 330 people around you: street walkers, pairs, shopkeepers, customers and diners. Busier in bazaars and at busy hours. You can stop and talk to them about the area, directions, food and life, swap numbers, or ask somebody out. |
-| Voices | Working | People speak when you talk to them: passers-by, shopkeepers, baristas, friends on the phone and station announcements, 279 recorded lines in Urdu and English. The voices are computer-made with a free speech model, so some words sound a little foreign. |
+| Voices | Working | People speak when you talk to them: passers-by, shopkeepers, baristas, friends on the phone and station announcements, 333 recorded lines in Urdu and English. The voices are computer-made with a free speech model, so some words sound a little foreign. |
 | Friends, dates and parties | Working | `F` opens your phone. Four friends are in it from the start; add your own friends by name and call them. They join you for a walk or a café, lend a car, or drop you somewhere. You can ask somebody you meet for a date. They may say no, and then that is that. There is a house party in DHA every evening: get on the guest list or pay at the door, talk, dance, eat, and find a date. Drinks are soft drinks. |
 | Cafés | Working | A row of three cafés in DHA, in the style of Pine Avenue, with baristas, sofas, neon, and a menu of Spanish lattes, cold coffee, cheesecake and club sandwiches. The names are invented. Pine Avenue itself lies south of the edge of the map. |
 | Shops | Working | Walk in, talk to the shopkeeper, browse 120 goods and 32 garments with prices, try clothes on, buy, and carry it all in your bag. You can also haggle, eat at the counter and buy packs for resale. |
 | Your own business | Working | Eight trades (tea, fruit, burgers, phones, toys, books, clothes, shoes). Buy stock, choose a legal spot, set prices, haggle with real passers-by and read your profit chart. Hire a helper to sell while you are away, move up to a bigger stall, and sell stock to dealers. Rent and wages are taken each night. |
 | Jobs | Working | Drive a rickshaw and people on the footpath wave you down: take them where they want to go for a fare and a tip. Or ask in a restaurant whether they need a delivery rider: they lend you a motorbike and you take the food to a door. |
+| Story | Working | "Dada Jaan's Chai", seven short chapters. Your grandfather's lost chai recipe was torn into four pieces, and an old cook, a kite maker, a bookseller and a rickshaw driver each want something for theirs. It ends with a choice, chai for everybody by the Minar, and a free tea cart. `J` opens the quest page. |
+| Side quests | Working | Seven around the city, marked on both maps: street cricket, two timed races, a phone thief, a hungry wrestler, a lost boy and a photographer with a broken camera. Cricket and the races can be repeated for a better result. |
+| Golden kites and fame | Working | A golden kite hides near each of the 34 famous places. Quests, kites and new places earn fame, and the city's name for you grows from "Just Off the Train" to "Lahore Ka Beta". |
+| Ammi | Working | She rings now and then because the milk is finished. Bring it in six minutes, or meet her slipper, which never misses. |
 | City map | Working | `M` opens it. Search 29,934 real places, zoom, drag, satellite view, pins, favourites, and routes by car or on foot. Click any spot and press **Go there now** to be there at once, or take a rickshaw for a fare. The small map, turn instructions and arrows on the road guide you. |
 | Vehicles | Working | 27 models: rickshaws, Qingqis, Mehrans, Carry vans, Corollas, motorbikes, buses, painted trucks, a tonga and more, with riders, dust and working lights. Buy a used one on your phone, from a CD 70 for Rs 15,700 upwards. It is yours for good, and you can have it brought to you. |
 | Traffic | Working | Up to 280 vehicles that keep left, obey signals, wait at level crossings, give way, overtake and squeeze past each other. Parked vehicles line the streets. You can hire one for the day and drive it, from outside or from the driver’s seat with working dials. |
@@ -61,7 +65,7 @@ All the systems you asked for are in the game and work together. These are the r
 - **The café row is not Pine Avenue itself.** That road lies about 4 km beyond the southern edge of the map, so the row stands in DHA with invented names. I used photos of DHA only to look at, because they belong to the people who took them.
 - **Not tested on a real iPhone.** Safari's engine runs the game on this Mac.
 
-Good next steps: a wider map that reaches Pine Avenue, homes you can own, cricket in the parks, and your own ears on the voices and the sound balance, which I can measure but not hear.
+Good next steps: a wider map that reaches Pine Avenue, homes you can own, and your own ears on the voices and the sound balance, which I can measure but not hear.
 
 ## Key design decisions
 
@@ -105,6 +109,7 @@ Click the picture once so the mouse can look around. Every key can be changed in
 | `E` | Talk, enter, buy, sit, get in or out |
 | `M` | City map |
 | `F` | Phone: friends, dates, buying a car |
+| `J` | Quests, story and golden kites |
 | `I` | Bag and clothes |
 | `B` | Set up or manage your stall |
 | `H` | Horn while driving, call out to customers at your stall |
