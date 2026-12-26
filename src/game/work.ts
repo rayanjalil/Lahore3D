@@ -62,7 +62,7 @@ export class Work {
       else { if (d < 70 && !j.n) { const y = G.g.terrain(j.to.x, j.to.z), n = (j.n = this.stepOut(j, j.to.x, y + .05, j.to.z, 'wait')); n.task = dt2 => { n.st = 'pose'; n.vt = 0; n.face = Math.atan2(p.x - n.x, p.z - n.z); n.dur -= dt2; if (n.dur <= 0) { n.dur = 5; n.t = 0; n.clip = this.job ? 'idle-listening' : 'yes'; } if (!this.job && n.dist > 30) this.away(n); return true; }; } if (j.n && Math.hypot(j.n.x - p.x, j.n.z - p.z) < (G.drive ? 6.5 : 3) && (!G.drive || Math.abs(G.drive.v) < 1.2)) { this.done(late ? 'It is cold. Where were you?' : 'Still hot! Thank you.', late ? 0 : Math.round(j.pay * .35 * j.left / j.total / 10) * 10, late); return; } if (j.left < -240) { this.fail('The food is cold and the customer has cooked something. No pay.'); return; } }
       const far = d > 40 && P.guide.route ? Math.max(d, P.guide.left) : d; // by road, not as the crow flies
       this.strip([icon(UI_ICON[j.kind === 'ride' ? 'person' : 'bag'] ?? UI_ICON.person, 'turn'), h('div', null, h('b', null, d < 30 && j.kind === 'ride' ? 'Stop here' : j.to.name), h('span', null, `${metres(far)} · ${rs(j.pay)} · ${late ? 'late' : time(j.left)}`))], j.kind + Math.round(far / 10) + Math.ceil(j.left)); return; }
-    if (D && this.rest < 0) { this.look(dt, D); return; } this.hail = null; this.strip([], '');
+    if (D && this.rest < 0 && !P.quests?.busy) { this.look(dt, D); return; } this.hail = null; this.strip([], '');
   }
   private strip(parts: any[], key: string) { if (key === this.shown) return; this.shown = key; this.P.ui.band(parts); }
   /** someone ahead puts a hand up; stop beside them and they climb in */
