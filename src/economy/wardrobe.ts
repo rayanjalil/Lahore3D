@@ -44,14 +44,20 @@ export interface Face { sex: 'm' | 'f'; body: BodyId; head: string; hair: string
 export const FACES: { sex: 'm' | 'f'; body: BodyId; head: string; skin: string; name: string }[] = [
   { sex: 'm', body: 'm', head: 'head_a', skin: 'skin_m1', name: 'Face 1' }, { sex: 'm', body: 'm', head: 'head_b', skin: 'skin_m2', name: 'Face 2' }, { sex: 'm', body: 'm', head: 'head_c', skin: 'skin_m3', name: 'Face 3' },
   { sex: 'f', body: 'f', head: 'head_a', skin: 'skin_f1', name: 'Face 4' }, { sex: 'f', body: 'f', head: 'head_b', skin: 'skin_f2', name: 'Face 5' },
+  { sex: 'm', body: 'm', head: 'head_d', skin: 'skin_m4', name: 'Face 6' }, { sex: 'm', body: 'm', head: 'head_e', skin: 'skin_m4', name: 'Face 7' }, { sex: 'm', body: 'm', head: 'head_f', skin: 'skin_m5', name: 'Face 8' }, { sex: 'm', body: 'm', head: 'head_g', skin: 'skin_m5', name: 'Face 9' }, { sex: 'm', body: 'm', head: 'head_h', skin: 'skin_m4', name: 'Face 10' },
+  { sex: 'f', body: 'f', head: 'head_d', skin: 'skin_f3', name: 'Face 11' }, { sex: 'f', body: 'f', head: 'head_e', skin: 'skin_f4', name: 'Face 12' }, { sex: 'f', body: 'f', head: 'head_f', skin: 'skin_f3', name: 'Face 13' }, { sex: 'f', body: 'f', head: 'head_g', skin: 'skin_f4', name: 'Face 14' }, { sex: 'f', body: 'f', head: 'head_h', skin: 'skin_f3', name: 'Face 15' },
 ];
-export const HAIR = { m: ['hair_short1', 'hair_short2', 'hair_short3', 'hair_short4', 'hair_messy'], f: ['hair_long1', 'hair_ponytail1', 'hair_braid1'] };
-export const HAIR_COLOURS = [0x14100e, 0x241a15, 0x3a2418, 0x5a3420, 0x8a8a86];
+/** hairstyles by name; a buzz cut is the painted scalp by itself */
+export const HAIR: Record<'m' | 'f', [string, string][]> = {
+  m: [['hair_curls', 'Fluffy curls'], ['hair_curtains', 'Curtains'], ['hair_crop', 'Textured crop'], ['hair_mullet', 'Mullet'], ['hair_none', 'Buzz cut'], ['hair_slick', 'Side sweep'], ['hair_quiff', 'Spiky quiff'], ['hair_waves', 'Waves'], ['hair_wolf', 'Long layers'], ['hair_bun', 'Man bun'], ['hair_messy', 'Messy'], ['hair_short1', 'Side part'], ['hair_short2', 'Short'], ['hair_short3', 'Classic'], ['hair_short4', 'Neat']],
+  f: [['hair_layers', 'Curtain layers'], ['hair_wolf', 'Wolf cut'], ['hair_cloud', 'Cloud curls'], ['hair_fringe', 'Full fringe'], ['hair_blowout', 'Blowout'], ['hair_swoop', 'Swept waves'], ['hair_lob', 'Lob'], ['hair_bob', 'Bob with bangs'], ['hair_shag', 'Shag'], ['hair_bun', 'Messy bun'], ['hair_afro', 'Space buns'], ['hair_long1', 'Long'], ['hair_ponytail1', 'Ponytail'], ['hair_braid1', 'Braid']],
+};
+export const HAIR_COLOURS = [0x14100e, 0x241a15, 0x3a2418, 0x5a3420, 0x8a8a86, /* dyed */ 0xd9c08a, 0xb8b4ae, 0x9a3f16, 0x6a1020, 0xc65a8e, 0x5a3a96, 0x24509e, 0x1f7a62];
 export interface Worn { outfit: Garment; over: Garment | null; head: Garment | null; face?: Garment | null; feet: Garment }
 /** build the renderable character and its packed dyes from a face and clothes */
 export function compose(f: Face, w: Worn): { look: Look; dye: Uint32Array } {
   const o = WEARS[w.outfit.g], ft = WEARS[w.feet.g], hd = w.head && (WEARS[w.head.g].sex === f.sex || WEARS[w.head.g].sex === 'u') ? w.head : null, cap = hd?.g === 'cap', ov = w.over && o.parts.includes('kameez') && f.sex === 'm' ? w.over : null;
-  const parts = [f.head, hd ? WEARS[hd.g].parts[0] : f.hair, o.bare ? 'arms' : 'hands', ...o.parts, ...(ov ? WEARS[ov.g].parts : []), ...(w.face ? WEARS[w.face.g].parts : []), ...(ft.toes ? ['feet'] : []), ...ft.parts], skin = FACES.find(q => q.sex === f.sex && q.head === f.head)?.skin ?? 'skin_m1';
+  const parts = [f.head, hd ? WEARS[hd.g].parts[0] : f.hair, o.bare ? 'arms' : 'hands', ...o.parts, ...(ov ? WEARS[ov.g].parts : []), ...(w.face ? WEARS[w.face.g].parts : []), ...(ft.toes ? ['feet'] : []), ...ft.parts].filter(p => p !== 'hair_none'), skin = FACES.find(q => q.sex === f.sex && q.head === f.head)?.skin ?? 'skin_m1';
   const top = w.outfit.top, bottom = o.match ? top : w.outfit.bottom, extra = ov ? ov.extra : hd && !cap ? hd.extra : w.outfit.extra, p = [0xf5efe2, 0xe2b23a, 0xffffff, 0xd8436a][(top >> 4) & 3];
   return { look: { id: 'player', body: f.body, skin, parts }, dye: new Uint32Array([(((f.tone & 255) << 24) | top) >>> 0, ((((p >> 16) & 255) << 24) | bottom) >>> 0, ((((p >> 8) & 255) << 24) | extra) >>> 0, (((p & 255) << 24) | (cap ? hd!.extra : f.hairCol)) >>> 0]) };
 }
