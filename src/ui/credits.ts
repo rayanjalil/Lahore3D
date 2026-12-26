@@ -38,6 +38,8 @@ export const CREDITS: CreditSet[] = [
   ] },
   { title: 'People and clothes', note: 'Bodies are from MakeHuman, released as CC0. These garments are CC BY.', items: [
     ['Shirt, jeans, trousers, rubber chappal, headscarf', 'by Elvaerwyn (elvs), MakeHuman community'],
+    ['Hairstyles: spiky quiff, side sweep, space buns, curtain layers, lob, blowout, shag', 'by Elvaerwyn (elvs), MakeHuman community'],
+    ['Hairstyles: full fringe, swept waves', 'by culturalibre, MakeHuman community'],
     ['Sandals', 'by dressupdoc, MakeHuman community'],
     ['Oxford shoes', 'by mindfront, MakeHuman community'],
     ['Trainers', 'by punkduck, MakeHuman community'],
